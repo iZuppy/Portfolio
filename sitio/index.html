@@ -169,17 +169,20 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px}
 @media(max-width:820px){.simw{grid-template-columns:minmax(0,1fr)}.simbox{margin:0 auto}}
 .simx{display:none}
 .sheet.simon{animation:none}
-#sim.full{position:fixed;inset:0;z-index:90;margin:0;background:#17130f;color:#f3eee6;padding:clamp(12px,3vw,32px);display:flex;flex-direction:column;justify-content:center;overflow:hidden}
+#sim.full{position:fixed;inset:-80px;z-index:90;margin:0;background:rgba(16,13,10,.6);animation:simfade .35s ease;color:#f3eee6;padding:calc(80px + clamp(12px,3vw,32px));display:flex;flex-direction:column;justify-content:center;overflow:hidden}
 #sim.full>h4{display:none}
+.blurout{filter:blur(14px) saturate(.6)}
+#sim.full .simbox{animation:simin .45s cubic-bezier(.2,.7,.2,1)}
+@keyframes simfade{from{opacity:0}}@keyframes simin{from{opacity:0;transform:translateY(16px) scale(.97)}}
 #sim.full .simw{grid-template-columns:auto minmax(0,320px);justify-content:center;align-items:center;gap:clamp(20px,4vw,56px)}
 #sim.full .simbox{max-width:none;margin:0}
 #sim.full .simside p{color:#cfc6b8}#sim.full .now b{color:#fff}
 #sim.full .jumps button{background:transparent;color:#f3eee6;border-color:#4a4038}
 #sim.full .jumps button[aria-pressed=true]{background:#f3eee6;color:#17130f;border-color:#f3eee6}
 #sim.full .btn{border-color:#f3eee6;color:#f3eee6}#sim.full .btn::before{background:#f3eee6}#sim.full .btn:hover,#sim.full .btn:focus-visible{color:#17130f}
-#sim.full .simx{display:flex;align-items:center;justify-content:center;position:fixed;top:14px;right:14px;z-index:2;width:48px;height:48px;border-radius:50%;border:1px solid #4a4038;background:#17130f;color:#f3eee6;font-size:26px;cursor:pointer}
+#sim.full .simx{display:flex;align-items:center;justify-content:center;position:fixed;top:14px;right:14px;z-index:2;width:48px;height:48px;border-radius:50%;border:1px solid #4a4038;background:rgba(23,19,15,.7);color:#f3eee6;font-size:26px;cursor:pointer}
 #sim.full #simfull{display:none}
-@media(max-width:820px){#sim.full{padding:8px 8px 0;justify-content:flex-start}#sim.full .simw{grid-template-columns:minmax(0,1fr);gap:8px;justify-items:center}#sim.full .simside>p,#sim.full .jumps{display:none}#sim.full .simside .btns{margin-top:4px!important;justify-content:center}#sim.full .simside .btn{min-height:40px}#sim.full .simx{top:8px;right:8px}}
+@media(max-width:820px){#sim.full{padding:88px 88px 80px;justify-content:flex-start}#sim.full .simw{grid-template-columns:minmax(0,1fr);gap:8px;justify-items:center}#sim.full .simside>p,#sim.full .jumps{display:none}#sim.full .simside .btns{margin-top:4px!important;justify-content:center}#sim.full .simside .btn{min-height:40px}#sim.full .simx{top:8px;right:8px}}
 .xp{border-top:1px solid var(--line)}
 .xp article{display:grid;grid-template-columns:minmax(0,220px) minmax(0,1fr);gap:8px 32px;padding:28px 0;border-bottom:1px solid var(--line)}
 .xp time{color:var(--mute);font-size:15px}
@@ -306,7 +309,7 @@ q:"“Add a short quote here from a manager, colleague or stakeholder about how 
 cH:"Let's design experiences customers actually want to use.",
 cP:"I'm ready to bring my knowledge of banking channels and project leadership into a UX role, where it adds value from day one. I'd love to talk.",
 cMail:"Email me",cNote:"luiseduardobaezlapaix@gmail.com · Distrito Nacional, Dominican Republic",foot:"Designed and built with care.",
-read:"Read the case study",open:"Open case study",close:"Close",ch:"Challenge",ap:"Approach",so:"Solution",im:"Impact",sample:"Sample figures. Replace with your real results.",proto:"Open the interactive prototype",us:"Users",fl:"User flow",de:"Design decisions",cx:"Context",rsH:"Research",insH:"What we learned",vaH:"Heuristic evaluation and cognitive walkthrough",simH:"Try it",simP:"Tap the screen to move through the flow, the same way a user would. Forms, filters and states work. Jump to any part of the journey:",simNow:"Screen",simBack:"Back",simFull:"Full screen",simExit:"Exit full screen",simReset:"Start over",simTry:"Try the prototype",simFull:"Open the full canvas",figma:"View the design in Figma",flC:"Client: from first visit to rating the service",flP:"Service provider: from sign-up to getting paid"},
+read:"Read the case study",open:"Open case study",close:"Close",ch:"Challenge",ap:"Approach",so:"Solution",im:"Impact",sample:"Sample figures. Replace with your real results.",proto:"Open the interactive prototype",us:"Users",fl:"User flow",de:"Design decisions",cx:"Context",rsH:"Research",insH:"What we learned",vaH:"Heuristic evaluation and cognitive walkthrough",simH:"Try it",simP:"Tap the screen to move through the flow, the same way a user would. Forms, filters and states work. Jump to any part of the journey:",simNow:"Screen",simBack:"Back",simFull:"Focus mode",simExit:"Exit focus mode",simReset:"Start over",simTry:"Try the prototype",figma:"View the design in Figma",flC:"Client: from first visit to rating the service",flP:"Service provider: from sign-up to getting paid"},
 es:{skip:"Saltar al contenido",eH:"Formación y <em>certificaciones</em>",eP:"De dónde vienen mi base técnica y mi formación en UX.",nExp:"Experiencia",xH:"Dónde he <em>trabajado</em>",xP:"Líder de proyectos en banca y, antes, operaciones en campo.",nAbout:"Sobre mí",nWork:"Proyectos",nProcess:"Proceso",nContact:"Contacto",
 role:"Líder de Proyectos, Banca y Tecnología, en transición a Diseño UX",
 h1:"He liderado los proyectos. Ahora diseño <em>la experiencia.</em>",
@@ -325,7 +328,7 @@ q:"“Agrega aquí una cita breve de un gerente, colega o stakeholder sobre tu f
 cH:"Diseñemos experiencias que los clientes realmente quieran usar.",
 cP:"Estoy listo para llevar mi conocimiento de los canales bancarios y mi experiencia liderando proyectos a un rol de UX, donde aporte valor desde el primer día. Me encantaría conversar.",
 cMail:"Escríbeme",cNote:"luiseduardobaezlapaix@gmail.com · Distrito Nacional, República Dominicana",foot:"Diseñado y construido con cuidado.",
-read:"Leer el caso",open:"Abrir caso de estudio",close:"Cerrar",ch:"Reto",ap:"Enfoque",so:"Solución",im:"Impacto",sample:"Cifras de ejemplo. Reemplázalas con tus resultados reales.",proto:"Abrir el prototipo interactivo",us:"Usuarios",fl:"Flujo de usuario",de:"Decisiones de diseño",cx:"Contexto",rsH:"Investigación",insH:"Lo que aprendimos",vaH:"Evaluación heurística y recorrido cognitivo",simH:"Pruébalo",simP:"Toca la pantalla para recorrer el flujo como lo haría un usuario. Los formularios, filtros y estados funcionan. Salta a cualquier parte del recorrido:",simNow:"Pantalla",simBack:"Atrás",simFull:"Pantalla completa",simExit:"Salir de pantalla completa",simReset:"Volver al inicio",simTry:"Probar el prototipo",simFull:"Abrir el lienzo completo",figma:"Ver el diseño en Figma",flC:"Cliente: desde la primera visita hasta calificar el servicio",flP:"Proveedor: desde el registro hasta cobrar"}};
+read:"Leer el caso",open:"Abrir caso de estudio",close:"Cerrar",ch:"Reto",ap:"Enfoque",so:"Solución",im:"Impacto",sample:"Cifras de ejemplo. Reemplázalas con tus resultados reales.",proto:"Abrir el prototipo interactivo",us:"Usuarios",fl:"Flujo de usuario",de:"Decisiones de diseño",cx:"Contexto",rsH:"Investigación",insH:"Lo que aprendimos",vaH:"Evaluación heurística y recorrido cognitivo",simH:"Pruébalo",simP:"Toca la pantalla para recorrer el flujo como lo haría un usuario. Los formularios, filtros y estados funcionan. Salta a cualquier parte del recorrido:",simNow:"Pantalla",simBack:"Atrás",simFull:"Modo enfoque",simExit:"Salir del modo enfoque",simReset:"Volver al inicio",simTry:"Probar el prototipo",figma:"Ver el diseño en Figma",flC:"Cliente: desde la primera visita hasta calificar el servicio",flP:"Proveedor: desde el registro hasta cobrar"}};
 const chips={en:["Figma","Wireframing","Prototyping","User flows","User-centered design","Usability testing","User research","Jira","Microsoft Teams","Agile","English"],
 es:["Figma","Wireframing","Prototipado","User flows","Diseño centrado en el usuario","Pruebas de usabilidad","Investigación de usuarios","Jira","Microsoft Teams","Metodologías ágiles","Inglés"]};
 const xp={en:[["Sep 2024 – present","Project Leader, Systems Development","Banco Popular Dominicano",["Lead technology projects aligned with business objectives and technical standards","Estimate costs, timelines and resources in project planning","Coordinate system and application integrations, protecting quality, stability and operational continuity","Manage technical and business stakeholders, bringing clarity to requirements and decisions","Help define digital solutions focused on user experience and business value"]],
@@ -424,10 +427,11 @@ const fill=i=>{const c=cases[i],d=c[L],t=T[L];
 const wireSim=sim=>{const stack=[];const box=sheet.querySelector('.simbox'),ph=sheet.querySelector('.phone'),fr=sheet.querySelector('.scr iframe'),now=sheet.querySelector('#simnow');
  const sec=sheet.querySelector('#sim');
  const fit=()=>{let s;if(sec.classList.contains('full')){const m=innerWidth<=820,side=sec.querySelector('.simside');const aw=m?innerWidth-16:innerWidth-Math.min(320,innerWidth*.3)-140;const ah=m?innerHeight-16-side.offsetHeight-8:innerHeight-56;s=Math.max(.3,Math.min(1.25,aw/426,ah/898));box.style.width=426*s+'px'}else{box.style.width='';s=Math.min(1,box.clientWidth/426)}ph.style.transform=`scale(${s})`;box.style.height=898*s+'px'};
- window.simEnter=()=>{sec.classList.add('full');sheet.classList.add('simon');fit();sec.querySelector('#simexit').focus();const d=document.documentElement;if(d.requestFullscreen&&matchMedia('(pointer:fine)').matches)d.requestFullscreen().catch(()=>{})};
- window.simExit=()=>{if(!sec.classList.contains('full'))return;sec.classList.remove('full');sheet.classList.remove('simon');fit();if(document.fullscreenElement)document.exitFullscreen().catch(()=>{});sec.scrollIntoView({block:'start'})};
+ const outside=()=>{const o=[...document.body.children].filter(el=>el!==modal&&el.tagName!=='SCRIPT');let n=sec;while(n&&n!==sheet){[...n.parentElement.children].forEach(c=>{if(c!==n)o.push(c)});n=n.parentElement}return o};
+ window.simEnter=()=>{sec.classList.add('full');outside().forEach(c=>{c.inert=true;c.classList.add('blurout')});sheet.classList.add('simon');fit();sec.querySelector('#simexit').focus()};
+ window.simExit=()=>{if(!sec.classList.contains('full'))return;sec.classList.remove('full');outside().forEach(c=>{if(sheet.contains(c))c.inert=false;c.classList.remove('blurout')});sheet.classList.remove('simon');fit();sec.querySelector('#simfull').focus({preventScroll:true})};
  sec.querySelector('#simfull').onclick=simEnter;sec.querySelector('#simexit').onclick=simExit;
- if(!window.simWired){window.simWired=1;addEventListener('resize',()=>window.simFit&&simFit());document.addEventListener('fullscreenchange',()=>{if(!document.fullscreenElement&&window.simExit)simExit()})}
+ if(!window.simWired){window.simWired=1;addEventListener('resize',()=>window.simFit&&simFit())}
  window.simFit=fit;
  if(window.simRO)simRO.disconnect();window.simRO=new ResizeObserver(fit);simRO.observe(box);fit();
  const mark=()=>{let n='';try{n=(fr.contentWindow.location.pathname.split('/').pop()||'').replace('.dc.html','')}catch(e){}
