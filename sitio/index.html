@@ -1,0 +1,444 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Luis Báez — Portafolio UX</title>
+<meta name="description" content="Portafolio UX de Luis Báez: caso de estudio Skilled, de la investigación de usuarios a un MVP móvil interactivo que puedes probar en el navegador.">
+<meta property="og:title" content="Luis Báez — Portafolio UX">
+<meta property="og:description" content="Caso de estudio Skilled: investigación, flujos, decisiones de diseño y un simulador interactivo del MVP.">
+<meta property="og:type" content="website">
+<link rel="icon" href="skilled/logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: calm, confident, personal; a career story told plainly with evidence.
+   IDEA: an editorial magazine feature about one person's move from banking projects into design.
+   PICTURE: a warm accent orb over a drawn "journey" path from a spreadsheet grid to an interface card.
+   COLOUR and TYPE: warm paper and deep earth ink, terracotta accent, olive support; Instrument Serif + DM Sans.
+   LAYOUT: full-width bands, hero with picture, about with stats, alternating case cards, dark process band, contact. */
+:root{color-scheme:light dark;
+--bg:light-dark(#f4efe6,#16130f);--bg2:light-dark(#ebe3d5,#1f1b16);--ink:light-dark(#1d1a16,#f1ebe1);
+--mute:light-dark(#6b6257,#a89e90);--line:light-dark(#d6cbb8,#3a332a);--acc:#c4572e;--olive:light-dark(#5d6b3a,#9fb070);
+--dark:#1d1a16;--darkink:#f1ebe1;--card:light-dark(#fbf8f2,#221e18)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "DM Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Instrument Serif",Georgia,serif;font-weight:400;line-height:1.05;text-wrap:balance;margin:0}
+h1{font-size:clamp(46px,8vw,104px);letter-spacing:-.01em}
+h2{font-size:clamp(34px,4.6vw,52px)}
+h3{font-size:clamp(26px,3vw,34px)}
+em{font-style:italic;color:var(--acc)}
+a{color:inherit}
+p{margin:0 0 1em;max-width:62ch}
+.wrap{max-width:1240px;margin:0 auto}
+.band{padding:clamp(56px,8vw,120px) max(5vw,18px)}
+.grain{pointer-events:none;position:fixed;inset:0;z-index:50;opacity:.06;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+/* nav */
+nav{position:sticky;top:0;z-index:40;background:color-mix(in srgb,var(--bg) 86%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;align-items:center;justify-content:space-between;padding:14px max(5vw,18px)}
+.logo{font-family:"Instrument Serif",serif;font-size:26px;text-decoration:none}
+nav ul{list-style:none;display:flex;flex-wrap:wrap;gap:4px 22px;margin:0;padding:0}
+nav ul a{text-decoration:none;color:var(--mute);font-size:15px;padding:10px 0;display:inline-block}
+nav ul a:hover,nav ul a:focus-visible{color:var(--ink)}
+/* hero */
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:clamp(24px,4vw,64px);align-items:center}
+.hero .lede{font-size:clamp(18px,1.6vw,21px);color:var(--mute);margin-top:28px}
+.role{display:inline-flex;gap:10px;align-items:center;font-size:15px;color:var(--mute);margin-bottom:22px}
+.role i{width:9px;height:9px;border-radius:50%;background:var(--olive);box-shadow:0 0 0 5px color-mix(in srgb,var(--olive) 25%,transparent)}
+.btns{display:flex;flex-wrap:wrap;gap:12px;margin-top:34px}
+.btn{position:relative;overflow:hidden;display:inline-flex;align-items:center;min-height:48px;padding:0 24px;border-radius:999px;border:1.5px solid var(--ink);text-decoration:none;font-weight:500;font-size:16px;background:none;color:var(--ink);cursor:pointer;font-family:inherit;z-index:0}
+.btn::before{content:"";position:absolute;inset:0;background:var(--ink);transform:translateY(101%);transition:transform .35s cubic-bezier(.7,0,.2,1);z-index:-1}
+.btn:hover,.btn:focus-visible{color:var(--bg)}.btn:hover::before,.btn:focus-visible::before{transform:none}
+.btn.solid{background:var(--acc);border-color:var(--acc);color:#fff}
+.btn.solid::before{background:var(--ink)}
+:focus-visible{outline:2px solid var(--acc);outline-offset:3px}
+.art{position:relative;aspect-ratio:1/1;max-height:560px;width:100%}
+.art svg{position:absolute;inset:0;width:100%;height:100%}
+.orb{transform-origin:330px 170px;animation:float 9s ease-in-out infinite}
+@keyframes float{50%{transform:translate(-14px,18px) scale(1.04)}}
+.up{opacity:0;transform:translateY(26px);transition:opacity .9s ease,transform .9s cubic-bezier(.2,.7,.2,1)}
+.up.in{opacity:1;transform:none}
+/* about */
+.about{background:var(--bg2)}
+.about .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:clamp(28px,5vw,80px)}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:36px;border-top:1px solid var(--line);padding-top:26px}
+.stats b{display:block;font-family:"Instrument Serif",serif;font-weight:400;font-size:clamp(40px,5vw,60px);line-height:1;color:var(--acc)}
+.stats span{font-size:15px;color:var(--mute)}
+.note{font-size:13px;color:var(--mute);margin-top:14px}
+/* work */
+.head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:16px;margin-bottom:clamp(32px,5vw,64px)}
+.head p{color:var(--mute);margin:0}
+.case{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(22px,4vw,56px);align-items:center;padding:clamp(20px,3vw,32px);border-radius:28px;background:var(--card);border:1px solid var(--line);margin-bottom:28px;cursor:pointer;transition:transform .5s cubic-bezier(.2,.7,.2,1),box-shadow .5s}
+.case:hover,.case:focus-visible{transform:translateY(-6px);box-shadow:0 30px 60px -30px rgba(60,35,15,.35)}
+.case:nth-child(even) .vis{order:2}
+.vis{aspect-ratio:4/3;border-radius:20px;overflow:hidden;position:relative}
+.vis svg{position:absolute;inset:0;width:100%;height:100%;transition:transform .8s cubic-bezier(.2,.7,.2,1)}
+.case:hover .vis svg{transform:scale(1.05)}
+.tags{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 18px}
+.tags span{font-size:13px;padding:5px 12px;border:1px solid var(--line);border-radius:999px;color:var(--mute)}
+.case .res{display:flex;gap:12px;align-items:baseline;margin:6px 0 20px}
+.case .res b{font-family:"Instrument Serif",serif;font-weight:400;font-size:44px;color:var(--acc);line-height:1}
+.more{font-weight:500;text-decoration:underline;text-underline-offset:5px}
+/* process */
+.process{background:var(--dark);color:var(--darkink)}
+.process .head p{color:#a89e90}
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1px;background:#3a332a;border:1px solid #3a332a;border-radius:24px;overflow:hidden}
+.step{background:var(--dark);padding:30px 26px 34px;transition:background .4s}
+.step:hover{background:#2a241d}
+.step svg{width:52px;height:52px;margin-bottom:22px}
+.step h3{font-size:28px;margin-bottom:10px}
+.step p{color:#b9ae9f;font-size:16px;margin:0}
+/* quote */
+.quote .wrap{max-width:900px;text-align:center}
+.quote blockquote{margin:0;font-family:"Instrument Serif",serif;font-size:clamp(28px,3.6vw,44px);line-height:1.2;text-wrap:balance}
+.quote cite{display:block;margin-top:22px;font-style:normal;color:var(--mute);font-size:15px}
+/* contact */
+.contact{background:var(--acc);color:#fff}
+.contact h2{font-size:clamp(44px,7vw,92px);max-width:14ch}
+.contact p{color:#fbe4d8;font-size:19px;margin-top:22px}
+.contact .btn{border-color:#fff;color:#fff}.contact .btn::before{background:#fff}.contact .btn:hover,.contact .btn:focus-visible{color:var(--acc)}
+.contact .note{color:#fbe4d8}
+footer{padding:28px max(5vw,18px);font-size:14px;color:var(--mute)}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px}
+/* modal */
+.modal{position:fixed;inset:0;z-index:70;background:rgba(20,16,12,.55);display:none;align-items:flex-end;justify-content:center}
+.modal.open{display:flex}
+.sheet{background:var(--bg);width:min(980px,100%);max-height:92vh;overflow:auto;border-radius:28px 28px 0 0;padding:clamp(24px,5vw,60px);animation:rise .5s cubic-bezier(.2,.7,.2,1)}
+@keyframes rise{from{transform:translateY(60px);opacity:0}}
+.sheet .x{position:sticky;top:0;float:right;width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:var(--bg);color:var(--ink);font-size:22px;cursor:pointer}
+.sheet .vis{margin:26px 0 34px;aspect-ratio:16/7}
+.sec{display:grid;grid-template-columns:minmax(0,180px) minmax(0,1fr);gap:8px 32px;padding:24px 0;border-top:1px solid var(--line)}
+.sec h4{margin:0;font-family:"Instrument Serif",serif;font-weight:400;font-size:26px;color:var(--acc)}
+.sec ul{margin:0;padding-left:1.1em}.sec li{margin-bottom:.5em}
+.metrics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.metrics div{background:var(--bg2);border-radius:18px;padding:18px}
+.metrics b{display:block;font-family:"Instrument Serif",serif;font-weight:400;font-size:40px;line-height:1;color:var(--acc)}
+.metrics span{font-size:14px;color:var(--mute)}
+@media(max-width:900px){.steps{grid-template-columns:repeat(2,minmax(0,1fr))}.about .wrap{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:720px){.hero .wrap,.case{grid-template-columns:minmax(0,1fr)}.case:nth-child(even) .vis{order:0}.art{max-height:340px;max-width:420px;margin:0 auto}.sec{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:520px){.steps{grid-template-columns:minmax(0,1fr)}.stats,.metrics{grid-template-columns:minmax(0,1fr)}nav ul{gap:4px 16px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}.up{opacity:1;transform:none}}
+
+.lang{display:inline-flex;border:1px solid var(--line);border-radius:999px;padding:3px;gap:2px}
+.lang button{min-width:44px;min-height:38px;border:0;border-radius:999px;background:none;color:var(--mute);font:500 14px "DM Sans",sans-serif;cursor:pointer}
+.lang button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:26px}
+.chips span{font-size:14px;padding:6px 14px;border-radius:999px;background:var(--bg);border:1px solid var(--line)}
+.proto{display:inline-flex;margin-top:6px}
+.duo{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.duo div{background:var(--bg2);border-radius:18px;padding:18px}
+.duo b{display:block;font-weight:600;margin-bottom:6px}.duo span{font-size:15px;color:var(--mute)}
+.lane{font-weight:600;margin:4px 0 12px}
+.flow{list-style:none;display:flex;flex-wrap:wrap;gap:12px 30px;padding:0;margin:0 0 24px}
+.flow li{position:relative;background:var(--bg2);border-radius:14px;padding:10px 14px;font-size:15px;max-width:240px}
+.flow li:not(:last-child)::after{content:"\2192";position:absolute;right:-22px;top:9px;color:var(--acc)}
+.flow li b{display:inline-grid;place-items:center;width:22px;height:22px;border-radius:50%;background:var(--acc);color:#fff;font-size:12px;margin-right:6px}
+.flow small{display:block;font-size:13px;color:var(--mute);margin-top:4px}
+.dec{margin:0;padding-left:1.1em}.dec li{margin-bottom:.6em}
+.bars{display:grid;gap:8px;margin:0 0 22px}
+.bar{display:grid;grid-template-columns:minmax(0,12em) minmax(0,1fr) 3.2em;gap:12px;align-items:center;font-size:15px}
+.bar i{display:block;height:14px;border-radius:7px;background:var(--acc);min-width:4px}
+.bar span:last-child{text-align:right;color:var(--mute)}
+.sim{display:inline-block;font-size:14px;font-weight:600;padding:6px 12px;border-radius:10px;border:1.5px dashed var(--acc);color:var(--acc)}
+.he{display:grid;gap:12px;margin:0 0 24px}
+.he div{background:var(--bg2);border-radius:16px;padding:16px 18px}
+.he b{display:block;margin:8px 0 4px}.he p{margin:0 0 6px;font-size:15px}.he small{font-size:13px;color:var(--mute)}
+.sev{display:inline-block;font-size:13px;font-weight:600;padding:2px 10px;border-radius:999px;color:#fff;background:var(--olive)}
+.sev.s4{background:#a8321a}.sev.s3{background:var(--acc)}.sev.s1{background:var(--mute)}
+#sim{grid-template-columns:minmax(0,1fr)}
+.simw{display:grid;grid-template-columns:minmax(0,426px) minmax(0,1fr);gap:28px;align-items:start}
+.simbox{position:relative;width:100%;max-width:426px}
+.phone{position:absolute;left:0;top:0;width:426px;height:898px;transform-origin:0 0;border-radius:64px;background:#111;padding:12px;box-shadow:0 0 0 2px #3a3a3a inset,0 30px 60px -20px rgba(0,0,0,.45)}
+.isl{position:absolute;z-index:2;left:50%;top:24px;width:124px;height:36px;margin-left:-62px;border-radius:20px;background:#000;pointer-events:none}
+.scr{width:402px;height:874px;border-radius:52px;overflow:hidden;background:#8DC6FE}
+.scr iframe{border:0;width:430px;height:932px;transform:scale(.93489);transform-origin:0 0;display:block}
+.jumps{display:flex;flex-wrap:wrap;gap:8px}
+.jumps button{min-height:44px;padding:0 16px;border-radius:999px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:500 15px "DM Sans",sans-serif;cursor:pointer}
+.jumps button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.now{margin-top:18px;color:var(--mute)}.now b{color:var(--ink)}
+@media(max-width:820px){.simw{grid-template-columns:minmax(0,1fr)}.simbox{margin:0 auto}}
+.simx{display:none}
+.sheet.simon{animation:none}
+#sim.full{position:fixed;inset:0;z-index:90;margin:0;background:#17130f;color:#f3eee6;padding:clamp(12px,3vw,32px);display:flex;flex-direction:column;justify-content:center;overflow:hidden}
+#sim.full>h4{display:none}
+#sim.full .simw{grid-template-columns:auto minmax(0,320px);justify-content:center;align-items:center;gap:clamp(20px,4vw,56px)}
+#sim.full .simbox{max-width:none;margin:0}
+#sim.full .simside p{color:#cfc6b8}#sim.full .now b{color:#fff}
+#sim.full .jumps button{background:transparent;color:#f3eee6;border-color:#4a4038}
+#sim.full .jumps button[aria-pressed=true]{background:#f3eee6;color:#17130f;border-color:#f3eee6}
+#sim.full .btn{border-color:#f3eee6;color:#f3eee6}#sim.full .btn::before{background:#f3eee6}#sim.full .btn:hover,#sim.full .btn:focus-visible{color:#17130f}
+#sim.full .simx{display:flex;align-items:center;justify-content:center;position:fixed;top:14px;right:14px;z-index:2;width:48px;height:48px;border-radius:50%;border:1px solid #4a4038;background:#17130f;color:#f3eee6;font-size:26px;cursor:pointer}
+#sim.full #simfull{display:none}
+@media(max-width:820px){#sim.full{padding:8px 8px 0;justify-content:flex-start}#sim.full .simw{grid-template-columns:minmax(0,1fr);gap:8px;justify-items:center}#sim.full .simside>p,#sim.full .jumps{display:none}#sim.full .simside .btns{margin-top:4px!important;justify-content:center}#sim.full .simside .btn{min-height:40px}#sim.full .simx{top:8px;right:8px}}
+.xp{border-top:1px solid var(--line)}
+.xp article{display:grid;grid-template-columns:minmax(0,220px) minmax(0,1fr);gap:8px 32px;padding:28px 0;border-bottom:1px solid var(--line)}
+.xp time{color:var(--mute);font-size:15px}
+.xp .org{color:var(--acc);margin:6px 0 12px}
+.xp ul{margin:0;padding-left:1.1em}.xp li{margin-bottom:.4em}
+@media(max-width:720px){.xp article{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:520px){.bar{grid-template-columns:minmax(0,1fr) 3.2em}.bar i{grid-column:1/-1;grid-row:2}}
+@media(max-width:520px){.duo{grid-template-columns:minmax(0,1fr)}}
+</style>
+</head>
+<body>
+<div class="grain" aria-hidden="true"></div>
+
+<nav><div class="wrap">
+  <a class="logo" href="#top">Luis Báez</a>
+  <ul><li><a href="#about" data-t="nAbout"></a></li><li><a href="#exp" data-t="nExp"></a></li><li><a href="#work" data-t="nWork"></a></li><li><a href="#process" data-t="nProcess"></a></li><li><a href="#contact" data-t="nContact"></a></li></ul>
+  <div class="lang" role="group" aria-label="Language / Idioma"><button type="button" data-l="es" aria-pressed="true">ES</button><button type="button" data-l="en" aria-pressed="false">EN</button></div>
+</div></nav>
+
+<header class="band hero" id="top"><div class="wrap">
+  <div>
+    <div class="role up"><i></i><span data-t="role"></span></div>
+    <h1 class="up" data-t="h1"></h1>
+    <p class="lede up" data-t="lede"></p>
+    <div class="btns up"><a class="btn solid" href="#work" data-t="bWork"></a><a class="btn" href="#contact" data-t="bTouch"></a></div>
+  </div>
+  <div class="art up" aria-hidden="true">
+    <svg viewBox="0 0 440 440">
+      <defs>
+        <radialGradient id="og" cx="35%" cy="35%"><stop offset="0" stop-color="#f0a072"/><stop offset=".6" stop-color="#c4572e"/><stop offset="1" stop-color="#8a3517"/></radialGradient>
+        <linearGradient id="cg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fffaf2"/><stop offset="1" stop-color="#efe5d4"/></linearGradient>
+      </defs>
+      <circle class="orb" cx="330" cy="170" r="92" fill="url(#og)"/>
+      <g transform="translate(30 210)">
+        <rect x="6" y="10" width="170" height="150" rx="14" fill="#000" opacity=".12"/>
+        <rect width="170" height="150" rx="14" fill="#e6dccb" stroke="#b8a98f"/>
+        <g stroke="#b8a98f"><path d="M0 30H170M0 60H170M0 90H170M0 120H170M42 0V150M85 0V150M128 0V150"/></g>
+        <rect x="46" y="64" width="36" height="22" fill="#c4572e" opacity=".35"/>
+      </g>
+      <path d="M150 230 C 210 140, 240 330, 300 260" fill="none" stroke="#5d6b3a" stroke-width="3" stroke-dasharray="2 9" stroke-linecap="round"/>
+      <g transform="translate(220 250)">
+        <rect x="8" y="12" width="190" height="160" rx="22" fill="#000" opacity=".15"/>
+        <rect width="190" height="160" rx="22" fill="url(#cg)" stroke="#d6cbb8"/>
+        <rect x="18" y="20" width="70" height="10" rx="5" fill="#1d1a16"/>
+        <rect x="18" y="40" width="120" height="8" rx="4" fill="#b8a98f"/>
+        <rect x="18" y="64" width="154" height="34" rx="10" fill="#fff" stroke="#d6cbb8"/>
+        <circle cx="36" cy="81" r="7" fill="#5d6b3a"/>
+        <rect x="52" y="77" width="80" height="8" rx="4" fill="#d6cbb8"/>
+        <rect x="18" y="112" width="154" height="34" rx="17" fill="#c4572e"/>
+        <rect x="70" y="125" width="50" height="8" rx="4" fill="#fff"/>
+      </g>
+    </svg>
+  </div>
+</div></header>
+
+<section class="band about" id="about"><div class="wrap">
+  <h2 class="up" data-t="aH"></h2>
+  <div class="up">
+    <p data-t="a1"></p>
+    <p data-t="a2"></p>
+    <p data-t="a3"></p>
+    <div class="stats">
+      <div><b>2+</b><span data-t="s1"></span></div>
+      <div><b>3</b><span data-t="s2"></span></div>
+      <div><b>25</b><span data-t="s3"></span></div>
+    </div>
+    <div class="chips" id="chips"></div>
+  </div>
+</div></section>
+
+<section class="band" id="exp"><div class="wrap">
+  <div class="head up"><h2 data-t="xH"></h2><p data-t="xP"></p></div>
+  <div class="xp up" id="xp"></div>
+</div></section>
+
+<section class="band" id="edu"><div class="wrap">
+  <div class="head up"><h2 data-t="eH"></h2><p data-t="eP"></p></div>
+  <div class="xp up" id="ed"></div>
+</div></section>
+
+<section class="band" id="work"><div class="wrap">
+  <div class="head up"><h2 data-t="wH"></h2><p data-t="wP"></p></div>
+  <div id="cases"></div>
+</div></section>
+
+<section class="band process" id="process"><div class="wrap">
+  <div class="head up"><h2 data-t="pH"></h2><p data-t="pP"></p></div>
+  <div class="steps up" id="steps"></div>
+</div></section>
+
+
+<section class="band contact" id="contact"><div class="wrap">
+  <h2 class="up" data-t="cH"></h2>
+  <p class="up" data-t="cP"></p>
+  <div class="btns up"><a class="btn" href="mailto:luiseduardobaezlapaix@gmail.com" data-t="cMail"></a><a class="btn" href="https://www.linkedin.com/in/luis-baez-172a453a8/" target="_blank" rel="noopener">LinkedIn</a></div>
+  <p class="note" data-t="cNote"></p>
+</div></section>
+
+<footer><div class="wrap"><span>© 2026 Luis Báez</span><span data-t="foot"></span></div></footer>
+
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="mt"><div class="sheet" id="sheet"></div></div>
+
+<script>
+{
+const T={
+en:{eH:"Education and <em>certifications</em>",eP:"Where my technical foundation and my UX training come from.",nExp:"Experience",xH:"Where I've <em>worked</em>",xP:"Project leader in banking and, before that, operations in the field.",nAbout:"About",nWork:"Work",nProcess:"Process",nContact:"Contact",
+role:"Project Leader, Banking &amp; Tech, moving into UX design",
+h1:"I've led the projects. Now I design <em>the experience.</em>",
+lede:"I'm Luis, a systems engineer and project leader at Banco Popular Dominicano. I know our digital channels from the inside, and I've seen where customers get stuck. Now I design the interactions that help them finish what they came to do.",
+bWork:"See the case study",bTouch:"Get in touch",
+aH:"From managing delivery to designing <em>what gets delivered.</em>",
+a1:"At Banco Popular I work between business, technology and the people who use our products. I lead systems development projects: I estimate costs and timelines, coordinate integrations and manage technical and business stakeholders, but what stayed with me most was seeing how a single design decision can make a customer's life easier or harder.",
+a2:"That's what pulled me toward UX. I already know how our electronic channels work, how to align business, risk and technology teams, and how to ship within real constraints. I'm adding user research, information architecture, interaction design and prototyping so I can solve those problems at the source.",
+a3:"My goal is simple: experiences that are intuitive, accessible and useful for customers, and that also meet the bank's business objectives.",
+s1:"years leading technology projects at Banco Popular",s2:"digital channels I know well: Telebanco, Internet Banking, Mobile",s3:"interactive screens designed for the Skilled MVP",
+
+wH:"Case <em>study</em>",wP:"A mobile product, from research to an interactive prototype.",
+wNote:"Metrics in the first two case studies are sample figures. Replace them with your real results, or describe them as goals, before sharing.",
+pH:"How I <em>work</em>",pP:"A designer's process, with a project leader's discipline.",
+q:"“Add a short quote here from a manager, colleague or stakeholder about how you work.”",qc:"Their name, their role",
+cH:"Let's design experiences customers actually want to use.",
+cP:"I'm ready to bring my knowledge of banking channels and project leadership into a UX role, where it adds value from day one. I'd love to talk.",
+cMail:"Email me",cNote:"luiseduardobaezlapaix@gmail.com · Distrito Nacional, Dominican Republic",foot:"Designed and built with care.",
+read:"Read the case study",open:"Open case study",close:"Close",ch:"Challenge",ap:"Approach",so:"Solution",im:"Impact",sample:"Sample figures. Replace with your real results.",proto:"Open the interactive prototype",us:"Users",fl:"User flow",de:"Design decisions",cx:"Context",rsH:"Research",insH:"What we learned",vaH:"Heuristic evaluation and cognitive walkthrough",simH:"Try it",simP:"Tap the screen to move through the flow, the same way a user would. Forms, filters and states work. Jump to any part of the journey:",simNow:"Screen",simBack:"Back",simFull:"Full screen",simExit:"Exit full screen",simReset:"Start over",simTry:"Try the prototype",simFull:"Open the full canvas",figma:"View the design in Figma",flC:"Client: from first visit to rating the service",flP:"Service provider: from sign-up to getting paid"},
+es:{eH:"Formación y <em>certificaciones</em>",eP:"De dónde vienen mi base técnica y mi formación en UX.",nExp:"Experiencia",xH:"Dónde he <em>trabajado</em>",xP:"Líder de proyectos en banca y, antes, operaciones en campo.",nAbout:"Sobre mí",nWork:"Proyectos",nProcess:"Proceso",nContact:"Contacto",
+role:"Líder de Proyectos, Banca y Tecnología, en transición a Diseño UX",
+h1:"He liderado los proyectos. Ahora diseño <em>la experiencia.</em>",
+lede:"Soy Luis, ingeniero en sistemas y líder de proyectos en el Banco Popular Dominicano. Conozco nuestros canales digitales desde adentro y he visto dónde se traban los clientes. Ahora diseño las interacciones que les ayudan a completar lo que vinieron a hacer.",
+bWork:"Ver caso de estudio",bTouch:"Contáctame",
+aH:"De gestionar la entrega a diseñar <em>lo que se entrega.</em>",
+a1:"En el Banco Popular trabajo entre el negocio, la tecnología y las personas que usan nuestros productos. Lidero proyectos de desarrollo de sistemas: estimo costos y tiempos, coordino integraciones y gestiono stakeholders técnicos y de negocio, pero lo que más me marcó fue ver cómo una decisión de diseño puede facilitarle o complicarle la vida a un cliente.",
+a2:"Eso es lo que me llevó a UX. Ya conozco cómo funcionan nuestros canales electrónicos, cómo alinear a los equipos de negocio, riesgo y tecnología, y cómo entregar dentro de restricciones reales. Estoy sumando investigación de usuarios, arquitectura de información, diseño de interacción y prototipado para resolver esos problemas desde el origen.",
+a3:"Mi objetivo es claro: experiencias intuitivas, accesibles y útiles para el cliente, que al mismo tiempo cumplan los objetivos de negocio del banco.",
+s1:"años liderando proyectos tecnológicos en el Banco Popular",s2:"canales digitales que conozco a fondo: Telebanco, Internet Banking, Mobile",s3:"pantallas interactivas diseñadas para el MVP de Skilled",
+
+wH:"Caso de <em>estudio</em>",wP:"Un producto móvil, desde la investigación hasta el prototipo interactivo.",
+wNote:"Las métricas de los dos primeros casos son cifras de ejemplo. Reemplázalas con tus resultados reales, o preséntalas como metas, antes de compartir.",
+pH:"Cómo <em>trabajo</em>",pP:"Un proceso de diseño, con la disciplina de un líder de proyectos.",
+q:"“Agrega aquí una cita breve de un gerente, colega o stakeholder sobre tu forma de trabajar.”",qc:"Su nombre, su cargo",
+cH:"Diseñemos experiencias que los clientes realmente quieran usar.",
+cP:"Estoy listo para llevar mi conocimiento de los canales bancarios y mi experiencia liderando proyectos a un rol de UX, donde aporte valor desde el primer día. Me encantaría conversar.",
+cMail:"Escríbeme",cNote:"luiseduardobaezlapaix@gmail.com · Distrito Nacional, República Dominicana",foot:"Diseñado y construido con cuidado.",
+read:"Leer el caso",open:"Abrir caso de estudio",close:"Cerrar",ch:"Reto",ap:"Enfoque",so:"Solución",im:"Impacto",sample:"Cifras de ejemplo. Reemplázalas con tus resultados reales.",proto:"Abrir el prototipo interactivo",us:"Usuarios",fl:"Flujo de usuario",de:"Decisiones de diseño",cx:"Contexto",rsH:"Investigación",insH:"Lo que aprendimos",vaH:"Evaluación heurística y recorrido cognitivo",simH:"Pruébalo",simP:"Toca la pantalla para recorrer el flujo como lo haría un usuario. Los formularios, filtros y estados funcionan. Salta a cualquier parte del recorrido:",simNow:"Pantalla",simBack:"Atrás",simFull:"Pantalla completa",simExit:"Salir de pantalla completa",simReset:"Volver al inicio",simTry:"Probar el prototipo",simFull:"Abrir el lienzo completo",figma:"Ver el diseño en Figma",flC:"Cliente: desde la primera visita hasta calificar el servicio",flP:"Proveedor: desde el registro hasta cobrar"}};
+const chips={en:["Figma","Wireframing","Prototyping","User flows","User-centered design","Usability testing","User research","Jira","Microsoft Teams","Agile","English"],
+es:["Figma","Wireframing","Prototipado","User flows","Diseño centrado en el usuario","Pruebas de usabilidad","Investigación de usuarios","Jira","Microsoft Teams","Metodologías ágiles","Inglés"]};
+const xp={en:[["Sep 2024 – present","Project Leader, Systems Development","Banco Popular Dominicano",["Lead technology projects aligned with business objectives and technical standards","Estimate costs, timelines and resources in project planning","Coordinate system and application integrations, protecting quality, stability and operational continuity","Manage technical and business stakeholders, bringing clarity to requirements and decisions","Help define digital solutions focused on user experience and business value"]],
+ ["Oct 2022 – May 2023","Operations Leader","Grupo Leconte LLC",["Led a field team installing home appliances","Planned and optimized installation routes across the city, improving delivery times","Scheduled services directly with customers and supervised the quality of every installation","Documented completed services and followed up to make sure the company was paid on time"]]],
+es:[["Sep. 2024 – actualidad","Líder de Proyectos, Desarrollo de Sistemas","Banco Popular Dominicano",["Lidero proyectos tecnológicos alineados con los objetivos de negocio y los estándares técnicos","Estimo costos, tiempos y recursos en la planificación de proyectos","Coordino la integración de sistemas y aplicaciones, cuidando calidad, estabilidad y continuidad operativa","Gestiono stakeholders técnicos y de negocio para dar claridad a los requerimientos y facilitar decisiones","Contribuyo a definir soluciones digitales con enfoque en la experiencia del usuario y el valor para el negocio"]],
+ ["Oct. 2022 – may. 2023","Líder de Operaciones","Grupo Leconte LLC",["Lideré un equipo de instalación de electrodomésticos en campo","Planifiqué y optimicé rutas de instalación en la ciudad, mejorando los tiempos de entrega","Coordiné directamente con los clientes el agendamiento de servicios y supervisé la calidad de cada instalación","Documenté los servicios completados y di seguimiento para asegurar el cobro oportuno"]]]};
+const ed={en:[["2019 – 2023","Systems Engineering","PUCMM",["Thesis: Skilled, an app for hiring trusted home services (see the case study)"]],
+ ["UX training","Certifications","Google",["Foundations of UX Design (completed)","Start the UX Design Process: Empathize, Define, and Ideate (completed)","Google UX Design Professional Certificate (in progress)"]]],
+es:[["2019 – 2023","Ingeniería en Sistemas","PUCMM",["Tesis: Skilled, una app para contratar servicios del hogar confiables (ver el caso de estudio)"]],
+ ["Formación UX","Certificaciones","Google",["Foundations of UX Design (completado)","Start the UX Design Process: Empathize, Define, and Ideate (completado)","Google UX Design Professional Certificate (en curso)"]]]};
+const cases=[
+ {id:"skilled",v:2,figma:"https://www.figma.com/design/2PEu8TAtEtj3xbMaPpQGD3/Skilled-%C2%B7-MVP-App-M%C3%B3vil-%E2%80%94-Luis-B%C3%A1ez?node-id=0-1",sim:{start:"Main",jumps:["Main","ClientHome","ProviderProfile","Checkout","Tracking","ProDashboard","ProRequest"],
+  names:{es:{Main:"Bienvenida",Login:"Iniciar sesión",Register:"Registro de cliente",ProviderRegister:"Registro de proveedor",ForgotPassword:"Olvidé mi contraseña",ClientHome:"Inicio del cliente",Providers:"Lista de plomeros",ProviderProfile:"Perfil del proveedor",BookService:"Reservar servicio",Cart:"Carrito",Checkout:"Checkout",AddCard:"Agregar tarjeta",OrderConfirmed:"Reserva confirmada",Tracking:"Seguimiento",Chat:"Chat",RateService:"Calificar",Bookings:"Mis reservas",Wallet:"Billetera",Account:"Cuenta",ProDashboard:"Panel del proveedor",ProRequest:"Solicitud de trabajo",ProActiveJob:"Trabajo activo",ProSchedule:"Mis trabajos",ProEarnings:"Ganancias",ProProfile:"Perfil profesional"},
+   en:{Main:"Welcome",Login:"Log in",Register:"Client sign-up",ProviderRegister:"Provider sign-up",ForgotPassword:"Forgot password",ClientHome:"Client home",Providers:"Plumbers list",ProviderProfile:"Provider profile",BookService:"Book service",Cart:"Cart",Checkout:"Checkout",AddCard:"Add card",OrderConfirmed:"Booking confirmed",Tracking:"Tracking",Chat:"Chat",RateService:"Rate service",Bookings:"My bookings",Wallet:"Wallet",Account:"Account",ProDashboard:"Provider home",ProRequest:"Job request",ProActiveJob:"Active job",ProSchedule:"My jobs",ProEarnings:"Earnings",ProProfile:"Pro profile"}}},c:["#334A5F","#FEC30C"],m:"25",
+  en:{t:"Skilled, a home services app",sub:"From a university research project to a two-sided mobile MVP for hiring trusted home pros in the Dominican Republic",tags:["User research","Surveys","Information architecture","Interaction design","Mobile"],ml:"interactive mobile screens",
+   ctx:"My final project for the Systems Engineering degree at PUCMM, done in a team of two: market research, problem definition, proposed solution and technical plan. I brought first-hand context from leading a field installation team, where I scheduled home visits and dealt with clients every day. From that work I designed a complete interactive MVP.",
+   ch:"In the Dominican Republic many plumbers, electricians and cleaners work informally, so hiring one depends on word of mouth. Clients can't verify skills or background, don't know the final price in advance, and have nowhere to turn if the job goes wrong. Providers depend on referrals and have no record of their work or reputation.",
+   rs:["<b>Desk research.</b> Services lead the Dominican economy, and the urban population grew from 56.7% to 81.7% between 1994 and 2018 (World Bank), concentrating demand for home services in cities.","<b>Competitive review.</b> Fixando (local, web only, a broad catalogue that goes well beyond the home) and TaskRabbit (international, web and app). Neither offered a mobile-first experience focused on verified home pros in the Dominican market.","<b>Survey.</b> Respondents chose the home services they request most, how often they hire them, and why."],
+   b1:"Most requested services, % of responses",b1d:[["Home cleaning",35],["Plumbing",26],["Electrical",18],["Interior painting",9],["Gardening",7],["Carpentry",5]],
+   b2:"Main reason for hiring, number of responses",b2d:[["Convenience",42],["Lack of skills",18],["Professional quality",8],["Saving time",8],["Special events",4]],
+   b2n:"Reason counts are read from the chart in the thesis and are approximate.",
+   ins:["Cleaning is the most requested service, but plumbing and electrical together reach 44%: skilled jobs where trust matters most.","Convenience is the main reason to hire, more than all the other reasons combined.","Most people hire occasionally. Those who hire on demand do it because they lack the skills, which explains the demand for plumbers and electricians."],
+   us:[["Client","A busy homeowner or renter, or an older person who needs help. Wants to see price, reviews and arrival time before committing, and to pay safely."],["Service provider","An independent plumber, cleaner or electrician. Wants steady jobs nearby, to know what each job pays, and to get paid on time without chasing clients."]],
+   ap:["Turned the research into three objectives: trust in the provider, transparent prices and speed","Mapped the app's functions in a concept map (search and filters, provider profiles, scheduling, payment, ratings) and the client and provider processes in a process diagram","Organized the app into four areas: sign-in, discover and book, track and account, and the provider workspace","Built every flow as an interactive prototype, including errors, empty states and confirmations, and applied mobile banking patterns to checkout and the wallet"],
+   fc:[["Welcome"],["Log in or sign up","Forgot password · continue without an account"],["Home"],["Browse plumbers","Filters, search with no results"],["Provider profile"],["Pick date and time"],["Cart"],["Checkout","Add a card · promo code"],["Booking confirmed"],["Live tracking","Cancel, refund in 3–5 days"],["Chat"],["Rate and tip"]],
+   fp:[["Sign up in 3 steps","Both sides of the cédula and a background check"],["E-mail code"],["ID review"],["Dashboard, go online"],["Job request (30 s)","Decline with a reason · request expired"],["Route to the client"],["Finish and charge","Hours, materials and photos"],["Earnings"]],
+   de:["<b>Trust first</b>, the main problem found. Providers upload both sides of their cédula and accept a background check; clients see a verified badge, rating, completed jobs and reviews before booking.","<b>No price surprises</b>, a project objective. The hourly rate is on the profile, and subtotal, service fee and ITBIS (18%) are itemized before paying.","<b>Plumbing, electrical and cleaning first</b> on the home screen, the services the survey ranked highest.","<b>Card, Skilled Wallet or cash on completion.</b> The thesis aimed to remove cash, but it also flagged resistance to change and distrust of paying in an app, so cash stays as a bridge.","<b>Browse without an account</b>, to lower the barrier for people less used to apps.","<b>Free cancellation until the pro arrives</b>, with the refund amount and timeline on screen. Providers see what they will earn before accepting and have 30 seconds to respond."],
+   so:"A two-sided mobile app where clients compare verified providers, book a time, pay in the app, track arrival, chat and rate the service, while providers accept jobs, manage their schedule and see their earnings.",
+   va:"I evaluated the prototype with two inspection methods. First, a heuristic evaluation against Nielsen's 10 usability heuristics and WCAG 2.2, rating each issue by severity. Then a cognitive walkthrough of the main client and provider tasks, asking at every step whether the user would know what to do, find the action and understand the response.",
+   heN:"Nielsen heuristics · Cognitive walkthrough · WCAG 2.2",
+   heH:"Findings and proposed fixes (severity 1 to 4)",
+   he:[["Sev. 4","Final price can change without the client's approval","The pro adds hours and materials at the end and charges directly. That contradicts the \"no surprises\" goal. Fix: the client approves any change before the charge.","Visibility of system status · User control"],
+       ["Sev. 3","The app is in English for a Dominican audience","The target users, including older people, expect Spanish. Fix: Spanish as the main language.","Match with the real world"],
+       ["Sev. 3","30 seconds to answer a job request","Too short for a pro who is driving or working, and it fails WCAG 2.2.1 (timing adjustable). Fix: 2 to 3 minutes, with an alert and an option to snooze.","Flexibility · Accessibility"],
+       ["Sev. 2","White icons on yellow fields","White on #FEC30C has a contrast of about 1.6:1; non-text elements need 3:1. Fix: dark icons on yellow.","Accessibility (WCAG 1.4.11)"],
+       ["Sev. 2","A cart for booking a single service","Most bookings are for one service, and the cart adds a step. Fix: go straight to checkout, with the option to add more.","Efficiency of use"],
+       ["Sev. 1","The estimated hours are not explained","\"The pro confirms on arrival\" doesn't say what happens if the job takes longer. Fix: show a price range and the rule for extra time.","Help users recognize and recover"]],
+   tpH:"Cognitive walkthrough: tasks evaluated",
+   tp:["<b>Client · Book a plumber for tomorrow.</b> The category is easy to find on the home screen, but the cart adds an unexpected step when booking a single service (Sev. 2).","<b>Client · Pay and understand the cost.</b> The breakdown with ITBIS is clear, but it doesn't say what happens if the job takes longer than estimated (Sev. 1).","<b>Client · Cancel and know when the refund arrives.</b> The action is easy to find, and the amount and timeline are on screen. No issues found.","<b>Provider · Accept a job request.</b> The information needed to decide is complete, but 30 seconds isn't enough for someone who is driving (Sev. 3).","<b>Provider · Finish the job and charge for materials.</b> The flow is clear for the provider, but the client doesn't approve the final charge (Sev. 4)."],
+   nx:"Next: fix the findings in order of severity, validate them in a usability test with 5 clients and 5 providers (task success and SUS), and iterate before development (planned in Flutter, FastAPI, PostgreSQL, Stripe and Google Maps).",
+   mx:[["25","interactive screens"],["2","user types"],["4","core flows"]]},
+  es:{t:"Skilled, app de servicios del hogar",sub:"De un proyecto de investigación universitario a un MVP móvil de dos lados para contratar profesionales del hogar confiables en República Dominicana",tags:["Investigación de usuarios","Encuestas","Arquitectura de información","Diseño de interacción","Mobile"],ml:"pantallas móviles interactivas",
+   ctx:"Mi proyecto final de Ingeniería en Sistemas en la PUCMM, realizado en equipo de dos: investigación de mercado, definición del problema, solución propuesta y plan técnico. Aporté contexto de primera mano de mi experiencia liderando un equipo de instalaciones en campo, donde agendaba visitas a hogares y trataba con clientes a diario. A partir de ese trabajo diseñé un MVP interactivo completo.",
+   ch:"En República Dominicana muchos plomeros, electricistas y personal de limpieza trabajan de manera informal, así que contratar a uno depende del boca a boca. El cliente no puede verificar habilidades ni antecedentes, no conoce el precio final de antemano y no tiene a quién acudir si el trabajo sale mal. El proveedor depende de referencias y no tiene un registro de su trabajo ni de su reputación.",
+   rs:["<b>Investigación documental.</b> Los servicios lideran la economía dominicana, y la población urbana pasó de 56.7% a 81.7% entre 1994 y 2018 (Banco Mundial), lo que concentra la demanda de servicios del hogar en las ciudades.","<b>Análisis de competencia.</b> Fixando (local, solo web, con un catálogo amplio que va mucho más allá del hogar) y TaskRabbit (internacional, web y app). Ninguno ofrecía una experiencia móvil enfocada en profesionales del hogar verificados en el mercado dominicano.","<b>Encuesta.</b> Los participantes eligieron los servicios del hogar que más solicitan, con qué frecuencia los contratan y por qué."],
+   b1:"Servicios más solicitados, % de respuestas",b1d:[["Limpieza del hogar",35],["Plomería",26],["Electricidad",18],["Pintura de interiores",9],["Jardinería",7],["Ebanistería",5]],
+   b2:"Motivo principal para contratar, número de respuestas",b2d:[["Comodidad y conveniencia",42],["Falta de habilidades",18],["Calidad profesional",8],["Ahorro de tiempo",8],["Eventos especiales",4]],
+   b2n:"Los valores por motivo se leyeron del gráfico de la tesis y son aproximados.",
+   ins:["La limpieza es el servicio más solicitado, pero plomería y electricidad juntas suman 44%: trabajos especializados donde la confianza pesa más.","La comodidad es el principal motivo para contratar, más que todos los demás motivos juntos.","La mayoría contrata de forma ocasional. Quienes contratan a demanda lo hacen por falta de habilidades, lo que explica la demanda de plomeros y electricistas."],
+   us:[["Cliente","Persona ocupada que es dueña o inquilina de su hogar, o persona mayor que necesita asistencia. Quiere ver precio, reseñas y hora de llegada antes de comprometerse, y pagar de forma segura."],["Proveedor","Plomero, electricista o personal de limpieza independiente. Quiere trabajos constantes cerca, saber cuánto gana en cada trabajo y cobrar a tiempo sin perseguir clientes."]],
+   ap:["Convertí la investigación en tres objetivos: confianza en el proveedor, precios transparentes y rapidez","Mapeé las funciones de la app en un mapa conceptual (búsqueda y filtros, perfiles de técnicos, programación, pago, calificaciones) y los procesos de cliente y técnico en un diagrama de procesos","Organicé la app en cuatro áreas: acceso, descubrir y reservar, seguimiento y cuenta, y el espacio del proveedor","Construí cada flujo como prototipo interactivo, con errores, estados vacíos y confirmaciones, y apliqué patrones de banca móvil al checkout y la billetera"],
+   fc:[["Bienvenida"],["Iniciar sesión o registrarse","Olvidé mi contraseña · seguir sin cuenta"],["Inicio"],["Lista de plomeros","Filtros, búsqueda sin resultados"],["Perfil del proveedor"],["Elegir fecha y hora"],["Carrito"],["Checkout","Agregar tarjeta · código promocional"],["Reserva confirmada"],["Seguimiento en vivo","Cancelar, reembolso en 3–5 días"],["Chat"],["Calificar y dar propina"]],
+   fp:[["Registro en 3 pasos","Cédula por ambos lados y verificación de antecedentes"],["Código por correo"],["Revisión de identidad"],["Panel, ponerse en línea"],["Solicitud de trabajo (30 s)","Rechazar con motivo · solicitud vencida"],["Ruta hacia el cliente"],["Finalizar y cobrar","Horas, materiales y fotos"],["Ganancias"]],
+   de:["<b>Primero la confianza</b>, el principal problema encontrado. El proveedor sube su cédula por ambos lados y acepta una verificación de antecedentes; el cliente ve insignia de verificado, calificación, trabajos completados y reseñas antes de reservar.","<b>Precios sin sorpresas</b>, un objetivo del proyecto. La tarifa por hora está en el perfil, y el subtotal, el cargo por servicio y el ITBIS (18%) se desglosan antes de pagar.","<b>Plomería, electricidad y limpieza al frente</b> en la pantalla de inicio, los servicios mejor posicionados en la encuesta.","<b>Tarjeta, Billetera Skilled o efectivo al terminar.</b> La tesis buscaba eliminar el efectivo, pero también identificó resistencia al cambio y desconfianza al pagar en una app, así que el efectivo se mantiene como puente.","<b>Explorar sin cuenta</b>, para bajar la barrera a personas menos familiarizadas con las apps.","<b>Cancelación gratis hasta que llegue el profesional</b>, con el monto y el plazo del reembolso en pantalla. El proveedor ve cuánto ganará antes de aceptar y tiene 30 segundos para responder."],
+   so:"Una app móvil de dos lados donde el cliente compara proveedores verificados, reserva un horario, paga en la app, sigue la llegada, conversa y califica el servicio, mientras el proveedor acepta trabajos, organiza su agenda y ve sus ganancias.",
+   va:"Evalué el prototipo con dos métodos de inspección. Primero, una evaluación heurística con las 10 heurísticas de usabilidad de Nielsen y las pautas WCAG 2.2, clasificando cada problema por severidad. Después, un recorrido cognitivo de las tareas principales del cliente y del proveedor, preguntando en cada paso si el usuario sabría qué hacer, encontraría la acción y entendería la respuesta.",
+   heN:"Heurísticas de Nielsen · Recorrido cognitivo · WCAG 2.2",
+   heH:"Hallazgos y soluciones propuestas (severidad de 1 a 4)",
+   he:[["Sev. 4","El precio final puede cambiar sin aprobación del cliente","El profesional agrega horas y materiales al final y cobra directamente. Eso contradice el objetivo de \"precios sin sorpresas\". Solución: el cliente aprueba cualquier cambio antes del cobro.","Visibilidad del estado · Control del usuario"],
+       ["Sev. 3","La app está en inglés para un público dominicano","Los usuarios objetivo, incluidas personas mayores, esperan español. Solución: español como idioma principal.","Coincidencia con el mundo real"],
+       ["Sev. 3","30 segundos para responder una solicitud","Es muy poco para un profesional que está manejando o trabajando, y no cumple WCAG 2.2.1 (tiempo ajustable). Solución: 2 a 3 minutos, con alerta y opción de posponer.","Flexibilidad · Accesibilidad"],
+       ["Sev. 2","Íconos blancos sobre campos amarillos","Blanco sobre #FEC30C tiene un contraste de 1.6:1 aproximadamente; los elementos que no son texto necesitan 3:1. Solución: íconos oscuros sobre amarillo.","Accesibilidad (WCAG 1.4.11)"],
+       ["Sev. 2","Un carrito para reservar un solo servicio","La mayoría de las reservas son de un solo servicio, y el carrito agrega un paso. Solución: ir directo al checkout, con opción de agregar más.","Eficiencia de uso"],
+       ["Sev. 1","Las horas estimadas no se explican","\"El profesional confirma al llegar\" no dice qué pasa si el trabajo toma más tiempo. Solución: mostrar un rango de precio y la regla para el tiempo extra.","Ayuda a reconocer y recuperarse"]],
+   tpH:"Recorrido cognitivo: tareas evaluadas",
+   tp:["<b>Cliente · Reservar un plomero para mañana.</b> La categoría se encuentra fácil en el inicio, pero el carrito agrega un paso inesperado al reservar un solo servicio (Sev. 2).","<b>Cliente · Pagar y entender el costo.</b> El desglose con ITBIS es claro, pero no dice qué pasa si el trabajo toma más horas de las estimadas (Sev. 1).","<b>Cliente · Cancelar y saber cuándo llega el reembolso.</b> La acción se encuentra fácil, y el monto y el plazo están en pantalla. Sin problemas.","<b>Proveedor · Aceptar una solicitud de trabajo.</b> La información para decidir está completa, pero 30 segundos no alcanzan si está manejando (Sev. 3).","<b>Proveedor · Finalizar el trabajo y cobrar materiales.</b> El flujo es claro para el proveedor, pero el cliente no aprueba el cargo final (Sev. 4)."],
+   nx:"Próximo paso: corregir los hallazgos en orden de severidad, validarlos con una prueba de usabilidad con 5 clientes y 5 proveedores (éxito en tareas y SUS), e iterar antes del desarrollo (planificado en Flutter, FastAPI, PostgreSQL, Stripe y Google Maps).",
+   mx:[["25","pantallas interactivas"],["2","tipos de usuario"],["4","flujos principales"]]}}
+];
+const steps={en:[["Understand","Listen to customers and stakeholders, study channel data, and frame the real problem before solving anything."],["Define","Turn findings into clear goals, information architecture and success measures that business and users both agree on."],["Design","Sketch, wireframe and prototype interactions, testing early with real users and checking accessibility as I go."],["Deliver","Work with development through launch, then measure the experience and keep improving it."]],
+es:[["Entender","Escuchar a clientes y stakeholders, estudiar los datos de cada canal y definir el problema real antes de resolver."],["Definir","Convertir hallazgos en objetivos claros, arquitectura de información y métricas que negocio y usuarios compartan."],["Diseñar","Bocetar, hacer wireframes y prototipar interacciones, probando temprano con usuarios reales y cuidando la accesibilidad."],["Entregar","Acompañar a desarrollo hasta el lanzamiento, medir la experiencia y seguir mejorándola."]]};
+const icons=['<circle cx="26" cy="26" r="20" fill="none" stroke="#c4572e" stroke-width="2"/><circle cx="26" cy="26" r="7" fill="#c4572e"/>','<rect x="6" y="6" width="40" height="40" fill="none" stroke="#c4572e" stroke-width="2"/><path d="M6 26H46M26 6V46" stroke="#9fb070" stroke-width="2"/>','<path d="M6 46L26 6L46 46Z" fill="none" stroke="#c4572e" stroke-width="2"/><circle cx="26" cy="32" r="6" fill="#9fb070"/>','<path d="M6 26H40M30 14L42 26L30 38" fill="none" stroke="#c4572e" stroke-width="2.5"/><circle cx="8" cy="26" r="4" fill="#9fb070"/>'];
+const vis=(c,i)=>`<svg viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="400" height="300" fill="${c[0]}"/>`+
+ [ `<circle cx="300" cy="80" r="120" fill="${c[1]}" opacity=".55"/><g transform="translate(90 60)"><rect width="220" height="200" rx="18" fill="#fffaf2"/><rect x="20" y="22" width="90" height="10" rx="5" fill="#1d1a16"/>${[0,1,2].map(k=>`<rect x="20" y="${52+k*40}" width="180" height="28" rx="8" fill="none" stroke="#d6cbb8"/>`).join('')}<rect x="20" y="168" width="119" height="6" rx="3" fill="${c[0]}"/></g>`,
+   `<circle cx="80" cy="150" r="70" fill="${c[1]}"/><path d="M150 150 C 200 60, 240 240, 300 150" stroke="#f1ebe1" stroke-width="3" fill="none" stroke-dasharray="3 10" stroke-linecap="round"/><rect x="290" y="100" width="80" height="100" rx="14" fill="#f1ebe1"/><circle cx="330" cy="130" r="12" fill="${c[1]}"/>`,
+   `<circle cx="320" cy="60" r="90" fill="${c[1]}" opacity=".9"/>${[0,1].map(k=>`<g transform="translate(${95+k*120} ${40+k*30})"><rect x="6" y="8" width="104" height="210" rx="20" fill="#000" opacity=".2"/><rect width="104" height="210" rx="20" fill="#f6f2ec"/><rect x="12" y="20" width="50" height="8" rx="4" fill="#0E1A26"/><rect x="12" y="40" width="80" height="34" rx="8" fill="#fff"/><rect x="12" y="82" width="80" height="34" rx="8" fill="#fff"/><circle cx="26" cy="57" r="8" fill="#FEC30C"/><circle cx="26" cy="99" r="8" fill="#8DC6FE"/><rect x="12" y="170" width="80" height="24" rx="8" fill="#334A5F"/></g>`).join('')}`
+ ][i]+`</svg>`;
+let L='es';try{L=localStorage.getItem('lng')||'es'}catch(e){}
+const casesEl=document.getElementById('cases'),modal=document.getElementById('modal'),sheet=document.getElementById('sheet');let last=null,cur=-1;
+const render=()=>{const t=T[L];document.documentElement.lang=L;
+ document.querySelectorAll('[data-t]').forEach(el=>el.innerHTML=t[el.dataset.t]);
+ document.querySelectorAll('.lang button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.l===L));
+ document.getElementById('chips').innerHTML=chips[L].map(x=>`<span>${x}</span>`).join('');
+ casesEl.innerHTML=cases.map((c,i)=>{const d=c[L];return `<article class="case up in" tabindex="0" role="button" data-i="${i}" aria-label="${t.open}: ${d.t}"><div class="vis">${vis(c.c,c.v)}</div><div><h3>${d.t}</h3><p style="color:var(--mute);margin:.5em 0 0">${d.sub}</p><div class="tags">${d.tags.map(x=>`<span>${x}</span>`).join('')}</div><div class="res"><b>${c.m}</b><span>${d.ml}</span></div><span class="more">${t.read}</span></div></article>`}).join('');
+ document.getElementById('xp').innerHTML=xp[L].map(x=>`<article><time>${x[0]}</time><div><h3>${x[1]}</h3><p class="org">${x[2]}</p><ul>${x[3].map(y=>`<li>${y}</li>`).join('')}</ul></div></article>`).join('');
+ document.getElementById('ed').innerHTML=ed[L].map(x=>`<article><time>${x[0]}</time><div><h3>${x[1]}</h3><p class="org">${x[2]}</p><ul>${x[3].map(y=>`<li>${y}</li>`).join('')}</ul></div></article>`).join('');
+ document.getElementById('steps').innerHTML=steps[L].map((s,i)=>`<div class="step"><svg viewBox="0 0 52 52" aria-hidden="true">${icons[i]}</svg><h3>${s[0]}</h3><p>${s[1]}</p></div>`).join('');
+ if(cur>=0)fill(cur)};
+const fill=i=>{const c=cases[i],d=c[L],t=T[L];
+ sheet.innerHTML=`<button class="x" aria-label="${t.close}">×</button><div class="tags">${d.tags.map(x=>`<span>${x}</span>`).join('')}</div><h2 id="mt">${d.t}</h2><p style="color:var(--mute);font-size:19px;margin-top:12px">${d.sub}</p>${c.sim?`<div class="btns" style="margin-top:6px"><a class="btn solid" href="#sim" data-go="sim">${t.simTry}</a>${c.figma?`<a class="btn" href="${c.figma}" target="_blank" rel="noopener">${t.figma}</a>`:''}</div>`:c.proto?`<a class="btn solid proto" href="${c.proto}" target="_blank" rel="noopener">${t.proto}</a>`:''}<div class="vis">${vis(c.c,c.v)}</div>
+ ${d.ctx?`<div class="sec"><h4>${t.cx}</h4><p>${d.ctx}</p></div>`:''}<div class="sec"><h4>${t.ch}</h4><p>${d.ch}</p></div>${d.rs?`<div class="sec"><h4>${t.rsH}</h4><div>${d.rs.map(x=>`<p>${x}</p>`).join('')}${[[d.b1,d.b1d,'%'],[d.b2,d.b2d,'']].map(([h,a,u])=>{const mx=Math.max(...a.map(r=>r[1]));return `<p class="lane">${h}</p><div class="bars">${a.map(r=>`<div class="bar"><span>${r[0]}</span><i style="width:${r[1]/mx*100}%"></i><span>${u?r[1]+u:'≈'+r[1]}</span></div>`).join('')}</div>`}).join('')}<p class="note">${d.b2n}</p><p class="lane">${t.insH}</p><ul class="dec">${d.ins.map(x=>`<li>${x}</li>`).join('')}</ul></div></div>`:''}${d.us?`<div class="sec"><h4>${t.us}</h4><div class="duo">${d.us.map(u=>`<div><b>${u[0]}</b><span>${u[1]}</span></div>`).join('')}</div></div>`:''}<div class="sec"><h4>${t.ap}</h4><ul>${d.ap.map(a=>`<li>${a}</li>`).join('')}</ul></div>${d.fc?`<div class="sec"><h4>${t.fl}</h4><div>${[[t.flC,d.fc],[t.flP,d.fp]].map(([h,a])=>`<p class="lane">${h}</p><ol class="flow">${a.map((s,k)=>`<li><b>${k+1}</b>${s[0]}${s[1]?`<small>↳ ${s[1]}</small>`:''}</li>`).join('')}</ol>`).join('')}</div></div><div class="sec"><h4>${t.de}</h4><ul class="dec">${d.de.map(x=>`<li>${x}</li>`).join('')}</ul></div>`:''}${c.sim?`<div class="sec" id="sim"><h4>${t.simH}</h4><button type="button" class="simx" id="simexit" aria-label="${t.simExit}">×</button><div class="simw"><div class="simbox"><div class="phone"><div class="isl"></div><div class="scr"><iframe title="Skilled" src="skilled/${c.sim.start}.dc.html"></iframe></div></div></div><div class="simside"><p>${t.simP}</p><div class="jumps">${c.sim.jumps.map(j=>`<button type="button" data-j="${j}">${c.sim.names[L][j]}</button>`).join('')}</div><p class="now">${t.simNow}: <b id="simnow">${c.sim.names[L][c.sim.start]}</b></p><div class="btns" style="margin-top:12px"><button type="button" class="btn" id="simback">${t.simBack}</button><button type="button" class="btn" id="simreset">${t.simReset}</button><button type="button" class="btn" id="simfull">${t.simFull}</button></div></div></div></div>`:''}<div class="sec"><h4>${t.so}</h4><p>${d.so}</p></div>${d.va?`<div class="sec"><h4>${t.vaH}</h4><div><p>${d.va}</p><p class="sim">${d.heN}</p><p class="lane">${d.heH}</p><div class="he">${d.he.map(h=>`<div><span class="sev s${h[0].slice(-1)}">${h[0]}</span><b>${h[1]}</b><p>${h[2]}</p><small>${h[3]}</small></div>`).join('')}</div><p class="lane">${d.tpH}</p><ul class="dec">${d.tp.map(x=>`<li>${x}</li>`).join('')}</ul><p>${d.nx}</p></div></div>`:''}
+ <div class="sec"><h4>${t.im}</h4><div><div class="metrics">${d.mx.map(m=>`<div><b>${m[0]}</b><span>${m[1]}</span></div>`).join('')}</div>${c.sim?'':`<p class="note">${t.sample}</p>`}</div></div>`;
+ sheet.querySelector('.x').onclick=close;
+ const go=sheet.querySelector('[data-go]');if(go)go.onclick=e=>{e.preventDefault();window.simEnter&&simEnter()};
+ if(c.sim)wireSim(c.sim)};
+const wireSim=sim=>{const stack=[];const box=sheet.querySelector('.simbox'),ph=sheet.querySelector('.phone'),fr=sheet.querySelector('.scr iframe'),now=sheet.querySelector('#simnow');
+ const sec=sheet.querySelector('#sim');
+ const fit=()=>{let s;if(sec.classList.contains('full')){const m=innerWidth<=820,side=sec.querySelector('.simside');const aw=m?innerWidth-16:innerWidth-Math.min(320,innerWidth*.3)-140;const ah=m?innerHeight-16-side.offsetHeight-8:innerHeight-56;s=Math.max(.3,Math.min(1.25,aw/426,ah/898));box.style.width=426*s+'px'}else{box.style.width='';s=Math.min(1,box.clientWidth/426)}ph.style.transform=`scale(${s})`;box.style.height=898*s+'px'};
+ window.simEnter=()=>{sec.classList.add('full');sheet.classList.add('simon');fit();sec.querySelector('#simexit').focus();const d=document.documentElement;if(d.requestFullscreen&&matchMedia('(pointer:fine)').matches)d.requestFullscreen().catch(()=>{})};
+ window.simExit=()=>{if(!sec.classList.contains('full'))return;sec.classList.remove('full');sheet.classList.remove('simon');fit();if(document.fullscreenElement)document.exitFullscreen().catch(()=>{});sec.scrollIntoView({block:'start'})};
+ sec.querySelector('#simfull').onclick=simEnter;sec.querySelector('#simexit').onclick=simExit;
+ if(!window.simWired){window.simWired=1;addEventListener('resize',()=>window.simFit&&simFit());document.addEventListener('fullscreenchange',()=>{if(!document.fullscreenElement&&window.simExit)simExit()})}
+ window.simFit=fit;
+ if(window.simRO)simRO.disconnect();window.simRO=new ResizeObserver(fit);simRO.observe(box);fit();
+ const mark=()=>{let n='';try{n=(fr.contentWindow.location.pathname.split('/').pop()||'').replace('.dc.html','')}catch(e){}
+  if(n&&stack[stack.length-1]!==n)stack.push(n);
+  if(sim.names[L][n])now.textContent=sim.names[L][n];sheet.querySelectorAll('.jumps button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.j===n))};
+ fr.addEventListener('load',mark);
+ sheet.querySelectorAll('.jumps button').forEach(b=>b.onclick=()=>{fr.src='skilled/'+b.dataset.j+'.dc.html'});
+ sheet.querySelector('#simback').onclick=()=>{if(stack.length>1){stack.pop();const p=stack.pop();fr.src='skilled/'+p+'.dc.html'}};
+ sheet.querySelector('#simreset').onclick=()=>{stack.length=0;fr.src='skilled/'+sim.start+'.dc.html'}};
+const open=i=>{last=document.activeElement;cur=i;fill(i);modal.classList.add('open');document.body.style.overflow='hidden';sheet.scrollTop=0;sheet.querySelector('.x').focus();try{history.replaceState(null,'','#'+cases[i].id)}catch(e){}};
+const close=()=>{if(window.simExit)simExit();sheet.classList.remove('simon');cur=-1;modal.classList.remove('open');document.body.style.overflow='';try{history.replaceState(null,'','#work')}catch(e){}if(last)last.focus()};
+document.querySelectorAll('.lang button').forEach(b=>b.addEventListener('click',()=>{L=b.dataset.l;try{localStorage.setItem('lng',L)}catch(e){}render()}));
+casesEl.addEventListener('click',e=>{const a=e.target.closest('.case');if(a)open(+a.dataset.i)});
+casesEl.addEventListener('keydown',e=>{const a=e.target.closest('.case');if(a&&(e.key==='Enter'||e.key===' ')){e.preventDefault();open(+a.dataset.i)}});
+modal.addEventListener('click',e=>{if(e.target===modal)close()});
+document.addEventListener('keydown',e=>{if(e.key!=='Escape')return;const f=document.querySelector('#sim.full');if(f){simExit();return}if(modal.classList.contains('open'))close()});
+render();
+const h=location.hash.slice(1),hi=cases.findIndex(c=>c.id===h);if(hi>=0)open(hi);
+const io=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target)}}),{threshold:.12});
+document.querySelectorAll('.up').forEach((el,k)=>{el.style.transitionDelay=(el.closest('.hero')?k*.08:0)+'s';io.observe(el)});
+}
+</script>
+</body>
+</html>

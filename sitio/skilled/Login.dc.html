@@ -1,0 +1,242 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Login</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+*{box-sizing:border-box}
+a{color:#0E1A26}a:hover{color:#334A5F}
+.s{font-family:'Poppins',system-ui,sans-serif;color:#0E1A26}
+.s p,.s h1,.s h2,.s h3{margin:0}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.ic{fill:none;stroke:currentColor;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.field{display:flex;align-items:stretch;height:52px;border-radius:10px;background:#EDE8E2;overflow:hidden;position:relative}
+.field .fi{width:52px;background:#FEC30C;display:flex;align-items:center;justify-content:center;color:#fff;border-radius:10px;flex:none}
+.field input,.field select,.field textarea{flex:1;border:0;background:transparent;font:400 14px 'Poppins',sans-serif;padding:0 14px;color:#0E1A26;outline:none;min-width:0;appearance:none}
+.field input::placeholder,.field textarea::placeholder{color:#7C838B}
+.plain{display:block;width:100%;height:46px;border:0;border-radius:8px;background:#EDE8E2;font:400 14px 'Poppins',sans-serif;padding:0 14px;color:#0E1A26;outline:none}
+.plain::placeholder{color:#7C838B}
+.flabel{display:block;font:500 14px 'Poppins',sans-serif;color:#0E1A26;margin-bottom:6px}
+.btn{display:flex;align-items:center;justify-content:center;gap:8px;height:54px;border-radius:10px;background:#334A5F;color:#fff;font:600 15px 'Poppins',sans-serif;border:0;box-shadow:0 4px 10px rgba(20,35,50,.28);text-decoration:none;width:100%;cursor:pointer}
+a.btn,a.btn:hover{color:#fff}
+.btn.o{background:transparent;border:1.5px solid #334A5F;color:#334A5F;box-shadow:none}
+a.btn.o,a.btn.o:hover{color:#334A5F}
+.btn.w{background:#fff;color:#0E1A26;box-shadow:0 4px 12px rgba(20,35,50,.15)}
+a.btn.w,a.btn.w:hover{color:#0E1A26}
+.btn.y{background:#FEC30C;color:#0E1A26;box-shadow:0 4px 10px rgba(150,110,0,.25)}
+a.btn.y,a.btn.y:hover{color:#0E1A26}
+.btn.sm{height:42px;font-size:13px;border-radius:9px}
+.card{background:#fff;border-radius:16px;box-shadow:0 4px 14px rgba(20,35,50,.08)}
+.or{display:flex;align-items:center;gap:14px;font:600 13px 'Poppins',sans-serif;color:#0E1A26}
+.or:before,.or:after{content:"";flex:1;height:1px;background:#0E1A26}
+.back{display:inline-flex;align-items:center;gap:4px;font:400 14px 'Poppins',sans-serif;color:#0E1A26;text-decoration:underline}
+.nav{position:absolute;left:0;right:0;bottom:0;height:80px;background:#fff;border-radius:26px 26px 0 0;display:flex;align-items:center;justify-content:space-around;padding:0 14px 6px;box-shadow:0 -4px 16px rgba(20,35,50,.08)}
+.nav a{color:#334A5F;width:48px;height:48px;display:flex;align-items:center;justify-content:center;position:relative}
+.nav a.on{color:#016FD0}
+.nav a.on:after{content:"";position:absolute;bottom:2px;width:5px;height:5px;border-radius:50%;background:#016FD0}
+.nav a.fab{width:66px;height:66px;border-radius:50%;background:#016FD0;color:#fff;margin-top:-46px;box-shadow:0 6px 16px rgba(1,111,208,.45);border:5px solid #8DC6FE}
+.nav a.fab:after{display:none}
+.badge{position:absolute;top:2px;right:2px;min-width:20px;height:20px;border-radius:10px;background:#FEC30C;color:#0E1A26;font:700 11px 'Poppins',sans-serif;display:flex;align-items:center;justify-content:center;padding:0 5px}
+.chip{display:inline-flex;align-items:center;gap:6px;height:36px;padding:0 14px;border-radius:18px;background:#fff;font:500 13px 'Poppins',sans-serif;color:#0E1A26;border:0;white-space:nowrap;flex:none}
+.chip.on{background:#334A5F;color:#fff}
+.chip.y{background:#FEC30C;color:#0E1A26}
+.icb{width:44px;height:44px;border-radius:12px;background:#fff;color:#334A5F;display:flex;align-items:center;justify-content:center;border:0;flex:none;box-shadow:0 2px 8px rgba(20,35,50,.08)}
+.avatar{border-radius:50%;background:#D7EAFE;color:#334A5F;display:flex;align-items:center;justify-content:center;font:500 10px 'Poppins',sans-serif;flex:none;overflow:hidden;text-align:center}
+.row{display:flex;align-items:center;justify-content:space-between}
+.pill{display:inline-flex;align-items:center;gap:4px;height:24px;padding:0 10px;border-radius:12px;font:600 11px 'Poppins',sans-serif}
+.sec{font:600 17px 'Poppins',sans-serif;color:#0E1A26}
+.seg{display:flex;background:#EDE8E2;border-radius:12px;padding:4px;gap:4px}
+.seg button{flex:1;height:40px;border:0;border-radius:9px;background:transparent;font:500 14px 'Poppins',sans-serif;color:#334A5F;cursor:pointer}
+.seg button.on{background:#334A5F;color:#fff}
+.sw{position:relative;display:inline-block;width:48px;height:28px;flex:none}
+.sw input{opacity:0;width:0;height:0;position:absolute}
+.sw span{position:absolute;inset:0;border-radius:14px;background:#C9D1DA;transition:.2s}
+.sw span:before{content:"";position:absolute;left:3px;top:3px;width:22px;height:22px;border-radius:50%;background:#fff;transition:.2s;box-shadow:0 1px 3px rgba(0,0,0,.2)}
+.sw input:checked+span{background:#334A5F}
+.sw input:checked+span:before{transform:translateX(20px)}
+.sheet{position:absolute;left:0;right:0;bottom:0;background:#fff;border-radius:28px 28px 0 0;box-shadow:0 -6px 24px rgba(20,35,50,.14)}
+.grab{width:44px;height:5px;border-radius:3px;background:#D3D9E0;margin:10px auto 0}
+.hr{height:1px;background:#E3E7EC}
+.tiny{font:400 12px 'Poppins',sans-serif;color:#4A5A6A}
+.radio{accent-color:#334A5F;width:20px;height:20px;margin:0;flex:none}
+
+.field.err{box-shadow:0 0 0 2px #B3261E}
+.field.okf{box-shadow:0 0 0 2px #1E8E4E}
+.errt{display:flex;align-items:center;gap:6px;font:500 12px 'Poppins',sans-serif;color:#7E1A14;margin:6px 0 0 4px}
+.eye{border:0;background:none;width:48px;color:#5B6470;display:flex;align-items:center;justify-content:center;cursor:pointer;flex:none}
+.btn.dim{opacity:.55}
+.chk{display:flex;align-items:center;gap:8px;font:400 13px 'Poppins',sans-serif;cursor:pointer;color:#0E1A26}
+.chk input{accent-color:#334A5F;width:18px;height:18px;margin:0;flex:none}
+.codewrap{position:relative;display:block;cursor:text}
+.codein{position:absolute;inset:0;width:100%;height:100%;opacity:0;font-size:16px;border:0}
+.boxes{display:flex;justify-content:space-between}
+.cbox{width:50px;height:60px;border-radius:10px;background:#EDE8E2;display:flex;align-items:center;justify-content:center;font:600 24px 'Poppins',sans-serif;color:#0E1A26}
+.cbox.on{background:#fff;box-shadow:0 0 0 2px #334A5F}
+.cbox.err{box-shadow:0 0 0 2px #B3261E}
+.bars{display:flex;gap:6px;margin-top:8px}
+.bar{flex:1;height:5px;border-radius:3px;background:rgba(255,255,255,.7)}
+.bar.l1{background:#B3261E}.bar.l2{background:#C98A00}.bar.l3{background:#1E8E4E}
+.rules{display:flex;gap:12px;margin-top:6px;flex-wrap:wrap}
+.rule{display:flex;align-items:center;gap:4px;font:400 12px 'Poppins',sans-serif;color:#334A5F}
+.rule.ok{color:#0F5C2E;font-weight:600}
+.steps{display:flex;gap:6px}
+.stp{flex:1;height:5px;border-radius:3px;background:rgba(255,255,255,.7)}
+.stp.on{background:#334A5F}
+.tile{flex:1;height:96px;border-radius:12px;border:2px dashed #334A5F;background:rgba(255,255,255,.35);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;font:500 13px 'Poppins',sans-serif;color:#0E1A26;cursor:pointer}
+.tile.up{border:2px solid #1E8E4E;background:#fff}
+.tile.err{border-color:#B3261E}
+.plain.err{box-shadow:0 0 0 2px #B3261E}
+.hint{font:400 12px 'Poppins',sans-serif;color:#334A5F;text-align:center}
+.linkbtn{border:0;background:none;padding:0;font:500 14px 'Poppins',sans-serif;color:#0E1A26;text-decoration:underline;cursor:pointer}
+.sub{font:400 14px 'Poppins',sans-serif;color:#334A5F;text-align:center;margin-top:6px}
+</style>
+</helmet>
+<div class="s" style="width: 430px; height: 932px; position: relative; overflow: hidden; background: #8DC6FE; font-family: 'Poppins', system-ui, sans-serif">
+
+<div style="display: flex; flex-direction: column; align-items: center; padding: 60px 32px 0">
+<div style="align-self: flex-start"><a class="back" href="Main.dc.html"><svg class="ic" style="width: 16px; height: 16px" viewBox="0 0 24 24" stroke-width="2.4" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg>Go back</a></div>
+<img src="logo.png" alt="Skilled logo" style="width: 120px; height: 120px; display: block; margin-top: 4px">
+<h1 style="font: 600 32px Poppins, sans-serif; margin: 12px 0 0">Login</h1>
+<p class="sub">{{ subtitle }}</p>
+</div>
+<div style="position: absolute; left: 32px; right: 32px; top: 318px; display: flex; flex-direction: column; gap: 14px">
+<div class="seg" role="group" aria-label="Account type"><button type="button" class="{{ cCls }}" aria-pressed="{{ isClient }}" onClick="{{ pickClient }}">Client</button><button type="button" class="{{ pCls }}" aria-pressed="{{ isPro }}" onClick="{{ pickPro }}">Service provider</button></div>
+<div><label class="field {{ f.cls.email }}"><span class="fi"><svg class="ic" style="width: 22px; height: 22px; color: #fff" viewBox="0 0 24 24" stroke-width="1.8" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></svg></span><span class="sr">E-mail Address</span><input type="email" placeholder="E-mail Address" value="{{ f.v.email }}" onChange="{{ f.on.email }}" onBlur="{{ f.blur.email }}" autocomplete="email"></label><sc-if value="{{ f.err.email.show }}" hint-placeholder-val="{{ false }}"><p class="errt"><svg class="ic" style="width: 15px; height: 15px" viewBox="0 0 24 24" stroke-width="2.2" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 8v4M12 16h.01"/></svg>{{ f.err.email.msg }}</p></sc-if></div>
+<div><label class="field {{ f.cls.pw }}"><span class="fi"><svg class="ic" style="width: 22px; height: 22px; color: #fff" viewBox="0 0 24 24" stroke-width="1.8" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg></span><span class="sr">Password</span><input type="{{ pwType }}" placeholder="Password" value="{{ f.v.pw }}" onChange="{{ f.on.pw }}" onBlur="{{ f.blur.pw }}" autocomplete="current-password"><button type="button" class="eye" onClick="{{ togglePw }}" aria-label="{{ pwAria }}"><sc-if value="{{ show }}" hint-placeholder-val="{{ false }}"><svg class="ic" style="width: 20px; height: 20px" viewBox="0 0 24 24" stroke-width="1.8" aria-hidden="true"><path d="M9.9 4.24A9 9 0 0 1 12 4c7 0 10 8 10 8a13.2 13.2 0 0 1-1.67 2.68M6.61 6.61A13.5 13.5 0 0 0 2 12s3 8 10 8a9.7 9.7 0 0 0 5.39-1.61M2 2l20 20M14.12 14.12a3 3 0 1 1-4.24-4.24"/></svg></sc-if><sc-if value="{{ hide }}" hint-placeholder-val="{{ true }}"><svg class="ic" style="width: 20px; height: 20px" viewBox="0 0 24 24" stroke-width="1.8" aria-hidden="true"><path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></svg></sc-if></button></label><sc-if value="{{ f.err.pw.show }}" hint-placeholder-val="{{ false }}"><p class="errt"><svg class="ic" style="width: 15px; height: 15px" viewBox="0 0 24 24" stroke-width="2.2" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 8v4M12 16h.01"/></svg>{{ f.err.pw.msg }}</p></sc-if></div>
+<div class="row"><label class="chk"><input type="checkbox" checked="{{ remember }}" onChange="{{ toggleRemember }}">Remember me</label><a href="ForgotPassword.dc.html" style="font: 400 14px Poppins, sans-serif">Forgot Password?</a></div>
+<sc-if value="{{ valid }}" hint-placeholder-val="{{ false }}"><a class="btn" href="{{ dest }}">Log in <svg class="ic" style="width: 16px; height: 16px" viewBox="0 0 24 24" stroke-width="2.2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m10.5 8.5 3.5 3.5-3.5 3.5"/></svg></a></sc-if><sc-if value="{{ not_valid }}" hint-placeholder-val="{{ true }}"><button type="button" class="btn dim" onClick="{{ submit }}">Log in <svg class="ic" style="width: 16px; height: 16px" viewBox="0 0 24 24" stroke-width="2.2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m10.5 8.5 3.5 3.5-3.5 3.5"/></svg></button></sc-if>
+<div class="or">OR</div>
+<a class="btn o" href="{{ signupHref }}">{{ signupLabel }} <svg class="ic" style="width: 16px; height: 16px" viewBox="0 0 24 24" stroke-width="2.2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m10.5 8.5 3.5 3.5-3.5 3.5"/></svg></a>
+<p class="hint">Prototype: any valid e-mail and a 6+ character password logs in.</p>
+</div>
+<sc-if value="{{ isClient }}" hint-placeholder-val="{{ true }}"><a href="ClientHome.dc.html" style="position: absolute; left: 32px; bottom: 40px; font: 400 14px Poppins, sans-serif">Continue without an account</a></sc-if>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":430,"height":932}}'>
+
+const RE_EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+const RULES = {
+  name: (v) => v.trim().length >= 2 ? '' : 'Enter your full name',
+  email: (v) => RE_EMAIL.test(v.trim()) ? '' : (v.trim() ? 'Enter a valid e-mail, like name@email.com' : 'E-mail is required'),
+  phone: (v) => v.replace(/\D/g, '').length === 10 ? '' : 'Enter a 10-digit phone number',
+  loginPw: (v) => v.length >= 6 ? '' : (v ? 'Password must be at least 6 characters' : 'Password is required'),
+  pw: (v) => (v.length >= 8 && /\d/.test(v) && /[A-Z]/.test(v)) ? '' : 'Password must meet all 3 requirements',
+  confirm: (v, s) => (v && v === s.pw) ? '' : (v ? 'Passwords don’t match' : 'Confirm your password'),
+  profession: (v) => v ? '' : 'Choose your profession',
+  rate: (v) => (Number(v) >= 100) ? '' : 'Enter a rate of at least RD$100',
+};
+function strength(pw) {
+  const r = [pw.length >= 8, /\d/.test(pw), /[A-Z]/.test(pw)];
+  const n = r.filter(Boolean).length;
+  const lvl = n === 0 ? '' : ('l' + n);
+  return {
+    bars: [0, 1, 2].map((i) => ({ cls: 'bar ' + (i < n ? lvl : '') })),
+    rules: [
+      { label: '8+ characters', cls: 'rule' + (r[0] ? ' ok' : ''), ok: r[0], no: !r[0] },
+      { label: 'A number', cls: 'rule' + (r[1] ? ' ok' : ''), ok: r[1], no: !r[1] },
+      { label: 'An uppercase letter', cls: 'rule' + (r[2] ? ' ok' : ''), ok: r[2], no: !r[2] },
+    ],
+    label: ['', 'Weak', 'Okay', 'Strong'][n],
+  };
+}
+function fields(self, s, keys) {
+  const on = {}, blur = {}, err = {}, cls = {}, v = {};
+  let ok = true;
+  keys.forEach(([k, rule]) => {
+    const val = s[k] || '';
+    const m = RULES[rule](val, s);
+    if (m) ok = false;
+    const show = !!m && ((s.touched && s.touched[k]) || s.tried);
+    on[k] = (e) => self.setState({ [k]: e.target.value });
+    blur[k] = () => self.setState({ touched: Object.assign({}, (self.state || {}).touched, { [k]: true }) });
+    err[k] = { show, msg: m };
+    cls[k] = show ? 'err' : (val && !m ? 'okf' : '');
+    v[k] = val;
+  });
+  return { on, blur, err, cls, v, ok };
+}
+function codeBoxes(s) {
+  const code = s.code || '';
+  return [0, 1, 2, 3, 4, 5].map((i) => ({ d: code[i] || '', cls: 'cbox' + (s.codeErr ? ' err' : (i === Math.min(code.length, 5) ? ' on' : '')) }));
+}
+
+
+class Component extends DCLogic {
+  renderVals() {
+    const s = Object.assign({ role: 'client', remember: true }, this.state || {});
+    const isClient = s.role === 'client';
+    const f = fields(this, s, [['email', 'email'], ['pw', 'loginPw']]);
+    return {
+      f, isClient, isPro: !isClient,
+      cCls: isClient ? 'on' : '', pCls: isClient ? '' : 'on',
+      pickClient: () => this.setState({ role: 'client' }),
+      pickPro: () => this.setState({ role: 'pro' }),
+      subtitle: isClient ? 'Book trusted pros for your home' : 'Welcome back! Ready for today’s jobs?',
+      pwType: s.show ? 'text' : 'password', show: !!s.show, hide: !s.show, pwAria: s.show ? 'Hide password' : 'Show password',
+      togglePw: () => this.setState({ show: !s.show }),
+      remember: !!s.remember, toggleRemember: () => this.setState({ remember: !s.remember }),
+      valid: f.ok, not_valid: !f.ok,
+      submit: () => this.setState({ tried: true }),
+      dest: isClient ? 'ClientHome.dc.html' : 'ProDashboard.dc.html',
+      signupHref: isClient ? 'Register.dc.html' : 'ProviderRegister.dc.html',
+      signupLabel: isClient ? 'Sign Up' : 'Join as a Pro',
+    };
+  }
+}
+
+</script>
+<style>html,body{scrollbar-width:none}::-webkit-scrollbar{display:none}
+.skx-ov{position:fixed;inset:0;z-index:9999;display:flex;flex-direction:column;align-items:center;font-family:Poppins,system-ui,sans-serif;color:#fff;animation:skxIn .25s ease}
+@keyframes skxIn{from{opacity:0}}
+.skx-call{background:linear-gradient(180deg,#334A5F,#0E1A26);padding-top:150px}
+.skx-av{width:110px;height:110px;border-radius:50%;background:#D7EAFE;color:#334A5F;display:flex;align-items:center;justify-content:center;font:600 36px Poppins,sans-serif}
+.skx-nm{font:600 28px Poppins,sans-serif;margin-top:22px}.skx-st{font:400 15px Poppins,sans-serif;opacity:.8;margin-top:6px}
+.skx-row{position:absolute;bottom:250px;display:flex;gap:46px}
+.skx-b{width:64px;height:64px;border-radius:50%;border:0;background:rgba(255,255,255,.16);color:#fff;display:flex;align-items:center;justify-content:center;cursor:pointer}
+.skx-b.on{background:#fff;color:#0E1A26}
+.skx-lb{font:400 12px Poppins,sans-serif;text-align:center;margin-top:8px;opacity:.85}
+.skx-end{position:absolute;bottom:110px;width:72px;height:72px;border-radius:50%;border:0;background:#E5484D;color:#fff;display:flex;align-items:center;justify-content:center;cursor:pointer;box-shadow:0 8px 20px rgba(229,72,77,.4)}
+.skx-map{background:rgba(14,26,38,.45);justify-content:flex-end;color:#0E1A26}
+.skx-sheet{width:100%;background:#fff;border-radius:28px 28px 0 0;padding:22px 24px 40px}
+.skx-mp{height:230px;border-radius:16px;background:#E8EEF3;position:relative;overflow:hidden}
+.skx-btn{display:flex;align-items:center;justify-content:center;height:54px;border-radius:10px;background:#334A5F;color:#fff;font:600 15px Poppins,sans-serif;border:0;width:100%;margin-top:18px;cursor:pointer}
+</style>
+<script>
+(function(){
+var ic={mute:'<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2M12 19v3"/><path d="M2 2l20 20"/></svg>',
+spk:'<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H2v6h4l5 4V5Z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M19 5a10 10 0 0 1 0 14"/></svg>',
+end:'<svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.7 13.3a16 16 0 0 0 3 2.3l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.5 2.8.6a2 2 0 0 1 1.7 2V19a2 2 0 0 1-2.2 2A19.8 19.8 0 0 1 3 4.2 2 2 0 0 1 5 2h2.5a2 2 0 0 1 2 1.7c.1 1 .3 1.9.6 2.8a2 2 0 0 1-.4 2.1L8.4 9.9" transform="rotate(135 12 12)"/></svg>'};
+function close(o){if(o.t)clearInterval(o.t);o.remove()}
+function call(name){var o=document.createElement('div');o.className='skx-ov skx-call';o.setAttribute('role','dialog');o.setAttribute('aria-label','Call '+name);
+var ini=name.split(' ').map(function(w){return w[0]}).join('').slice(0,2);
+o.innerHTML='<div class="skx-av">'+ini+'</div><div class="skx-nm"></div><div class="skx-st">Calling…</div>'+
+'<div class="skx-row"><div><button class="skx-b" data-k="m" aria-label="Mute">'+ic.mute+'</button><div class="skx-lb">Mute</div></div><div><button class="skx-b" data-k="s" aria-label="Speaker">'+ic.spk+'</button><div class="skx-lb">Speaker</div></div></div>'+
+'<button class="skx-end" aria-label="End call">'+ic.end+'</button>';
+o.querySelector('.skx-nm').textContent=name;document.body.appendChild(o);
+var st=o.querySelector('.skx-st'),sec=0;setTimeout(function(){if(!o.isConnected)return;st.textContent='00:00';o.t=setInterval(function(){sec++;st.textContent=String(Math.floor(sec/60)).padStart(2,'0')+':'+String(sec%60).padStart(2,'0')},1000)},1600);
+o.querySelectorAll('.skx-b').forEach(function(b){b.onclick=function(){b.classList.toggle('on')}});
+o.querySelector('.skx-end').onclick=function(){st.textContent='Call ended';clearInterval(o.t);setTimeout(function(){close(o)},700)};}
+function maps(q){var o=document.createElement('div');o.className='skx-ov skx-map';o.setAttribute('role','dialog');o.setAttribute('aria-label','Directions');
+o.innerHTML='<div class="skx-sheet"><p style="font:600 18px Poppins,sans-serif;margin:0 0 4px">Directions</p><p style="font:400 13px Poppins,sans-serif;color:#4A5A6A;margin:0 0 14px" class="skx-q"></p>'+
+'<div class="skx-mp"><svg width="100%" height="100%" viewBox="0 0 380 230" preserveAspectRatio="xMidYMid slice"><rect width="380" height="230" fill="#E8EEF3"/><g stroke="#fff" stroke-width="14"><path d="M-10 60H400M-10 170H400M90 -10V240M260 -10V240"/></g><path d="M40 200 C 90 190, 90 120, 150 110 S 250 70, 300 40" fill="none" stroke="#016FD0" stroke-width="6" stroke-linecap="round" stroke-dasharray="1 0"/><circle cx="40" cy="200" r="9" fill="#016FD0" stroke="#fff" stroke-width="3"/><path d="M300 18c-9 0-15 7-15 15 0 11 15 24 15 24s15-13 15-24c0-8-6-15-15-15Z" fill="#E5484D"/><circle cx="300" cy="33" r="5" fill="#fff"/></svg></div>'+
+'<p style="font:600 15px Poppins,sans-serif;margin:14px 0 0">8 min · 2.3 km</p><p style="font:400 13px Poppins,sans-serif;color:#4A5A6A;margin:2px 0 0">Fastest route via Av. Gustavo Mejía Ricart</p>'+
+'<button class="skx-btn">Back to the job</button></div>';
+o.querySelector('.skx-q').textContent=q;document.body.appendChild(o);
+o.querySelector('.skx-btn').onclick=function(){close(o)};o.addEventListener('click',function(e){if(e.target===o)close(o)});}
+document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href]');if(!a)return;var h=a.getAttribute('href');
+if(h.indexOf('tel:')===0){e.preventDefault();var n=(a.getAttribute('aria-label')||'Call').replace(/^Call\s*/,'')||'Skilled';call(n);}
+else if(/^https?:\/\/maps\./.test(h)){e.preventDefault();var q=decodeURIComponent((h.split('q=')[1]||'').replace(/\+/g,' '));maps(q);}
+},true);
+})();
+</script>
+
+</body>
+</html>

@@ -1,0 +1,252 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Active job</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+*{box-sizing:border-box}
+a{color:#0E1A26}a:hover{color:#334A5F}
+.s{font-family:'Poppins',system-ui,sans-serif;color:#0E1A26}
+.s p,.s h1,.s h2,.s h3{margin:0}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.ic{fill:none;stroke:currentColor;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.field{display:flex;align-items:stretch;height:52px;border-radius:10px;background:#EDE8E2;overflow:hidden;position:relative}
+.field .fi{width:52px;background:#FEC30C;display:flex;align-items:center;justify-content:center;color:#fff;border-radius:10px;flex:none}
+.field input,.field select,.field textarea{flex:1;border:0;background:transparent;font:400 14px 'Poppins',sans-serif;padding:0 14px;color:#0E1A26;outline:none;min-width:0;appearance:none}
+.field input::placeholder,.field textarea::placeholder{color:#7C838B}
+.plain{display:block;width:100%;height:46px;border:0;border-radius:8px;background:#EDE8E2;font:400 14px 'Poppins',sans-serif;padding:0 14px;color:#0E1A26;outline:none}
+.plain::placeholder{color:#7C838B}
+.flabel{display:block;font:500 14px 'Poppins',sans-serif;color:#0E1A26;margin-bottom:6px}
+.btn{display:flex;align-items:center;justify-content:center;gap:8px;height:54px;border-radius:10px;background:#334A5F;color:#fff;font:600 15px 'Poppins',sans-serif;border:0;box-shadow:0 4px 10px rgba(20,35,50,.28);text-decoration:none;width:100%;cursor:pointer}
+a.btn,a.btn:hover{color:#fff}
+.btn.o{background:transparent;border:1.5px solid #334A5F;color:#334A5F;box-shadow:none}
+a.btn.o,a.btn.o:hover{color:#334A5F}
+.btn.w{background:#fff;color:#0E1A26;box-shadow:0 4px 12px rgba(20,35,50,.15)}
+a.btn.w,a.btn.w:hover{color:#0E1A26}
+.btn.y{background:#FEC30C;color:#0E1A26;box-shadow:0 4px 10px rgba(150,110,0,.25)}
+a.btn.y,a.btn.y:hover{color:#0E1A26}
+.btn.sm{height:42px;font-size:13px;border-radius:9px}
+.card{background:#fff;border-radius:16px;box-shadow:0 4px 14px rgba(20,35,50,.08)}
+.or{display:flex;align-items:center;gap:14px;font:600 13px 'Poppins',sans-serif;color:#0E1A26}
+.or:before,.or:after{content:"";flex:1;height:1px;background:#0E1A26}
+.back{display:inline-flex;align-items:center;gap:4px;font:400 14px 'Poppins',sans-serif;color:#0E1A26;text-decoration:underline}
+.nav{position:absolute;left:0;right:0;bottom:0;height:80px;background:#fff;border-radius:26px 26px 0 0;display:flex;align-items:center;justify-content:space-around;padding:0 14px 6px;box-shadow:0 -4px 16px rgba(20,35,50,.08)}
+.nav a{color:#334A5F;width:48px;height:48px;display:flex;align-items:center;justify-content:center;position:relative}
+.nav a.on{color:#016FD0}
+.nav a.on:after{content:"";position:absolute;bottom:2px;width:5px;height:5px;border-radius:50%;background:#016FD0}
+.nav a.fab{width:66px;height:66px;border-radius:50%;background:#016FD0;color:#fff;margin-top:-46px;box-shadow:0 6px 16px rgba(1,111,208,.45);border:5px solid #8DC6FE}
+.nav a.fab:after{display:none}
+.badge{position:absolute;top:2px;right:2px;min-width:20px;height:20px;border-radius:10px;background:#FEC30C;color:#0E1A26;font:700 11px 'Poppins',sans-serif;display:flex;align-items:center;justify-content:center;padding:0 5px}
+.chip{display:inline-flex;align-items:center;gap:6px;height:36px;padding:0 14px;border-radius:18px;background:#fff;font:500 13px 'Poppins',sans-serif;color:#0E1A26;border:0;white-space:nowrap;flex:none}
+.chip.on{background:#334A5F;color:#fff}
+.chip.y{background:#FEC30C;color:#0E1A26}
+.icb{width:44px;height:44px;border-radius:12px;background:#fff;color:#334A5F;display:flex;align-items:center;justify-content:center;border:0;flex:none;box-shadow:0 2px 8px rgba(20,35,50,.08)}
+.avatar{border-radius:50%;background:#D7EAFE;color:#334A5F;display:flex;align-items:center;justify-content:center;font:500 10px 'Poppins',sans-serif;flex:none;overflow:hidden;text-align:center}
+.row{display:flex;align-items:center;justify-content:space-between}
+.pill{display:inline-flex;align-items:center;gap:4px;height:24px;padding:0 10px;border-radius:12px;font:600 11px 'Poppins',sans-serif}
+.sec{font:600 17px 'Poppins',sans-serif;color:#0E1A26}
+.seg{display:flex;background:#EDE8E2;border-radius:12px;padding:4px;gap:4px}
+.seg button{flex:1;height:40px;border:0;border-radius:9px;background:transparent;font:500 14px 'Poppins',sans-serif;color:#334A5F;cursor:pointer}
+.seg button.on{background:#334A5F;color:#fff}
+.sw{position:relative;display:inline-block;width:48px;height:28px;flex:none}
+.sw input{opacity:0;width:0;height:0;position:absolute}
+.sw span{position:absolute;inset:0;border-radius:14px;background:#C9D1DA;transition:.2s}
+.sw span:before{content:"";position:absolute;left:3px;top:3px;width:22px;height:22px;border-radius:50%;background:#fff;transition:.2s;box-shadow:0 1px 3px rgba(0,0,0,.2)}
+.sw input:checked+span{background:#334A5F}
+.sw input:checked+span:before{transform:translateX(20px)}
+.sheet{position:absolute;left:0;right:0;bottom:0;background:#fff;border-radius:28px 28px 0 0;box-shadow:0 -6px 24px rgba(20,35,50,.14)}
+.grab{width:44px;height:5px;border-radius:3px;background:#D3D9E0;margin:10px auto 0}
+.hr{height:1px;background:#E3E7EC}
+.tiny{font:400 12px 'Poppins',sans-serif;color:#4A5A6A}
+.radio{accent-color:#334A5F;width:20px;height:20px;margin:0;flex:none}
+
+.field.err{box-shadow:0 0 0 2px #B3261E}
+.field.okf{box-shadow:0 0 0 2px #1E8E4E}
+.errt{display:flex;align-items:center;gap:6px;font:500 12px 'Poppins',sans-serif;color:#7E1A14;margin:6px 0 0 4px}
+.eye{border:0;background:none;width:48px;color:#5B6470;display:flex;align-items:center;justify-content:center;cursor:pointer;flex:none}
+.btn.dim{opacity:.55}
+.chk{display:flex;align-items:center;gap:8px;font:400 13px 'Poppins',sans-serif;cursor:pointer;color:#0E1A26}
+.chk input{accent-color:#334A5F;width:18px;height:18px;margin:0;flex:none}
+.codewrap{position:relative;display:block;cursor:text}
+.codein{position:absolute;inset:0;width:100%;height:100%;opacity:0;font-size:16px;border:0}
+.boxes{display:flex;justify-content:space-between}
+.cbox{width:50px;height:60px;border-radius:10px;background:#EDE8E2;display:flex;align-items:center;justify-content:center;font:600 24px 'Poppins',sans-serif;color:#0E1A26}
+.cbox.on{background:#fff;box-shadow:0 0 0 2px #334A5F}
+.cbox.err{box-shadow:0 0 0 2px #B3261E}
+.bars{display:flex;gap:6px;margin-top:8px}
+.bar{flex:1;height:5px;border-radius:3px;background:rgba(255,255,255,.7)}
+.bar.l1{background:#B3261E}.bar.l2{background:#C98A00}.bar.l3{background:#1E8E4E}
+.rules{display:flex;gap:12px;margin-top:6px;flex-wrap:wrap}
+.rule{display:flex;align-items:center;gap:4px;font:400 12px 'Poppins',sans-serif;color:#334A5F}
+.rule.ok{color:#0F5C2E;font-weight:600}
+.steps{display:flex;gap:6px}
+.stp{flex:1;height:5px;border-radius:3px;background:rgba(255,255,255,.7)}
+.stp.on{background:#334A5F}
+.tile{flex:1;height:96px;border-radius:12px;border:2px dashed #334A5F;background:rgba(255,255,255,.35);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;font:500 13px 'Poppins',sans-serif;color:#0E1A26;cursor:pointer}
+.tile.up{border:2px solid #1E8E4E;background:#fff}
+.tile.err{border-color:#B3261E}
+.plain.err{box-shadow:0 0 0 2px #B3261E}
+.hint{font:400 12px 'Poppins',sans-serif;color:#334A5F;text-align:center}
+.linkbtn{border:0;background:none;padding:0;font:500 14px 'Poppins',sans-serif;color:#0E1A26;text-decoration:underline;cursor:pointer}
+.sub{font:400 14px 'Poppins',sans-serif;color:#334A5F;text-align:center;margin-top:6px}
+
+.overlay{position:absolute;inset:0;background:rgba(14,26,38,.5);z-index:30}
+.modal{position:absolute;left:0;right:0;bottom:0;background:#fff;border-radius:28px 28px 0 0;padding:8px 24px 32px;z-index:31;box-shadow:0 -8px 30px rgba(20,35,50,.2)}
+.toast{position:absolute;left:24px;right:24px;top:48px;z-index:40;background:#334A5F;color:#fff;border-radius:14px;padding:14px 16px;font:500 14px 'Poppins',sans-serif;display:flex;gap:10px;align-items:center;box-shadow:0 10px 24px rgba(20,35,50,.3)}
+.st-way{background:#FFF1C7;color:#7A5600}.st-sch{background:#DCEBFF;color:#0B4F94}.st-done{background:#DDF3E4;color:#17663A}.st-can{background:#F6DADA;color:#8C1D18}
+.ini{border-radius:50%;background:#D7EAFE;color:#334A5F;display:flex;align-items:center;justify-content:center;font:600 14px 'Poppins',sans-serif;flex:none}
+.opt{display:flex;align-items:center;gap:12px;padding:12px 0;cursor:pointer;width:100%;border:0;background:none;text-align:left;font:500 14px 'Poppins',sans-serif;color:#0E1A26}
+.rd{width:20px;height:20px;border-radius:50%;border:2px solid #334A5F;display:flex;align-items:center;justify-content:center;flex:none}
+.rd.on:after{content:"";width:10px;height:10px;border-radius:50%;background:#334A5F}
+.dayb{flex:1;height:72px;border-radius:14px;border:0;background:#fff;color:#0E1A26;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;font:400 12px 'Poppins',sans-serif;cursor:pointer;padding:0}
+.dayb.on{background:#334A5F;color:#fff}
+.dayb strong{font:600 18px 'Poppins',sans-serif}
+.chip.off{opacity:.4;text-decoration:line-through;cursor:not-allowed}
+.hs{flex:1;position:relative;display:flex;flex-direction:column;align-items:center;gap:6px}
+.hs .ln{position:absolute;left:50%;right:-50%;top:13px;height:3px;background:#E3E7EC}
+.hs.done .ln{background:#334A5F}.hs.last .ln{display:none}
+.hs .dt{position:relative;z-index:1;width:28px;height:28px;border-radius:50%;background:#E3E7EC;display:flex;align-items:center;justify-content:center;color:#fff}
+.hs.done .dt{background:#334A5F}.hs.now .dt{background:#FEC30C;box-shadow:0 0 0 5px rgba(254,195,12,.3)}
+.hs .dt svg{display:none}.hs.done .dt svg{display:block}
+.hs .lb{font:400 11px 'Poppins',sans-serif;color:#6B7785}.hs.done .lb,.hs.now .lb{color:#0E1A26}.hs.now .lb{font-weight:600}
+.vs{position:relative;display:flex;gap:14px;padding-bottom:12px}
+.vs .ln{position:absolute;left:12px;top:26px;bottom:-6px;width:2px;background:#E3E7EC}
+.vs.done .ln{background:#334A5F}.vs.last .ln{display:none}
+.vs .dt{width:26px;height:26px;border-radius:50%;background:#E3E7EC;display:flex;align-items:center;justify-content:center;flex:none;position:relative;color:#fff}
+.vs.done .dt{background:#334A5F}.vs.now .dt{background:#FEC30C;box-shadow:0 0 0 5px rgba(254,195,12,.3)}
+.vs .dt svg{display:none}.vs.done .dt svg{display:block}
+.vs .t{font:400 14px 'Poppins',sans-serif;color:#6B7785}.vs.done .t,.vs.now .t{font-weight:600;color:#0E1A26}
+.barc{width:26px;border-radius:8px;background:#334A5F;border:0;cursor:pointer;padding:0}
+.barc.on{background:#FEC30C}
+.heart{position:absolute;top:12px;right:12px;width:40px;height:40px;border:0;background:none;color:#334A5F;display:flex;align-items:center;justify-content:center;cursor:pointer;z-index:2}
+.heart.on{color:#C62828}
+.heart.on svg{fill:currentColor}
+.qb{width:30px;height:30px;border-radius:8px;border:1.5px solid #334A5F;background:#fff;color:#334A5F;display:flex;align-items:center;justify-content:center;cursor:pointer;padding:0}
+.qb.f{border:0;background:#334A5F;color:#fff}
+.tab{flex:1;height:40px;border:0;border-radius:9px;background:transparent;font:500 14px 'Poppins',sans-serif;color:#334A5F;cursor:pointer}
+.tab.on{background:#334A5F;color:#fff}
+.bub{padding:10px 14px;font:400 13px/1.45 'Poppins',sans-serif}
+.bub.me{background:#334A5F;color:#fff;border-radius:16px 16px 4px 16px}
+.bub.them{background:#fff;border-radius:16px 16px 16px 4px}
+.dot3{display:inline-flex;gap:4px}.dot3 span{width:6px;height:6px;border-radius:50%;background:#7C838B}
+.ccard{position:absolute;left:50px;right:50px;top:0;height:190px;border-radius:20px;padding:20px;overflow:hidden;box-shadow:0 10px 24px rgba(20,35,50,.3)}
+.ccard.c0{background:#334A5F;color:#fff}.ccard.c1{background:#016FD0;color:#fff}.ccard.c2{background:#FEC30C;color:#0E1A26}
+.cdot{width:6px;height:6px;border-radius:3px;background:#fff;border:0;padding:0;cursor:pointer}
+.cdot.on{width:18px;background:#334A5F}
+.daypill{width:40px;height:40px;border-radius:50%;border:0;background:#EDE8E2;color:#334A5F;font:600 13px 'Poppins',sans-serif;cursor:pointer}
+.daypill.on{background:#334A5F;color:#fff}
+.mini{width:84px;height:34px;border-radius:8px;border:0;background:#EDE8E2;font:500 13px 'Poppins',sans-serif;text-align:right;padding:0 10px;color:#0E1A26}
+.offcard{background:#DCE3EA !important;color:#334A5F !important}
+</style>
+</helmet>
+<div class="s" style="width: 430px; height: 932px; position: relative; overflow: hidden; background: #8DC6FE; font-family: 'Poppins', system-ui, sans-serif">
+<svg aria-hidden="true" style="position: absolute; left: 0; top: 0; width: 430px; height: 480px" viewBox="0 0 430 480" preserveAspectRatio="xMidYMid slice"><rect width="430" height="480" fill="#ECE6DC"/><path d="M-20 264.0 C 80 216.0, 160 297.6, 250 240.0 S 380 168.0, 460 201.6 L460 345.59999999999997 C 360 316.8, 300 384.0, 200 364.8 S 40 412.8, -20 384.0Z" fill="#C2E1A4"/><ellipse cx="120" cy="316.8" rx="46" ry="26" fill="#86C5E3" transform="rotate(-18 120 316.8)"/><path d="M340 -10 C 330 96.0, 400 120.0, 440 105.6" stroke="#86C5E3" stroke-width="22" fill="none"/><path d="M-114 -20 L-24 500" stroke="#fff" stroke-width="5"/><path d="M-52 -20 L38 500" stroke="#fff" stroke-width="5"/><path d="M10 -20 L100 500" stroke="#fff" stroke-width="9"/><path d="M72 -20 L162 500" stroke="#fff" stroke-width="5"/><path d="M134 -20 L224 500" stroke="#fff" stroke-width="5"/><path d="M196 -20 L286 500" stroke="#fff" stroke-width="9"/><path d="M258 -20 L348 500" stroke="#fff" stroke-width="5"/><path d="M320 -20 L410 500" stroke="#fff" stroke-width="5"/><path d="M382 -20 L472 500" stroke="#fff" stroke-width="9"/><path d="M444 -20 L534 500" stroke="#fff" stroke-width="5"/><path d="M506 -20 L596 500" stroke="#fff" stroke-width="5"/><path d="M-20 50 L450 -20" stroke="#fff" stroke-width="5"/><path d="M-20 120 L450 50" stroke="#fff" stroke-width="10"/><path d="M-20 190 L450 120" stroke="#fff" stroke-width="5"/><path d="M-20 260 L450 190" stroke="#fff" stroke-width="5"/><path d="M-20 330 L450 260" stroke="#fff" stroke-width="10"/><path d="M-20 400 L450 330" stroke="#fff" stroke-width="5"/><path d="M-20 470 L450 400" stroke="#fff" stroke-width="5"/><path d="M-20 540 L450 470" stroke="#fff" stroke-width="10"/><path d="M-20 96.0 C 120 144.0, 260 57.599999999999994, 460 144.0" stroke="#F8D77A" stroke-width="10" fill="none"/><path d="M96 374 L150 264 L215 288 L250 182 L330 154" stroke="#fff" stroke-width="11" fill="none" stroke-linejoin="round" stroke-linecap="round"/><path d="M96 374 L150 264 L215 288 L250 182 L330 154" stroke="#334A5F" stroke-width="6" fill="none" stroke-linejoin="round" stroke-linecap="round"/><circle cx="96" cy="374" r="16" fill="#016FD0" opacity=".2"/><circle cx="96" cy="374" r="9" fill="#016FD0" stroke="#fff" stroke-width="3"/><g transform="translate(312 110)"><path d="M18 0C8 0 0 8 0 18c0 13 18 26 18 26s18-13 18-26C36 8 28 0 18 0Z" fill="#FEC30C" stroke="#334A5F" stroke-width="2"/><path d="M10 19 18 12l8 7v8H10z" fill="#334A5F"/></g></svg>
+<sc-if value="{{ driving }}" hint-placeholder-val="{{ true }}"><div style="position: absolute; left: 24px; right: 24px; top: 44px; background: #334A5F; color: #fff; border-radius: 16px; padding: 14px 16px; display: flex; gap: 14px; align-items: center; box-shadow: 0 8px 20px rgba(20,35,50,.3)"><span style="width: 44px; height: 44px; border-radius: 12px; background: #FEC30C; color: #334A5F; display: flex; align-items: center; justify-content: center"><svg class="ic" style="width: 26px; height: 26px" viewBox="0 0 24 24" stroke-width="2.6" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></span><div><p style="font: 600 17px Poppins, sans-serif">{{ dist }} m</p><p style="font: 400 13px Poppins, sans-serif; opacity: .9">Turn right on Av. Gustavo Mejía Ricart</p></div></div></sc-if>
+<sc-if value="{{ notDriving }}" hint-placeholder-val="{{ false }}"><div style="position: absolute; left: 24px; right: 24px; top: 44px; background: #fff; border-radius: 16px; padding: 14px 16px; display: flex; gap: 14px; align-items: center; box-shadow: 0 8px 20px rgba(20,35,50,.2)"><span style="width: 44px; height: 44px; border-radius: 12px; background: #DDF3E4; color: #17663A; display: flex; align-items: center; justify-content: center"><svg class="ic" style="width: 24px; height: 24px" viewBox="0 0 24 24" stroke-width="1.8" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg></span><div><p style="font: 600 16px Poppins, sans-serif">{{ bannerTitle }}</p><p class="tiny">Calle Gustavo Mejía Ricart 54, Apt 3B</p></div></div></sc-if>
+<div class="sheet" style="height: 470px; padding: 0 24px">
+<div class="grab"></div>
+<div class="row" style="margin-top: 14px"><div><p style="font: 600 22px Poppins, sans-serif">{{ big }}</p><p class="tiny">{{ small }}</p></div><sc-if value="{{ driving }}" hint-placeholder-val="{{ true }}"><a class="btn o sm" href="https://maps.google.com/?q=Calle+Gustavo+Mejia+Ricart+54+Santo+Domingo" style="width: auto; padding: 0 14px"><svg class="ic" style="width: 16px; height: 16px" viewBox="0 0 24 24" stroke-width="1.8" aria-hidden="true"><path d="M3 11 22 2l-9 19-2-8z"/></svg>Open in maps</a></sc-if></div>
+<div class="hr" style="margin: 14px 0"></div>
+<div style="display: flex; gap: 12px; align-items: center"><div class="avatar" data-picture-slot style="width: 50px; height: 50px">Photo</div><div style="flex: 1"><p style="font: 600 15px Poppins, sans-serif">Ana Rodríguez</p><p class="tiny">Leaking kitchen sink · Apt 3B</p></div>
+<a href="tel:8095550142" aria-label="Call Ana" style="width: 44px; height: 44px; border-radius: 12px; background: #EDE8E2; color: #334A5F; display: flex; align-items: center; justify-content: center"><svg class="ic" style="width: 20px; height: 20px" viewBox="0 0 24 24" stroke-width="1.8" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2Z"/></svg></a>
+<a href="Chat.dc.html" aria-label="Message Ana" style="width: 44px; height: 44px; border-radius: 12px; background: #334A5F; color: #fff; display: flex; align-items: center; justify-content: center"><svg class="ic" style="width: 20px; height: 20px" viewBox="0 0 24 24" stroke-width="1.8" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/><path d="M8 9h8M8 13h5"/></svg></a></div>
+<div style="margin-top: 18px"><sc-for list="{{ steps }}" as="v" hint-placeholder-count="4"><div class="{{ v.cls }}"><span class="ln"></span><span class="dt"><svg class="ic" style="width: 13px; height: 13px; color: #fff" viewBox="0 0 24 24" stroke-width="3" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span><div><p class="t">{{ v.label }}</p><p class="tiny">{{ v.sub }}</p></div></div></sc-for></div>
+<button type="button" class="btn" style="margin-top: 6px" onClick="{{ advance }}">{{ cta }} <svg class="ic" style="width: 16px; height: 16px" viewBox="0 0 24 24" stroke-width="2.2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m10.5 8.5 3.5 3.5-3.5 3.5"/></svg></button>
+</div>
+<sc-if value="{{ completing }}" hint-placeholder-val="{{ false }}"><div class="overlay" onClick="{{ closeComplete }}"></div></sc-if>
+<sc-if value="{{ completing }}" hint-placeholder-val="{{ false }}"><div class="modal" role="dialog" aria-label="Complete job"><div class="grab"></div><p style="font: 600 18px Poppins, sans-serif; margin-top: 14px">Finish the job</p><p class="tiny">Confirm the final details before charging Ana.</p><div class="row" style="margin-top: 16px"><span style="font: 500 14px Poppins, sans-serif">Hours worked</span><div style="display: flex; align-items: center; gap: 12px"><button type="button" class="qb" aria-label="Fewer hours" onClick="{{ hrsDown }}"><svg class="ic" style="width: 14px; height: 14px" viewBox="0 0 24 24" stroke-width="2.4" aria-hidden="true"><path d="M5 12h14"/></svg></button><span style="font: 600 16px Poppins, sans-serif; min-width: 44px; text-align: center">{{ hrs }} h</span><button type="button" class="qb f" aria-label="More hours" onClick="{{ hrsUp }}"><svg class="ic" style="width: 14px; height: 14px" viewBox="0 0 24 24" stroke-width="2.4" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button></div></div><div class="row" style="margin-top: 12px"><label for="mat" style="font: 500 14px Poppins, sans-serif">Materials (RD$)</label><input id="mat" class="mini" inputmode="numeric" placeholder="0" value="{{ mat }}" onChange="{{ onMat }}"></div><button type="button" class="opt" style="margin-top: 6px" onClick="{{ addPhoto }}"><span style="width: 40px; height: 40px; border-radius: 12px; background: #EDE8E2; color: #334A5F; display: flex; align-items: center; justify-content: center"><svg class="ic" style="width: 20px; height: 20px" viewBox="0 0 24 24" stroke-width="1.8" aria-hidden="true"><path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3z"/><circle cx="12" cy="13" r="3"/></svg></span><span style="flex: 1">After photos<span class="tiny" style="display: block">{{ photoLabel }}</span></span><svg class="ic" style="width: 18px; height: 18px; color: #016FD0" viewBox="0 0 24 24" stroke-width="2.4" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button><div class="hr" style="margin: 6px 0 12px"></div><div class="row" style="font: 400 14px Poppins, sans-serif"><span>Labor ({{ hrs }} h × RD$500)</span><span>{{ labor }}</span></div><div class="row" style="font: 400 14px Poppins, sans-serif; margin-top: 6px"><span>Materials</span><span>{{ matF }}</span></div><div class="row" style="font: 600 16px Poppins, sans-serif; margin-top: 10px"><span>Client pays</span><span>{{ total }}</span></div><div class="row" style="font: 500 13px Poppins, sans-serif; color: #17663A; margin-top: 4px"><span>You earn (after 10% fee)</span><span>{{ earn }}</span></div><button type="button" class="btn" style="margin-top: 16px" onClick="{{ finish }}">Complete &amp; charge {{ total }}</button></div></sc-if>
+<sc-if value="{{ done }}" hint-placeholder-val="{{ false }}"><div style="position: absolute; inset: 0; background: #8DC6FE; z-index: 50"><svg aria-hidden="true" style="position: absolute; left: 0; top: 0; width: 260px; height: 300px" viewBox="0 0 260 300"><path d="M0 0H255C232 70 214 140 176 196C140 250 80 290 0 288Z" fill="#62AEF9"/></svg><svg aria-hidden="true" style="position: absolute; right: 0; bottom: 0; width: 240px; height: 320px" viewBox="0 0 240 320"><path d="M240 0V320H8C4 250 16 170 58 104C100 40 170 4 240 0Z" fill="#62AEF9"/></svg><div style="position: relative; display: flex; flex-direction: column; align-items: center; padding: 150px 32px 0; text-align: center"><div style="width: 132px; height: 132px; border-radius: 50%; background: #FEC30C; display: flex; align-items: center; justify-content: center"><span style="width: 92px; height: 92px; border-radius: 50%; background: #334A5F; color: #fff; display: flex; align-items: center; justify-content: center"><svg class="ic" style="width: 48px; height: 48px" viewBox="0 0 24 24" stroke-width="3" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span></div><p style="font: 600 26px Poppins, sans-serif; margin-top: 26px">Job completed!</p><p class="sub">You earned <strong style="color: #0E1A26">{{ earn }}</strong>. Ana has been asked to rate you.</p><a class="btn" href="ProDashboard.dc.html" style="margin-top: 30px">Back to dashboard <svg class="ic" style="width: 16px; height: 16px" viewBox="0 0 24 24" stroke-width="2.2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m10.5 8.5 3.5 3.5-3.5 3.5"/></svg></a><a class="btn o" href="ProEarnings.dc.html" style="margin-top: 12px">See earnings</a></div></div></sc-if>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":430,"height":932}}'>
+
+const money = (n) => 'RD$' + Number(n).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+const money0 = (n) => 'RD$' + Number(n).toLocaleString('en-US', { maximumFractionDigits: 0 });
+const pad2 = (n) => String(n).padStart(2, '0');
+
+
+const STEPS = [['Job accepted', '9:43 AM'], ['On the way', 'Client can see your location'], ['Arrived', 'Confirm with the client'], ['Working', 'Timer runs while you work'], ['Job completed', 'Add final hours and photos']];
+class Component extends DCLogic {
+  componentDidMount() { this._i = setInterval(() => { const s = this.st(); if (s.stage === 1 && s.eta > 1) this.setState({ eta: s.eta - 1 }); if (s.stage === 3) this.setState({ secs: s.secs + 1 }); }, 1000); }
+  componentWillUnmount() { clearInterval(this._i); }
+  st() { return Object.assign({ stage: 1, eta: 8, secs: 0, hrs: 2, mat: '', photos: 0 }, this.state || {}); }
+  renderVals() {
+    const s = this.st();
+    const fmt = (t) => pad2(Math.floor(t / 3600)) + ':' + pad2(Math.floor(t / 60) % 60) + ':' + pad2(t % 60);
+    const mat = +(s.mat || 0);
+    const total = 500 * s.hrs + mat;
+    const big = { 1: s.eta + ' min', 2: 'You’re here', 3: fmt(s.secs) }[s.stage] || 'Done';
+    const small = { 1: (s.eta * 0.29).toFixed(1) + ' km · arrive ' + '9:' + pad2(50 + 8 - s.eta), 2: 'Let Ana know you’re at the door', 3: 'Time on the job' }[s.stage] || '';
+    const cta = { 1: 'I’ve arrived', 2: 'Start job', 3: 'Complete job' }[s.stage] || 'Complete job';
+    return {
+      driving: s.stage === 1, notDriving: s.stage !== 1, dist: Math.max(50, s.eta * 40),
+      bannerTitle: s.stage === 2 ? 'You’ve arrived' : 'Job in progress',
+      big, small, cta,
+      steps: STEPS.map((x, i) => ({ label: x[0], sub: x[1], cls: 'vs' + (i < s.stage ? ' done' : (i === s.stage ? ' now' : '')) + (i === STEPS.length - 1 ? ' last' : '') })),
+      advance: () => s.stage < 3 ? this.setState({ stage: s.stage + 1 }) : this.setState({ completing: true }),
+      completing: !!s.completing && !s.done, closeComplete: () => this.setState({ completing: false }),
+      hrs: String(s.hrs), hrsUp: () => this.setState({ hrs: Math.min(10, s.hrs + 1) }), hrsDown: () => this.setState({ hrs: Math.max(1, s.hrs - 1) }),
+      mat: s.mat, onMat: (e) => this.setState({ mat: e.target.value.replace(/\D/g, '').slice(0, 6) }),
+      addPhoto: () => this.setState({ photos: Math.min(6, s.photos + 1) }), photoLabel: s.photos ? s.photos + ' photo' + (s.photos > 1 ? 's' : '') + ' added' : 'Show the client the finished work',
+      labor: money0(500 * s.hrs), matF: money0(mat), total: money0(total), earn: money0(Math.round(total * 0.9 * 100) / 100),
+      finish: () => this.setState({ done: true, completing: false, stage: 4 }), done: !!s.done,
+    };
+  }
+}
+
+</script>
+<style>html,body{scrollbar-width:none}::-webkit-scrollbar{display:none}
+.skx-ov{position:fixed;inset:0;z-index:9999;display:flex;flex-direction:column;align-items:center;font-family:Poppins,system-ui,sans-serif;color:#fff;animation:skxIn .25s ease}
+@keyframes skxIn{from{opacity:0}}
+.skx-call{background:linear-gradient(180deg,#334A5F,#0E1A26);padding-top:150px}
+.skx-av{width:110px;height:110px;border-radius:50%;background:#D7EAFE;color:#334A5F;display:flex;align-items:center;justify-content:center;font:600 36px Poppins,sans-serif}
+.skx-nm{font:600 28px Poppins,sans-serif;margin-top:22px}.skx-st{font:400 15px Poppins,sans-serif;opacity:.8;margin-top:6px}
+.skx-row{position:absolute;bottom:250px;display:flex;gap:46px}
+.skx-b{width:64px;height:64px;border-radius:50%;border:0;background:rgba(255,255,255,.16);color:#fff;display:flex;align-items:center;justify-content:center;cursor:pointer}
+.skx-b.on{background:#fff;color:#0E1A26}
+.skx-lb{font:400 12px Poppins,sans-serif;text-align:center;margin-top:8px;opacity:.85}
+.skx-end{position:absolute;bottom:110px;width:72px;height:72px;border-radius:50%;border:0;background:#E5484D;color:#fff;display:flex;align-items:center;justify-content:center;cursor:pointer;box-shadow:0 8px 20px rgba(229,72,77,.4)}
+.skx-map{background:rgba(14,26,38,.45);justify-content:flex-end;color:#0E1A26}
+.skx-sheet{width:100%;background:#fff;border-radius:28px 28px 0 0;padding:22px 24px 40px}
+.skx-mp{height:230px;border-radius:16px;background:#E8EEF3;position:relative;overflow:hidden}
+.skx-btn{display:flex;align-items:center;justify-content:center;height:54px;border-radius:10px;background:#334A5F;color:#fff;font:600 15px Poppins,sans-serif;border:0;width:100%;margin-top:18px;cursor:pointer}
+</style>
+<script>
+(function(){
+var ic={mute:'<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2M12 19v3"/><path d="M2 2l20 20"/></svg>',
+spk:'<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H2v6h4l5 4V5Z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M19 5a10 10 0 0 1 0 14"/></svg>',
+end:'<svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.7 13.3a16 16 0 0 0 3 2.3l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.5 2.8.6a2 2 0 0 1 1.7 2V19a2 2 0 0 1-2.2 2A19.8 19.8 0 0 1 3 4.2 2 2 0 0 1 5 2h2.5a2 2 0 0 1 2 1.7c.1 1 .3 1.9.6 2.8a2 2 0 0 1-.4 2.1L8.4 9.9" transform="rotate(135 12 12)"/></svg>'};
+function close(o){if(o.t)clearInterval(o.t);o.remove()}
+function call(name){var o=document.createElement('div');o.className='skx-ov skx-call';o.setAttribute('role','dialog');o.setAttribute('aria-label','Call '+name);
+var ini=name.split(' ').map(function(w){return w[0]}).join('').slice(0,2);
+o.innerHTML='<div class="skx-av">'+ini+'</div><div class="skx-nm"></div><div class="skx-st">Calling…</div>'+
+'<div class="skx-row"><div><button class="skx-b" data-k="m" aria-label="Mute">'+ic.mute+'</button><div class="skx-lb">Mute</div></div><div><button class="skx-b" data-k="s" aria-label="Speaker">'+ic.spk+'</button><div class="skx-lb">Speaker</div></div></div>'+
+'<button class="skx-end" aria-label="End call">'+ic.end+'</button>';
+o.querySelector('.skx-nm').textContent=name;document.body.appendChild(o);
+var st=o.querySelector('.skx-st'),sec=0;setTimeout(function(){if(!o.isConnected)return;st.textContent='00:00';o.t=setInterval(function(){sec++;st.textContent=String(Math.floor(sec/60)).padStart(2,'0')+':'+String(sec%60).padStart(2,'0')},1000)},1600);
+o.querySelectorAll('.skx-b').forEach(function(b){b.onclick=function(){b.classList.toggle('on')}});
+o.querySelector('.skx-end').onclick=function(){st.textContent='Call ended';clearInterval(o.t);setTimeout(function(){close(o)},700)};}
+function maps(q){var o=document.createElement('div');o.className='skx-ov skx-map';o.setAttribute('role','dialog');o.setAttribute('aria-label','Directions');
+o.innerHTML='<div class="skx-sheet"><p style="font:600 18px Poppins,sans-serif;margin:0 0 4px">Directions</p><p style="font:400 13px Poppins,sans-serif;color:#4A5A6A;margin:0 0 14px" class="skx-q"></p>'+
+'<div class="skx-mp"><svg width="100%" height="100%" viewBox="0 0 380 230" preserveAspectRatio="xMidYMid slice"><rect width="380" height="230" fill="#E8EEF3"/><g stroke="#fff" stroke-width="14"><path d="M-10 60H400M-10 170H400M90 -10V240M260 -10V240"/></g><path d="M40 200 C 90 190, 90 120, 150 110 S 250 70, 300 40" fill="none" stroke="#016FD0" stroke-width="6" stroke-linecap="round" stroke-dasharray="1 0"/><circle cx="40" cy="200" r="9" fill="#016FD0" stroke="#fff" stroke-width="3"/><path d="M300 18c-9 0-15 7-15 15 0 11 15 24 15 24s15-13 15-24c0-8-6-15-15-15Z" fill="#E5484D"/><circle cx="300" cy="33" r="5" fill="#fff"/></svg></div>'+
+'<p style="font:600 15px Poppins,sans-serif;margin:14px 0 0">8 min · 2.3 km</p><p style="font:400 13px Poppins,sans-serif;color:#4A5A6A;margin:2px 0 0">Fastest route via Av. Gustavo Mejía Ricart</p>'+
+'<button class="skx-btn">Back to the job</button></div>';
+o.querySelector('.skx-q').textContent=q;document.body.appendChild(o);
+o.querySelector('.skx-btn').onclick=function(){close(o)};o.addEventListener('click',function(e){if(e.target===o)close(o)});}
+document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href]');if(!a)return;var h=a.getAttribute('href');
+if(h.indexOf('tel:')===0){e.preventDefault();var n=(a.getAttribute('aria-label')||'Call').replace(/^Call\s*/,'')||'Skilled';call(n);}
+else if(/^https?:\/\/maps\./.test(h)){e.preventDefault();var q=decodeURIComponent((h.split('q=')[1]||'').replace(/\+/g,' '));maps(q);}
+},true);
+})();
+</script>
+
+</body>
+</html>
