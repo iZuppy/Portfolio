@@ -8,6 +8,8 @@
 <meta property="og:title" content="Luis Báez — Portafolio UX">
 <meta property="og:description" content="Caso de estudio Skilled: investigación, flujos, decisiones de diseño y un simulador interactivo del MVP.">
 <meta property="og:type" content="website">
+<meta name="theme-color" content="#f4efe6" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#16130f" media="(prefers-color-scheme: dark)">
 <link rel="icon" href="skilled/logo.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -55,6 +57,8 @@ nav ul a:hover,nav ul a:focus-visible{color:var(--ink)}
 .btn.solid{background:var(--acc);border-color:var(--acc);color:#fff}
 .btn.solid::before{background:var(--ink)}
 :focus-visible{outline:2px solid var(--acc);outline-offset:3px}
+a,button,[role=button]{touch-action:manipulation;-webkit-tap-highlight-color:rgba(196,87,46,.15)}
+.skip{position:fixed;left:16px;top:12px;z-index:100;padding:10px 16px;border-radius:999px;background:var(--ink);color:var(--bg);text-decoration:none;transform:translateY(-200%)}.skip:focus-visible{transform:none}
 .art{position:relative;aspect-ratio:1/1;max-height:560px;width:100%}
 .art svg{position:absolute;inset:0;width:100%;height:100%}
 .orb{transform-origin:330px 170px;animation:float 9s ease-in-out infinite}
@@ -71,8 +75,10 @@ nav ul a:hover,nav ul a:focus-visible{color:var(--ink)}
 /* work */
 .head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:16px;margin-bottom:clamp(32px,5vw,64px)}
 .head p{color:var(--mute);margin:0}
-.case{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(22px,4vw,56px);align-items:center;padding:clamp(20px,3vw,32px);border-radius:28px;background:var(--card);border:1px solid var(--line);margin-bottom:28px;cursor:pointer;transition:transform .5s cubic-bezier(.2,.7,.2,1),box-shadow .5s}
-.case:hover,.case:focus-visible{transform:translateY(-6px);box-shadow:0 30px 60px -30px rgba(60,35,15,.35)}
+.case{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(22px,4vw,56px);align-items:center;padding:clamp(20px,3vw,32px);border-radius:28px;background:var(--card);border:1px solid var(--line);margin-bottom:28px;cursor:pointer;transition:transform .5s cubic-bezier(.2,.7,.2,1);position:relative}
+.case::after{content:"";position:absolute;inset:0;border-radius:inherit;box-shadow:0 30px 60px -30px rgba(60,35,15,.35);opacity:0;transition:opacity .5s;pointer-events:none}
+.case:hover::after,.case:focus-visible::after{opacity:1}
+.case:hover,.case:focus-visible{transform:translateY(-6px)}
 .case:nth-child(even) .vis{order:2}
 .vis{aspect-ratio:4/3;border-radius:20px;overflow:hidden;position:relative}
 .vis svg{position:absolute;inset:0;width:100%;height:100%;transition:transform .8s cubic-bezier(.2,.7,.2,1)}
@@ -86,8 +92,9 @@ nav ul a:hover,nav ul a:focus-visible{color:var(--ink)}
 .process{background:var(--dark);color:var(--darkink)}
 .process .head p{color:#a89e90}
 .steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1px;background:#3a332a;border:1px solid #3a332a;border-radius:24px;overflow:hidden}
-.step{background:var(--dark);padding:30px 26px 34px;transition:background .4s}
-.step:hover{background:#2a241d}
+.step{background:var(--dark);padding:30px 26px 34px;position:relative;isolation:isolate}
+.step::before{content:"";position:absolute;inset:0;background:#2a241d;opacity:0;transition:opacity .4s;z-index:-1}
+.step:hover::before{opacity:1}
 .step svg{width:52px;height:52px;margin-bottom:22px}
 .step h3{font-size:28px;margin-bottom:10px}
 .step p{color:#b9ae9f;font-size:16px;margin:0}
@@ -106,7 +113,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px}
 /* modal */
 .modal{position:fixed;inset:0;z-index:70;background:rgba(20,16,12,.55);display:none;align-items:flex-end;justify-content:center}
 .modal.open{display:flex}
-.sheet{background:var(--bg);width:min(980px,100%);max-height:92vh;overflow:auto;border-radius:28px 28px 0 0;padding:clamp(24px,5vw,60px);animation:rise .5s cubic-bezier(.2,.7,.2,1)}
+.sheet{background:var(--bg);width:min(980px,100%);max-height:92vh;overflow:auto;overscroll-behavior:contain;border-radius:28px 28px 0 0;padding:clamp(24px,5vw,60px);animation:rise .5s cubic-bezier(.2,.7,.2,1)}
 @keyframes rise{from{transform:translateY(60px);opacity:0}}
 .sheet .x{position:sticky;top:0;float:right;width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:var(--bg);color:var(--ink);font-size:22px;cursor:pointer}
 .sheet .vis{margin:26px 0 34px;aspect-ratio:16/7}
@@ -184,6 +191,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px}
 </style>
 </head>
 <body>
+<a class="skip" href="#main" data-t="skip">Saltar al contenido</a>
 <div class="grain" aria-hidden="true"></div>
 
 <nav><div class="wrap">
@@ -192,6 +200,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px}
   <div class="lang" role="group" aria-label="Language / Idioma"><button type="button" data-l="es" aria-pressed="true">ES</button><button type="button" data-l="en" aria-pressed="false">EN</button></div>
 </div></nav>
 
+<main id="main" tabindex="-1">
 <header class="band hero" id="top"><div class="wrap">
   <div>
     <div class="role up"><i></i><span data-t="role"></span></div>
@@ -270,6 +279,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px}
   <div class="btns up"><a class="btn" href="mailto:luiseduardobaezlapaix@gmail.com" data-t="cMail"></a><a class="btn" href="https://www.linkedin.com/in/luis-baez-172a453a8/" target="_blank" rel="noopener">LinkedIn</a></div>
   <p class="note" data-t="cNote"></p>
 </div></section>
+</main>
 
 <footer><div class="wrap"><span>© 2026 Luis Báez</span><span data-t="foot"></span></div></footer>
 
@@ -278,7 +288,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px}
 <script>
 {
 const T={
-en:{eH:"Education and <em>certifications</em>",eP:"Where my technical foundation and my UX training come from.",nExp:"Experience",xH:"Where I've <em>worked</em>",xP:"Project leader in banking and, before that, operations in the field.",nAbout:"About",nWork:"Work",nProcess:"Process",nContact:"Contact",
+en:{skip:"Skip to content",eH:"Education and <em>certifications</em>",eP:"Where my technical foundation and my UX training come from.",nExp:"Experience",xH:"Where I've <em>worked</em>",xP:"Project leader in banking and, before that, operations in the field.",nAbout:"About",nWork:"Work",nProcess:"Process",nContact:"Contact",
 role:"Project Leader, Banking &amp; Tech, moving into UX design",
 h1:"I've led the projects. Now I design <em>the experience.</em>",
 lede:"I'm Luis, a systems engineer and project leader at Banco Popular Dominicano. I know our digital channels from the inside, and I've seen where customers get stuck. Now I design the interactions that help them finish what they came to do.",
@@ -297,7 +307,7 @@ cH:"Let's design experiences customers actually want to use.",
 cP:"I'm ready to bring my knowledge of banking channels and project leadership into a UX role, where it adds value from day one. I'd love to talk.",
 cMail:"Email me",cNote:"luiseduardobaezlapaix@gmail.com · Distrito Nacional, Dominican Republic",foot:"Designed and built with care.",
 read:"Read the case study",open:"Open case study",close:"Close",ch:"Challenge",ap:"Approach",so:"Solution",im:"Impact",sample:"Sample figures. Replace with your real results.",proto:"Open the interactive prototype",us:"Users",fl:"User flow",de:"Design decisions",cx:"Context",rsH:"Research",insH:"What we learned",vaH:"Heuristic evaluation and cognitive walkthrough",simH:"Try it",simP:"Tap the screen to move through the flow, the same way a user would. Forms, filters and states work. Jump to any part of the journey:",simNow:"Screen",simBack:"Back",simFull:"Full screen",simExit:"Exit full screen",simReset:"Start over",simTry:"Try the prototype",simFull:"Open the full canvas",figma:"View the design in Figma",flC:"Client: from first visit to rating the service",flP:"Service provider: from sign-up to getting paid"},
-es:{eH:"Formación y <em>certificaciones</em>",eP:"De dónde vienen mi base técnica y mi formación en UX.",nExp:"Experiencia",xH:"Dónde he <em>trabajado</em>",xP:"Líder de proyectos en banca y, antes, operaciones en campo.",nAbout:"Sobre mí",nWork:"Proyectos",nProcess:"Proceso",nContact:"Contacto",
+es:{skip:"Saltar al contenido",eH:"Formación y <em>certificaciones</em>",eP:"De dónde vienen mi base técnica y mi formación en UX.",nExp:"Experiencia",xH:"Dónde he <em>trabajado</em>",xP:"Líder de proyectos en banca y, antes, operaciones en campo.",nAbout:"Sobre mí",nWork:"Proyectos",nProcess:"Proceso",nContact:"Contacto",
 role:"Líder de Proyectos, Banca y Tecnología, en transición a Diseño UX",
 h1:"He liderado los proyectos. Ahora diseño <em>la experiencia.</em>",
 lede:"Soy Luis, ingeniero en sistemas y líder de proyectos en el Banco Popular Dominicano. Conozco nuestros canales digitales desde adentro y he visto dónde se traban los clientes. Ahora diseño las interacciones que les ayudan a completar lo que vinieron a hacer.",
@@ -427,14 +437,16 @@ const wireSim=sim=>{const stack=[];const box=sheet.querySelector('.simbox'),ph=s
  sheet.querySelectorAll('.jumps button').forEach(b=>b.onclick=()=>{fr.src='skilled/'+b.dataset.j+'.dc.html'});
  sheet.querySelector('#simback').onclick=()=>{if(stack.length>1){stack.pop();const p=stack.pop();fr.src='skilled/'+p+'.dc.html'}};
  sheet.querySelector('#simreset').onclick=()=>{stack.length=0;fr.src='skilled/'+sim.start+'.dc.html'}};
-const open=i=>{last=document.activeElement;cur=i;fill(i);modal.classList.add('open');document.body.style.overflow='hidden';sheet.scrollTop=0;sheet.querySelector('.x').focus();try{history.replaceState(null,'','#'+cases[i].id)}catch(e){}};
-const close=()=>{if(window.simExit)simExit();sheet.classList.remove('simon');cur=-1;modal.classList.remove('open');document.body.style.overflow='';try{history.replaceState(null,'','#work')}catch(e){}if(last)last.focus()};
-document.querySelectorAll('.lang button').forEach(b=>b.addEventListener('click',()=>{L=b.dataset.l;try{localStorage.setItem('lng',L)}catch(e){}render()}));
+const nt=root=>{const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT,{acceptNode:n=>/Skilled|Banco Popular/.test(n.data)&&!n.parentElement.closest('[translate=no],script,style')?1:2});const ns=[];while(w.nextNode())ns.push(w.currentNode);ns.forEach(n=>{const f=document.createElement('span');f.innerHTML=n.data.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/(Banco Popular(?: Dominicano)?|Skilled)/g,'<span translate="no">$1</span>');n.replaceWith(...f.childNodes)})};
+const bg=()=>[...document.body.children].filter(el=>el!==modal&&el.tagName!=='SCRIPT');
+const open=i=>{last=document.activeElement;cur=i;fill(i);nt(sheet);bg().forEach(el=>el.inert=true);modal.classList.add('open');document.body.style.overflow='hidden';sheet.scrollTop=0;sheet.querySelector('.x').focus();try{history.replaceState(null,'','#'+cases[i].id)}catch(e){}};
+const close=()=>{if(window.simExit)simExit();sheet.classList.remove('simon');cur=-1;modal.classList.remove('open');bg().forEach(el=>el.inert=false);document.body.style.overflow='';try{history.replaceState(null,'','#work')}catch(e){}if(last)last.focus()};
+document.querySelectorAll('.lang button').forEach(b=>b.addEventListener('click',()=>{L=b.dataset.l;try{localStorage.setItem('lng',L)}catch(e){}render();nt(document.body)}));
 casesEl.addEventListener('click',e=>{const a=e.target.closest('.case');if(a)open(+a.dataset.i)});
 casesEl.addEventListener('keydown',e=>{const a=e.target.closest('.case');if(a&&(e.key==='Enter'||e.key===' ')){e.preventDefault();open(+a.dataset.i)}});
 modal.addEventListener('click',e=>{if(e.target===modal)close()});
 document.addEventListener('keydown',e=>{if(e.key!=='Escape')return;const f=document.querySelector('#sim.full');if(f){simExit();return}if(modal.classList.contains('open'))close()});
-render();
+render();nt(document.body);
 const h=location.hash.slice(1),hi=cases.findIndex(c=>c.id===h);if(hi>=0)open(hi);
 const io=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target)}}),{threshold:.12});
 document.querySelectorAll('.up').forEach((el,k)=>{el.style.transitionDelay=(el.closest('.hero')?k*.08:0)+'s';io.observe(el)});
