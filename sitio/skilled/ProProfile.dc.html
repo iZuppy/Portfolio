@@ -1,0 +1,271 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Provider profile setup</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+*{box-sizing:border-box}
+a{color:#0E1A26}a:hover{color:#334A5F}
+.s{font-family:'Poppins',system-ui,sans-serif;color:#0E1A26}
+.s p,.s h1,.s h2,.s h3{margin:0}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.ic{fill:none;stroke:currentColor;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.field{display:flex;align-items:stretch;height:52px;border-radius:10px;background:#EDE8E2;overflow:hidden;position:relative}
+.field .fi{width:52px;background:#FEC30C;display:flex;align-items:center;justify-content:center;color:#fff;border-radius:10px;flex:none}
+.field input,.field select,.field textarea{flex:1;border:0;background:transparent;font:400 14px 'Poppins',sans-serif;padding:0 14px;color:#0E1A26;outline:none;min-width:0;appearance:none}
+.field input::placeholder,.field textarea::placeholder{color:#7C838B}
+.plain{display:block;width:100%;height:46px;border:0;border-radius:8px;background:#EDE8E2;font:400 14px 'Poppins',sans-serif;padding:0 14px;color:#0E1A26;outline:none}
+.plain::placeholder{color:#7C838B}
+.flabel{display:block;font:500 14px 'Poppins',sans-serif;color:#0E1A26;margin-bottom:6px}
+.btn{display:flex;align-items:center;justify-content:center;gap:8px;height:54px;border-radius:10px;background:#334A5F;color:#fff;font:600 15px 'Poppins',sans-serif;border:0;box-shadow:0 4px 10px rgba(20,35,50,.28);text-decoration:none;width:100%;cursor:pointer}
+a.btn,a.btn:hover{color:#fff}
+.btn.o{background:transparent;border:1.5px solid #334A5F;color:#334A5F;box-shadow:none}
+a.btn.o,a.btn.o:hover{color:#334A5F}
+.btn.w{background:#fff;color:#0E1A26;box-shadow:0 4px 12px rgba(20,35,50,.15)}
+a.btn.w,a.btn.w:hover{color:#0E1A26}
+.btn.y{background:#FEC30C;color:#0E1A26;box-shadow:0 4px 10px rgba(150,110,0,.25)}
+a.btn.y,a.btn.y:hover{color:#0E1A26}
+.btn.sm{height:42px;font-size:13px;border-radius:9px}
+.card{background:#fff;border-radius:16px;box-shadow:0 4px 14px rgba(20,35,50,.08)}
+.or{display:flex;align-items:center;gap:14px;font:600 13px 'Poppins',sans-serif;color:#0E1A26}
+.or:before,.or:after{content:"";flex:1;height:1px;background:#0E1A26}
+.back{display:inline-flex;align-items:center;gap:4px;font:400 14px 'Poppins',sans-serif;color:#0E1A26;text-decoration:underline}
+.nav{position:absolute;left:0;right:0;bottom:0;height:80px;background:#fff;border-radius:26px 26px 0 0;display:flex;align-items:center;justify-content:space-around;padding:0 14px 6px;box-shadow:0 -4px 16px rgba(20,35,50,.08)}
+.nav a{color:#334A5F;width:48px;height:48px;display:flex;align-items:center;justify-content:center;position:relative}
+.nav a.on{color:#016FD0}
+.nav a.on:after{content:"";position:absolute;bottom:2px;width:5px;height:5px;border-radius:50%;background:#016FD0}
+.nav a.fab{width:66px;height:66px;border-radius:50%;background:#016FD0;color:#fff;margin-top:-46px;box-shadow:0 6px 16px rgba(1,111,208,.45);border:5px solid #8DC6FE}
+.nav a.fab:after{display:none}
+.badge{position:absolute;top:2px;right:2px;min-width:20px;height:20px;border-radius:10px;background:#FEC30C;color:#0E1A26;font:700 11px 'Poppins',sans-serif;display:flex;align-items:center;justify-content:center;padding:0 5px}
+.chip{display:inline-flex;align-items:center;gap:6px;height:36px;padding:0 14px;border-radius:18px;background:#fff;font:500 13px 'Poppins',sans-serif;color:#0E1A26;border:0;white-space:nowrap;flex:none}
+.chip.on{background:#334A5F;color:#fff}
+.chip.y{background:#FEC30C;color:#0E1A26}
+.icb{width:44px;height:44px;border-radius:12px;background:#fff;color:#334A5F;display:flex;align-items:center;justify-content:center;border:0;flex:none;box-shadow:0 2px 8px rgba(20,35,50,.08)}
+.avatar{border-radius:50%;background:#D7EAFE;color:#334A5F;display:flex;align-items:center;justify-content:center;font:500 10px 'Poppins',sans-serif;flex:none;overflow:hidden;text-align:center}
+.row{display:flex;align-items:center;justify-content:space-between}
+.pill{display:inline-flex;align-items:center;gap:4px;height:24px;padding:0 10px;border-radius:12px;font:600 11px 'Poppins',sans-serif}
+.sec{font:600 17px 'Poppins',sans-serif;color:#0E1A26}
+.seg{display:flex;background:#EDE8E2;border-radius:12px;padding:4px;gap:4px}
+.seg button{flex:1;height:40px;border:0;border-radius:9px;background:transparent;font:500 14px 'Poppins',sans-serif;color:#334A5F;cursor:pointer}
+.seg button.on{background:#334A5F;color:#fff}
+.sw{position:relative;display:inline-block;width:48px;height:28px;flex:none}
+.sw input{opacity:0;width:0;height:0;position:absolute}
+.sw span{position:absolute;inset:0;border-radius:14px;background:#C9D1DA;transition:.2s}
+.sw span:before{content:"";position:absolute;left:3px;top:3px;width:22px;height:22px;border-radius:50%;background:#fff;transition:.2s;box-shadow:0 1px 3px rgba(0,0,0,.2)}
+.sw input:checked+span{background:#334A5F}
+.sw input:checked+span:before{transform:translateX(20px)}
+.sheet{position:absolute;left:0;right:0;bottom:0;background:#fff;border-radius:28px 28px 0 0;box-shadow:0 -6px 24px rgba(20,35,50,.14)}
+.grab{width:44px;height:5px;border-radius:3px;background:#D3D9E0;margin:10px auto 0}
+.hr{height:1px;background:#E3E7EC}
+.tiny{font:400 12px 'Poppins',sans-serif;color:#4A5A6A}
+.radio{accent-color:#334A5F;width:20px;height:20px;margin:0;flex:none}
+
+.field.err{box-shadow:0 0 0 2px #B3261E}
+.field.okf{box-shadow:0 0 0 2px #1E8E4E}
+.errt{display:flex;align-items:center;gap:6px;font:500 12px 'Poppins',sans-serif;color:#7E1A14;margin:6px 0 0 4px}
+.eye{border:0;background:none;width:48px;color:#5B6470;display:flex;align-items:center;justify-content:center;cursor:pointer;flex:none}
+.btn.dim{opacity:.55}
+.chk{display:flex;align-items:center;gap:8px;font:400 13px 'Poppins',sans-serif;cursor:pointer;color:#0E1A26}
+.chk input{accent-color:#334A5F;width:18px;height:18px;margin:0;flex:none}
+.codewrap{position:relative;display:block;cursor:text}
+.codein{position:absolute;inset:0;width:100%;height:100%;opacity:0;font-size:16px;border:0}
+.boxes{display:flex;justify-content:space-between}
+.cbox{width:50px;height:60px;border-radius:10px;background:#EDE8E2;display:flex;align-items:center;justify-content:center;font:600 24px 'Poppins',sans-serif;color:#0E1A26}
+.cbox.on{background:#fff;box-shadow:0 0 0 2px #334A5F}
+.cbox.err{box-shadow:0 0 0 2px #B3261E}
+.bars{display:flex;gap:6px;margin-top:8px}
+.bar{flex:1;height:5px;border-radius:3px;background:rgba(255,255,255,.7)}
+.bar.l1{background:#B3261E}.bar.l2{background:#C98A00}.bar.l3{background:#1E8E4E}
+.rules{display:flex;gap:12px;margin-top:6px;flex-wrap:wrap}
+.rule{display:flex;align-items:center;gap:4px;font:400 12px 'Poppins',sans-serif;color:#334A5F}
+.rule.ok{color:#0F5C2E;font-weight:600}
+.steps{display:flex;gap:6px}
+.stp{flex:1;height:5px;border-radius:3px;background:rgba(255,255,255,.7)}
+.stp.on{background:#334A5F}
+.tile{flex:1;height:96px;border-radius:12px;border:2px dashed #334A5F;background:rgba(255,255,255,.35);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;font:500 13px 'Poppins',sans-serif;color:#0E1A26;cursor:pointer}
+.tile.up{border:2px solid #1E8E4E;background:#fff}
+.tile.err{border-color:#B3261E}
+.plain.err{box-shadow:0 0 0 2px #B3261E}
+.hint{font:400 12px 'Poppins',sans-serif;color:#334A5F;text-align:center}
+.linkbtn{border:0;background:none;padding:0;font:500 14px 'Poppins',sans-serif;color:#0E1A26;text-decoration:underline;cursor:pointer}
+.sub{font:400 14px 'Poppins',sans-serif;color:#334A5F;text-align:center;margin-top:6px}
+
+.overlay{position:absolute;inset:0;background:rgba(14,26,38,.5);z-index:30}
+.modal{position:absolute;left:0;right:0;bottom:0;background:#fff;border-radius:28px 28px 0 0;padding:8px 24px 32px;z-index:31;box-shadow:0 -8px 30px rgba(20,35,50,.2)}
+.toast{position:absolute;left:24px;right:24px;top:48px;z-index:40;background:#334A5F;color:#fff;border-radius:14px;padding:14px 16px;font:500 14px 'Poppins',sans-serif;display:flex;gap:10px;align-items:center;box-shadow:0 10px 24px rgba(20,35,50,.3)}
+.st-way{background:#FFF1C7;color:#7A5600}.st-sch{background:#DCEBFF;color:#0B4F94}.st-done{background:#DDF3E4;color:#17663A}.st-can{background:#F6DADA;color:#8C1D18}
+.ini{border-radius:50%;background:#D7EAFE;color:#334A5F;display:flex;align-items:center;justify-content:center;font:600 14px 'Poppins',sans-serif;flex:none}
+.opt{display:flex;align-items:center;gap:12px;padding:12px 0;cursor:pointer;width:100%;border:0;background:none;text-align:left;font:500 14px 'Poppins',sans-serif;color:#0E1A26}
+.rd{width:20px;height:20px;border-radius:50%;border:2px solid #334A5F;display:flex;align-items:center;justify-content:center;flex:none}
+.rd.on:after{content:"";width:10px;height:10px;border-radius:50%;background:#334A5F}
+.dayb{flex:1;height:72px;border-radius:14px;border:0;background:#fff;color:#0E1A26;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;font:400 12px 'Poppins',sans-serif;cursor:pointer;padding:0}
+.dayb.on{background:#334A5F;color:#fff}
+.dayb strong{font:600 18px 'Poppins',sans-serif}
+.chip.off{opacity:.4;text-decoration:line-through;cursor:not-allowed}
+.hs{flex:1;position:relative;display:flex;flex-direction:column;align-items:center;gap:6px}
+.hs .ln{position:absolute;left:50%;right:-50%;top:13px;height:3px;background:#E3E7EC}
+.hs.done .ln{background:#334A5F}.hs.last .ln{display:none}
+.hs .dt{position:relative;z-index:1;width:28px;height:28px;border-radius:50%;background:#E3E7EC;display:flex;align-items:center;justify-content:center;color:#fff}
+.hs.done .dt{background:#334A5F}.hs.now .dt{background:#FEC30C;box-shadow:0 0 0 5px rgba(254,195,12,.3)}
+.hs .dt svg{display:none}.hs.done .dt svg{display:block}
+.hs .lb{font:400 11px 'Poppins',sans-serif;color:#6B7785}.hs.done .lb,.hs.now .lb{color:#0E1A26}.hs.now .lb{font-weight:600}
+.vs{position:relative;display:flex;gap:14px;padding-bottom:12px}
+.vs .ln{position:absolute;left:12px;top:26px;bottom:-6px;width:2px;background:#E3E7EC}
+.vs.done .ln{background:#334A5F}.vs.last .ln{display:none}
+.vs .dt{width:26px;height:26px;border-radius:50%;background:#E3E7EC;display:flex;align-items:center;justify-content:center;flex:none;position:relative;color:#fff}
+.vs.done .dt{background:#334A5F}.vs.now .dt{background:#FEC30C;box-shadow:0 0 0 5px rgba(254,195,12,.3)}
+.vs .dt svg{display:none}.vs.done .dt svg{display:block}
+.vs .t{font:400 14px 'Poppins',sans-serif;color:#6B7785}.vs.done .t,.vs.now .t{font-weight:600;color:#0E1A26}
+.barc{width:26px;border-radius:8px;background:#334A5F;border:0;cursor:pointer;padding:0}
+.barc.on{background:#FEC30C}
+.heart{position:absolute;top:12px;right:12px;width:40px;height:40px;border:0;background:none;color:#334A5F;display:flex;align-items:center;justify-content:center;cursor:pointer;z-index:2}
+.heart.on{color:#C62828}
+.heart.on svg{fill:currentColor}
+.qb{width:30px;height:30px;border-radius:8px;border:1.5px solid #334A5F;background:#fff;color:#334A5F;display:flex;align-items:center;justify-content:center;cursor:pointer;padding:0}
+.qb.f{border:0;background:#334A5F;color:#fff}
+.tab{flex:1;height:40px;border:0;border-radius:9px;background:transparent;font:500 14px 'Poppins',sans-serif;color:#334A5F;cursor:pointer}
+.tab.on{background:#334A5F;color:#fff}
+.bub{padding:10px 14px;font:400 13px/1.45 'Poppins',sans-serif}
+.bub.me{background:#334A5F;color:#fff;border-radius:16px 16px 4px 16px}
+.bub.them{background:#fff;border-radius:16px 16px 16px 4px}
+.dot3{display:inline-flex;gap:4px}.dot3 span{width:6px;height:6px;border-radius:50%;background:#7C838B}
+.ccard{position:absolute;left:50px;right:50px;top:0;height:190px;border-radius:20px;padding:20px;overflow:hidden;box-shadow:0 10px 24px rgba(20,35,50,.3)}
+.ccard.c0{background:#334A5F;color:#fff}.ccard.c1{background:#016FD0;color:#fff}.ccard.c2{background:#FEC30C;color:#0E1A26}
+.cdot{width:6px;height:6px;border-radius:3px;background:#fff;border:0;padding:0;cursor:pointer}
+.cdot.on{width:18px;background:#334A5F}
+.daypill{width:40px;height:40px;border-radius:50%;border:0;background:#EDE8E2;color:#334A5F;font:600 13px 'Poppins',sans-serif;cursor:pointer}
+.daypill.on{background:#334A5F;color:#fff}
+.mini{width:84px;height:34px;border-radius:8px;border:0;background:#EDE8E2;font:500 13px 'Poppins',sans-serif;text-align:right;padding:0 10px;color:#0E1A26}
+.offcard{background:#DCE3EA !important;color:#334A5F !important}
+</style>
+</helmet>
+<div class="s" style="width: 430px; height: 932px; position: relative; overflow: hidden; background: #8DC6FE; font-family: 'Poppins', system-ui, sans-serif">
+
+<div class="row" style="padding: 44px 24px 0; height: 92px"><button type="button" class="icb" aria-label="Log out" onClick="{{ openLogout }}"><svg class="ic" style="width: 20px; height: 20px" viewBox="0 0 24 24" stroke-width="1.8" aria-hidden="true"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><path d="m16 17 5-5-5-5M21 12H9"/></svg></button><h1 style="font: 600 20px Poppins, sans-serif; margin: 0">My Profile</h1>
+<button type="button" onClick="{{ save }}" style="height: 40px; padding: 0 14px; border-radius: 10px; border: 0; background: {{ saveBg }}; color: {{ saveFg }}; font: 600 13px Poppins, sans-serif; cursor: pointer">{{ saveLabel }}</button></div>
+<div style="padding: 0 24px; display: flex; flex-direction: column; gap: 12px">
+<div class="card" style="display: flex; gap: 14px; align-items: center; padding: 14px 16px">
+<div style="position: relative"><div class="avatar" data-picture-slot style="width: 64px; height: 64px">Photo</div><span style="position: absolute; right: -2px; bottom: -2px; width: 26px; height: 26px; border-radius: 50%; background: #FEC30C; color: #334A5F; display: flex; align-items: center; justify-content: center; border: 2px solid #fff"><svg class="ic" style="width: 13px; height: 13px" viewBox="0 0 24 24" stroke-width="2.2" aria-hidden="true"><path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3z"/><circle cx="12" cy="13" r="3"/></svg></span></div>
+<div style="flex: 1"><p style="font: 600 17px Poppins, sans-serif">John Doe</p><p class="tiny">Plumber · since Jun 2023</p><span class="pill" style="background: #DCEBFF; color: #0B4F94; margin-top: 4px"><svg class="ic" style="width: 13px; height: 13px" viewBox="0 0 24 24" stroke-width="2.2" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg>Verified Pro</span></div></div>
+<div class="card" style="padding: 4px 16px 6px">
+<div class="row" style="padding: 10px 0 4px"><h2 class="sec" style="font-size: 15px">Services &amp; rates <span class="tiny">(RD$/hr)</span></h2><button type="button" class="linkbtn" style="display: flex; align-items: center; gap: 4px; color: #016FD0; text-decoration: none; font-size: 13px" onClick="{{ openAdd }}"><svg class="ic" style="width: 16px; height: 16px; color: #016FD0" viewBox="0 0 24 24" stroke-width="2.4" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>Add</button></div>
+<div style="max-height: 200px; overflow-y: auto"><sc-for list="{{ svcs }}" as="v" hint-placeholder-count="3"><div style="display: flex; gap: 12px; align-items: center; padding: 9px 0; border-top: {{ v.border }}"><span style="width: 36px; height: 36px; border-radius: 50%; background: #FEC30C; color: #334A5F; display: flex; align-items: center; justify-content: center; flex: none"><sc-if value="{{ v.is_wrench }}" hint-placeholder-val="{{ false }}"><svg class="ic" style="width: 17px; height: 17px" viewBox="0 0 24 24" stroke-width="1.8" aria-hidden="true"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg></sc-if><sc-if value="{{ v.is_plus }}" hint-placeholder-val="{{ false }}"><svg class="ic" style="width: 17px; height: 17px" viewBox="0 0 24 24" stroke-width="1.8" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></sc-if><sc-if value="{{ v.is_snow }}" hint-placeholder-val="{{ false }}"><svg class="ic" style="width: 17px; height: 17px" viewBox="0 0 24 24" stroke-width="1.8" aria-hidden="true"><path d="M2 12h20M12 2v20M20 16l-4-4 4-4M4 8l4 4-4 4M16 4l-4 4-4-4M8 20l4-4 4 4"/></svg></sc-if><sc-if value="{{ v.is_sparkle }}" hint-placeholder-val="{{ false }}"><svg class="ic" style="width: 17px; height: 17px" viewBox="0 0 24 24" stroke-width="1.8" aria-hidden="true"><path d="m12 3-1.9 5.8a2 2 0 0 1-1.3 1.3L3 12l5.8 1.9a2 2 0 0 1 1.3 1.3L12 21l1.9-5.8a2 2 0 0 1 1.3-1.3L21 12l-5.8-1.9a2 2 0 0 1-1.3-1.3Z"/></svg></sc-if><sc-if value="{{ v.is_bolt }}" hint-placeholder-val="{{ false }}"><svg class="ic" style="width: 17px; height: 17px" viewBox="0 0 24 24" stroke-width="1.8" aria-hidden="true"><path d="M13 2 3 14h9l-1 8 10-12h-9z"/></svg></sc-if></span><div style="flex: 1; min-width: 0"><p style="font: 500 14px Poppins, sans-serif">{{ v.name }}</p><p class="tiny" style="opacity: {{ v.op }}">{{ v.state }}</p></div><label><span class="sr">Rate for {{ v.name }}</span><input class="mini" inputmode="numeric" value="{{ v.rate }}" onChange="{{ v.onRate }}" style="width: 72px"></label><label class="sw"><span class="sr">{{ v.name }} active</span><input type="checkbox" checked="{{ v.on }}" onChange="{{ v.toggle }}"><span></span></label></div></sc-for></div></div>
+<div class="card" style="padding: 14px 16px">
+<div class="row"><h2 class="sec" style="font-size: 15px">Availability</h2><span class="tiny">{{ daysCount }}</span></div>
+<div class="row" style="margin-top: 10px"><sc-for list="{{ days }}" as="d" hint-placeholder-count="7"><button type="button" class="{{ d.cls }}" aria-label="{{ d.full }}" aria-pressed="{{ d.on }}" onClick="{{ d.pick }}">{{ d.l }}</button></sc-for></div>
+<div class="row" style="margin-top: 12px; font: 500 13px Poppins, sans-serif"><span style="display: flex; gap: 8px; align-items: center"><svg class="ic" style="width: 18px; height: 18px; color: #334A5F" viewBox="0 0 24 24" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
+<label><span class="sr">From</span><select value="{{ from }}" onChange="{{ onFrom }}" style="border: 0; background: #EDE8E2; border-radius: 8px; height: 32px; padding: 0 8px; font: 500 13px Poppins, sans-serif"><option value="6:00 AM">6:00 AM</option><option value="7:00 AM">7:00 AM</option><option value="8:00 AM">8:00 AM</option><option value="9:00 AM">9:00 AM</option><option value="10:00 AM">10:00 AM</option></select></label>–
+<label><span class="sr">To</span><select value="{{ to }}" onChange="{{ onTo }}" style="border: 0; background: #EDE8E2; border-radius: 8px; height: 32px; padding: 0 8px; font: 500 13px Poppins, sans-serif"><option value="4:00 PM">4:00 PM</option><option value="5:00 PM">5:00 PM</option><option value="6:00 PM">6:00 PM</option><option value="7:00 PM">7:00 PM</option><option value="8:00 PM">8:00 PM</option></select></label></span></div></div>
+<div class="card" style="padding: 4px 16px">
+<div style="display: flex; align-items: center; gap: 14px; padding: 12px 0"><span style="width: 40px; height: 40px; border-radius: 12px; background: #EDE8E2; color: #334A5F; display: flex; align-items: center; justify-content: center"><svg class="ic" style="width: 20px; height: 20px" viewBox="0 0 24 24" stroke-width="1.8" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg></span><span style="flex: 1; font: 500 14px Poppins, sans-serif">Service area</span>
+<button type="button" class="qb" aria-label="Smaller area" onClick="{{ radDown }}"><svg class="ic" style="width: 14px; height: 14px" viewBox="0 0 24 24" stroke-width="2.4" aria-hidden="true"><path d="M5 12h14"/></svg></button><span style="font: 600 13px Poppins, sans-serif; min-width: 46px; text-align: center">{{ radius }} km</span><button type="button" class="qb f" aria-label="Larger area" onClick="{{ radUp }}"><svg class="ic" style="width: 14px; height: 14px" viewBox="0 0 24 24" stroke-width="2.4" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button></div>
+<div class="hr"></div>
+<a href="ProProfile.dc.html" style="display: flex; align-items: center; gap: 14px; padding: 12px 0; text-decoration: none; color: #0E1A26"><span style="width: 40px; height: 40px; border-radius: 12px; background: #EDE8E2; color: #334A5F; display: flex; align-items: center; justify-content: center"><svg class="ic" style="width: 20px; height: 20px" viewBox="0 0 24 24" stroke-width="1.8" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="11" r="2"/><path d="M15 10h3M15 14h3M6 16a3 3 0 0 1 6 0"/></svg></span><span style="flex: 1; font: 500 14px Poppins, sans-serif">Documents</span><span class="pill st-done" style="margin-right: 4px">Approved</span><svg class="ic" style="width: 18px; height: 18px; color: #4A5A6A" viewBox="0 0 24 24" stroke-width="1.8" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></a><div class="hr"></div>
+<a href="ClientHome.dc.html" style="display: flex; align-items: center; gap: 14px; padding: 12px 0; text-decoration: none; color: #0E1A26"><span style="width: 40px; height: 40px; border-radius: 12px; background: #EDE8E2; color: #334A5F; display: flex; align-items: center; justify-content: center"><svg class="ic" style="width: 20px; height: 20px" viewBox="0 0 24 24" stroke-width="1.8" aria-hidden="true"><path d="m16 3 4 4-4 4M20 7H4M8 21l-4-4 4-4M4 17h16"/></svg></span><span style="flex: 1; font: 500 14px Poppins, sans-serif">Switch to client mode</span><svg class="ic" style="width: 18px; height: 18px; color: #4A5A6A" viewBox="0 0 24 24" stroke-width="1.8" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></a></div>
+</div>
+<nav class="nav" aria-label="Main"><a class="" href="ProDashboard.dc.html" aria-label="Home"><svg class="ic" style="width: 24px; height: 24px" viewBox="0 0 24 24" stroke-width="1.9" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"/></svg></a><a class="" href="ProSchedule.dc.html" aria-label="Jobs"><svg class="ic" style="width: 24px; height: 24px" viewBox="0 0 24 24" stroke-width="1.9" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg></a><a class="fab" href="ProActiveJob.dc.html" aria-label="Active job"><svg class="ic" style="width: 26px; height: 26px" viewBox="0 0 24 24" stroke-width="1.9" aria-hidden="true"><path d="M3 11 22 2l-9 19-2-8z"/></svg></a><a class="" href="ProEarnings.dc.html" aria-label="Earnings"><svg class="ic" style="width: 24px; height: 24px" viewBox="0 0 24 24" stroke-width="1.9" aria-hidden="true"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg></a><a class="on" href="ProProfile.dc.html" aria-label="Profile" aria-current="page"><svg class="ic" style="width: 24px; height: 24px" viewBox="0 0 24 24" stroke-width="1.9" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg></a></nav>
+<sc-if value="{{ anySheet }}" hint-placeholder-val="{{ false }}"><div class="overlay" onClick="{{ closeAll }}"></div></sc-if>
+<sc-if value="{{ addOpen }}" hint-placeholder-val="{{ false }}"><div class="modal" role="dialog" aria-label="Add a service"><div class="grab"></div><p style="font: 600 18px Poppins, sans-serif; margin: 14px 0 10px">Add a service</p><div style="display: flex; flex-wrap: wrap; gap: 8px"><sc-for list="{{ extra }}" as="x" hint-placeholder-count="3"><button type="button" class="chip" style="background: #EDE8E2" onClick="{{ x.add }}">+ {{ x.name }}</button></sc-for></div><sc-if value="{{ noExtra }}" hint-placeholder-val="{{ false }}"><p class="tiny">You’ve added every service for your profession.</p></sc-if><button type="button" class="btn o" style="margin-top: 18px" onClick="{{ closeAll }}">Done</button></div></sc-if>
+<sc-if value="{{ logoutOpen }}" hint-placeholder-val="{{ false }}"><div class="modal" role="dialog" aria-label="Log out"><div class="grab"></div><p style="font: 600 18px Poppins, sans-serif; margin-top: 14px">Log out of Skilled?</p><p class="tiny" style="margin-top: 4px">{{ logoutSub }}</p><div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin-top: 20px"><button type="button" class="btn o" onClick="{{ closeAll }}">Cancel</button><a class="btn" href="Login.dc.html" style="background: #A12C2C">Log out</a></div></div></sc-if>
+<sc-if value="{{ toastOn }}" hint-placeholder-val="{{ false }}"><div class="toast" role="status"><span style="color: #FEC30C; display: flex"><svg class="ic" style="width: 20px; height: 20px" viewBox="0 0 24 24" stroke-width="2.6" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span>{{ toastMsg }}</div></sc-if>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":430,"height":932}}'>
+
+const money = (n) => 'RD$' + Number(n).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+const money0 = (n) => 'RD$' + Number(n).toLocaleString('en-US', { maximumFractionDigits: 0 });
+const pad2 = (n) => String(n).padStart(2, '0');
+
+const icf = (name) => { const o = {}; ['wrench','plus','snow','sparkle','bolt','wrench','bolt','roller','floor','leaf','snow','plus','dollar'].forEach((k) => { o['is_' + k] = k === name; }); return o; };
+
+const START = [
+  { name: 'Pipe & leak repair', rate: '500', on: true, ic: 'wrench' },
+  { name: 'Fixture installation', rate: '600', on: true, ic: 'plus' },
+  { name: 'Water heater service', rate: '450', on: false, ic: 'snow' },
+];
+const EXTRA = [{ name: 'Drain cleaning', rate: '450', ic: 'sparkle' }, { name: 'Water pump repair', rate: '700', ic: 'bolt' }, { name: 'Gas line check', rate: '800', ic: 'snow' }];
+const DAYS = [['M', 'Monday'], ['T', 'Tuesday'], ['W', 'Wednesday'], ['T', 'Thursday'], ['F', 'Friday'], ['S', 'Saturday'], ['S', 'Sunday']];
+class Component extends DCLogic {
+  componentWillUnmount() { clearTimeout(this._t); }
+  renderVals() {
+    const s = Object.assign({ svcs: START, days: [1, 1, 1, 1, 1, 1, 0], from: '8:00 AM', to: '6:00 PM', radius: 10, dirty: false }, this.state || {});
+    const upd = (patch) => this.setState(Object.assign({ dirty: true }, patch));
+    const names = s.svcs.map((v) => v.name);
+    const extra = EXTRA.filter((x) => names.indexOf(x.name) < 0);
+    return {
+      svcs: s.svcs.map((v, i) => Object.assign({
+        name: v.name, rate: v.rate, on: v.on, state: v.on ? 'Visible to clients' : 'Paused', op: v.on ? 1 : .7, border: i ? '1px solid #E3E7EC' : '0',
+        onRate: (e) => upd({ svcs: s.svcs.map((x, j) => j === i ? Object.assign({}, x, { rate: e.target.value.replace(/\D/g, '').slice(0, 5) }) : x) }),
+        toggle: () => upd({ svcs: s.svcs.map((x, j) => j === i ? Object.assign({}, x, { on: !x.on }) : x) }),
+      }, icf(v.ic))),
+      days: DAYS.map((d, i) => ({ l: d[0], full: d[1], on: !!s.days[i], cls: 'daypill' + (s.days[i] ? ' on' : ''), pick: () => upd({ days: s.days.map((x, j) => j === i ? (x ? 0 : 1) : x) }) })),
+      daysCount: s.days.filter(Boolean).length + ' days a week',
+      from: s.from, to: s.to, onFrom: (e) => upd({ from: e.target.value }), onTo: (e) => upd({ to: e.target.value }),
+      radius: s.radius, radUp: () => upd({ radius: Math.min(50, s.radius + 5) }), radDown: () => upd({ radius: Math.max(5, s.radius - 5) }),
+      saveLabel: s.dirty ? 'Save' : 'Saved', saveBg: s.dirty ? '#334A5F' : 'rgba(255,255,255,.6)', saveFg: s.dirty ? '#fff' : '#334A5F',
+      save: () => { if (!s.dirty) return; this.setState({ dirty: false, toastOn: true, toastMsg: 'Profile saved. Clients see your changes now.' }); clearTimeout(this._t); this._t = setTimeout(() => this.setState({ toastOn: false }), 2400); },
+      addOpen: !!s.addOpen, logoutOpen: !!s.logoutOpen, anySheet: !!(s.addOpen || s.logoutOpen),
+      openAdd: () => this.setState({ addOpen: true }), openLogout: () => this.setState({ logoutOpen: true }), closeAll: () => this.setState({ addOpen: false, logoutOpen: false }),
+      extra: extra.map((x) => ({ name: x.name, add: () => upd({ svcs: s.svcs.concat([{ name: x.name, rate: x.rate, on: true, ic: x.ic }]), addOpen: false }) })),
+      noExtra: extra.length === 0, logoutSub: s.dirty ? 'You have unsaved changes. They’ll be lost.' : 'You’ll stop receiving job requests until you log back in.',
+      toastOn: !!s.toastOn, toastMsg: s.toastMsg || '',
+    };
+  }
+}
+
+</script>
+<style>html,body{scrollbar-width:none}::-webkit-scrollbar{display:none}
+.skx-ov{position:fixed;inset:0;z-index:9999;display:flex;flex-direction:column;align-items:center;font-family:Poppins,system-ui,sans-serif;color:#fff;animation:skxIn .25s ease}
+@keyframes skxIn{from{opacity:0}}
+.skx-call{background:linear-gradient(180deg,#334A5F,#0E1A26);padding-top:150px}
+.skx-av{width:110px;height:110px;border-radius:50%;background:#D7EAFE;color:#334A5F;display:flex;align-items:center;justify-content:center;font:600 36px Poppins,sans-serif}
+.skx-nm{font:600 28px Poppins,sans-serif;margin-top:22px}.skx-st{font:400 15px Poppins,sans-serif;opacity:.8;margin-top:6px}
+.skx-row{position:absolute;bottom:250px;display:flex;gap:46px}
+.skx-b{width:64px;height:64px;border-radius:50%;border:0;background:rgba(255,255,255,.16);color:#fff;display:flex;align-items:center;justify-content:center;cursor:pointer}
+.skx-b.on{background:#fff;color:#0E1A26}
+.skx-lb{font:400 12px Poppins,sans-serif;text-align:center;margin-top:8px;opacity:.85}
+.skx-end{position:absolute;bottom:110px;width:72px;height:72px;border-radius:50%;border:0;background:#E5484D;color:#fff;display:flex;align-items:center;justify-content:center;cursor:pointer;box-shadow:0 8px 20px rgba(229,72,77,.4)}
+.skx-map{background:rgba(14,26,38,.45);justify-content:flex-end;color:#0E1A26}
+.skx-sheet{width:100%;background:#fff;border-radius:28px 28px 0 0;padding:22px 24px 40px}
+.skx-mp{height:230px;border-radius:16px;background:#E8EEF3;position:relative;overflow:hidden}
+.skx-btn{display:flex;align-items:center;justify-content:center;height:54px;border-radius:10px;background:#334A5F;color:#fff;font:600 15px Poppins,sans-serif;border:0;width:100%;margin-top:18px;cursor:pointer}
+</style>
+<script>
+(function(){
+var ic={mute:'<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2M12 19v3"/><path d="M2 2l20 20"/></svg>',
+spk:'<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H2v6h4l5 4V5Z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M19 5a10 10 0 0 1 0 14"/></svg>',
+end:'<svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.7 13.3a16 16 0 0 0 3 2.3l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.5 2.8.6a2 2 0 0 1 1.7 2V19a2 2 0 0 1-2.2 2A19.8 19.8 0 0 1 3 4.2 2 2 0 0 1 5 2h2.5a2 2 0 0 1 2 1.7c.1 1 .3 1.9.6 2.8a2 2 0 0 1-.4 2.1L8.4 9.9" transform="rotate(135 12 12)"/></svg>'};
+function close(o){if(o.t)clearInterval(o.t);o.remove()}
+function call(name){var o=document.createElement('div');o.className='skx-ov skx-call';o.setAttribute('role','dialog');o.setAttribute('aria-label','Call '+name);
+var ini=name.split(' ').map(function(w){return w[0]}).join('').slice(0,2);
+o.innerHTML='<div class="skx-av">'+ini+'</div><div class="skx-nm"></div><div class="skx-st">Calling…</div>'+
+'<div class="skx-row"><div><button class="skx-b" data-k="m" aria-label="Mute">'+ic.mute+'</button><div class="skx-lb">Mute</div></div><div><button class="skx-b" data-k="s" aria-label="Speaker">'+ic.spk+'</button><div class="skx-lb">Speaker</div></div></div>'+
+'<button class="skx-end" aria-label="End call">'+ic.end+'</button>';
+o.querySelector('.skx-nm').textContent=name;document.body.appendChild(o);
+var st=o.querySelector('.skx-st'),sec=0;setTimeout(function(){if(!o.isConnected)return;st.textContent='00:00';o.t=setInterval(function(){sec++;st.textContent=String(Math.floor(sec/60)).padStart(2,'0')+':'+String(sec%60).padStart(2,'0')},1000)},1600);
+o.querySelectorAll('.skx-b').forEach(function(b){b.onclick=function(){b.classList.toggle('on')}});
+o.querySelector('.skx-end').onclick=function(){st.textContent='Call ended';clearInterval(o.t);setTimeout(function(){close(o)},700)};}
+function maps(q){var o=document.createElement('div');o.className='skx-ov skx-map';o.setAttribute('role','dialog');o.setAttribute('aria-label','Directions');
+o.innerHTML='<div class="skx-sheet"><p style="font:600 18px Poppins,sans-serif;margin:0 0 4px">Directions</p><p style="font:400 13px Poppins,sans-serif;color:#4A5A6A;margin:0 0 14px" class="skx-q"></p>'+
+'<div class="skx-mp"><svg width="100%" height="100%" viewBox="0 0 380 230" preserveAspectRatio="xMidYMid slice"><rect width="380" height="230" fill="#E8EEF3"/><g stroke="#fff" stroke-width="14"><path d="M-10 60H400M-10 170H400M90 -10V240M260 -10V240"/></g><path d="M40 200 C 90 190, 90 120, 150 110 S 250 70, 300 40" fill="none" stroke="#016FD0" stroke-width="6" stroke-linecap="round" stroke-dasharray="1 0"/><circle cx="40" cy="200" r="9" fill="#016FD0" stroke="#fff" stroke-width="3"/><path d="M300 18c-9 0-15 7-15 15 0 11 15 24 15 24s15-13 15-24c0-8-6-15-15-15Z" fill="#E5484D"/><circle cx="300" cy="33" r="5" fill="#fff"/></svg></div>'+
+'<p style="font:600 15px Poppins,sans-serif;margin:14px 0 0">8 min · 2.3 km</p><p style="font:400 13px Poppins,sans-serif;color:#4A5A6A;margin:2px 0 0">Fastest route via Av. Gustavo Mejía Ricart</p>'+
+'<button class="skx-btn">Back to the job</button></div>';
+o.querySelector('.skx-q').textContent=q;document.body.appendChild(o);
+o.querySelector('.skx-btn').onclick=function(){close(o)};o.addEventListener('click',function(e){if(e.target===o)close(o)});}
+document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href]');if(!a)return;var h=a.getAttribute('href');
+if(h.indexOf('tel:')===0){e.preventDefault();var n=(a.getAttribute('aria-label')||'Call').replace(/^Call\s*/,'')||'Skilled';call(n);}
+else if(/^https?:\/\/maps\./.test(h)){e.preventDefault();var q=decodeURIComponent((h.split('q=')[1]||'').replace(/\+/g,' '));maps(q);}
+},true);
+})();
+</script>
+
+</body>
+</html>
