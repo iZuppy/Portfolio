@@ -91,8 +91,13 @@ a,button,[role=button]{touch-action:manipulation;-webkit-tap-highlight-color:rgb
 /* process */
 .process{background:var(--dark);color:var(--darkink)}
 .process .head p{color:#a89e90}
-.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1px;background:#3a332a;border:1px solid #3a332a;border-radius:24px;overflow:hidden}
-.step{background:var(--dark);padding:30px 26px 34px;position:relative;isolation:isolate}
+.steps{display:grid;grid-auto-flow:column;grid-auto-columns:max(280px,calc((100% - 32px)/2.6));gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;overscroll-behavior-x:contain;scrollbar-width:none;border-radius:24px}.steps::-webkit-scrollbar{display:none}
+.step .num{display:block;font-size:13px;letter-spacing:.12em;color:#8f8576;margin-bottom:18px;font-variant-numeric:tabular-nums}
+.car{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-top:24px}.car-dots{display:flex;gap:4px}
+.car-dots button{width:24px;height:24px;border:0;padding:0;background:none;cursor:pointer;display:grid;place-items:center}.car-dots button::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--darkink);opacity:.3;transition:opacity .3s,transform .3s}.car-dots button[aria-current=true]::before{opacity:1;transform:scale(1.25)}
+.car-nav{display:flex;gap:10px}.car-nav button{width:48px;height:48px;border-radius:50%;border:1px solid #4a4038;background:transparent;color:var(--darkink);font-size:20px;cursor:pointer;display:grid;place-items:center;transition:opacity .3s,transform .3s}.car-nav button:hover:not(:disabled){transform:scale(1.06)}.car-nav button:disabled{opacity:.3;cursor:default}
+.vis-logo{display:grid;place-items:center;background:radial-gradient(circle at 50% 42%,color-mix(in srgb,var(--b) 80%,#fff) 0,var(--b) 72%)}.vis-logo img{width:44%;height:auto;filter:drop-shadow(0 22px 30px rgba(0,0,0,.28));transition:transform .8s cubic-bezier(.2,.7,.2,1)}.case:hover .vis-logo img,.case:focus-visible .vis-logo img{transform:scale(1.06) rotate(-3deg)}
+.step{background:var(--dark);padding:30px 26px 34px;position:relative;isolation:isolate;scroll-snap-align:start;border:1px solid #3a332a;border-radius:24px;overflow:hidden}
 .step::before{content:"";position:absolute;inset:0;background:#2a241d;opacity:0;transition:opacity .4s;z-index:-1}
 .step:hover::before{opacity:1}
 .step svg{width:52px;height:52px;margin-bottom:22px}
@@ -124,9 +129,9 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px}
 .metrics div{background:var(--bg2);border-radius:18px;padding:18px}
 .metrics b{display:block;font-family:"Instrument Serif",serif;font-weight:400;font-size:40px;line-height:1;color:var(--acc)}
 .metrics span{font-size:14px;color:var(--mute)}
-@media(max-width:900px){.steps{grid-template-columns:repeat(2,minmax(0,1fr))}.about .wrap{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:900px){.steps{grid-auto-columns:max(260px,70%)}.about .wrap{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:720px){.hero .wrap,.case{grid-template-columns:minmax(0,1fr)}.case:nth-child(even) .vis{order:0}.art{max-height:340px;max-width:420px;margin:0 auto}.sec{grid-template-columns:minmax(0,1fr)}}
-@media(max-width:520px){.steps{grid-template-columns:minmax(0,1fr)}.stats,.metrics{grid-template-columns:minmax(0,1fr)}nav ul{gap:4px 16px}}
+@media(max-width:520px){.steps{grid-auto-columns:86%}.stats,.metrics{grid-template-columns:minmax(0,1fr)}nav ul{gap:4px 16px}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}.up{opacity:1;transform:none}}
 
 .lang{display:inline-flex;border:1px solid var(--line);border-radius:999px;padding:3px;gap:2px}
@@ -169,17 +174,20 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px}
 @media(max-width:820px){.simw{grid-template-columns:minmax(0,1fr)}.simbox{margin:0 auto}}
 .simx{display:none}
 .sheet.simon{animation:none}
-#sim.full{position:fixed;inset:0;z-index:90;margin:0;background:#17130f;color:#f3eee6;padding:clamp(12px,3vw,32px);display:flex;flex-direction:column;justify-content:center;overflow:hidden}
+#sim.full{position:fixed;inset:-80px;z-index:90;margin:0;background:rgba(16,13,10,.6);animation:simfade .35s ease;color:#f3eee6;padding:calc(80px + clamp(12px,3vw,32px));display:flex;flex-direction:column;justify-content:center;overflow:hidden}
 #sim.full>h4{display:none}
+.blurout{filter:blur(14px) saturate(.6)}
+#sim.full .simbox{animation:simin .45s cubic-bezier(.2,.7,.2,1)}
+@keyframes simfade{from{opacity:0}}@keyframes simin{from{opacity:0;transform:translateY(16px) scale(.97)}}
 #sim.full .simw{grid-template-columns:auto minmax(0,320px);justify-content:center;align-items:center;gap:clamp(20px,4vw,56px)}
 #sim.full .simbox{max-width:none;margin:0}
 #sim.full .simside p{color:#cfc6b8}#sim.full .now b{color:#fff}
 #sim.full .jumps button{background:transparent;color:#f3eee6;border-color:#4a4038}
 #sim.full .jumps button[aria-pressed=true]{background:#f3eee6;color:#17130f;border-color:#f3eee6}
 #sim.full .btn{border-color:#f3eee6;color:#f3eee6}#sim.full .btn::before{background:#f3eee6}#sim.full .btn:hover,#sim.full .btn:focus-visible{color:#17130f}
-#sim.full .simx{display:flex;align-items:center;justify-content:center;position:fixed;top:14px;right:14px;z-index:2;width:48px;height:48px;border-radius:50%;border:1px solid #4a4038;background:#17130f;color:#f3eee6;font-size:26px;cursor:pointer}
+#sim.full .simx{display:flex;align-items:center;justify-content:center;position:fixed;top:14px;right:14px;z-index:2;width:48px;height:48px;border-radius:50%;border:1px solid #4a4038;background:rgba(23,19,15,.7);color:#f3eee6;font-size:26px;cursor:pointer}
 #sim.full #simfull{display:none}
-@media(max-width:820px){#sim.full{padding:8px 8px 0;justify-content:flex-start}#sim.full .simw{grid-template-columns:minmax(0,1fr);gap:8px;justify-items:center}#sim.full .simside>p,#sim.full .jumps{display:none}#sim.full .simside .btns{margin-top:4px!important;justify-content:center}#sim.full .simside .btn{min-height:40px}#sim.full .simx{top:8px;right:8px}}
+@media(max-width:820px){#sim.full{padding:88px 88px 80px;justify-content:flex-start}#sim.full .simw{grid-template-columns:minmax(0,1fr);gap:8px;justify-items:center}#sim.full .simside>p,#sim.full .jumps{display:none}#sim.full .simside .btns{margin-top:4px!important;justify-content:center}#sim.full .simside .btn{min-height:40px}#sim.full .simx{top:8px;right:8px}}
 .xp{border-top:1px solid var(--line)}
 .xp article{display:grid;grid-template-columns:minmax(0,220px) minmax(0,1fr);gap:8px 32px;padding:28px 0;border-bottom:1px solid var(--line)}
 .xp time{color:var(--mute);font-size:15px}
@@ -269,7 +277,8 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px}
 
 <section class="band process" id="process"><div class="wrap">
   <div class="head up"><h2 data-t="pH"></h2><p data-t="pP"></p></div>
-  <div class="steps up" id="steps"></div>
+  <div class="up"><div class="steps" id="steps" tabindex="0" role="region" aria-roledescription="carrusel"></div>
+  <div class="car"><div class="car-dots" id="stDots"></div><div class="car-nav"><button type="button" id="stPrev">←</button><button type="button" id="stNext">→</button></div></div></div>
 </div></section>
 
 
@@ -306,7 +315,7 @@ q:"“Add a short quote here from a manager, colleague or stakeholder about how 
 cH:"Let's design experiences customers actually want to use.",
 cP:"I'm ready to bring my knowledge of banking channels and project leadership into a UX role, where it adds value from day one. I'd love to talk.",
 cMail:"Email me",cNote:"luiseduardobaezlapaix@gmail.com · Distrito Nacional, Dominican Republic",foot:"Designed and built with care.",
-read:"Read the case study",open:"Open case study",close:"Close",ch:"Challenge",ap:"Approach",so:"Solution",im:"Impact",sample:"Sample figures. Replace with your real results.",proto:"Open the interactive prototype",us:"Users",fl:"User flow",de:"Design decisions",cx:"Context",rsH:"Research",insH:"What we learned",vaH:"Heuristic evaluation and cognitive walkthrough",simH:"Try it",simP:"Tap the screen to move through the flow, the same way a user would. Forms, filters and states work. Jump to any part of the journey:",simNow:"Screen",simBack:"Back",simFull:"Full screen",simExit:"Exit full screen",simReset:"Start over",simTry:"Try the prototype",simFull:"Open the full canvas",figma:"View the design in Figma",flC:"Client: from first visit to rating the service",flP:"Service provider: from sign-up to getting paid"},
+read:"Read the case study",open:"Open case study",close:"Close",ch:"Challenge",ap:"Approach",so:"Solution",im:"Impact",sample:"Sample figures. Replace with your real results.",proto:"Open the interactive prototype",us:"Users",fl:"User flow",de:"Design decisions",cx:"Context",rsH:"Research",insH:"What we learned",vaH:"Heuristic evaluation and cognitive walkthrough",simH:"Try it",simP:"Tap the screen to move through the flow, the same way a user would. Forms, filters and states work. Jump to any part of the journey:",simNow:"Screen",simBack:"Back",simFull:"Focus mode",simExit:"Exit focus mode",simReset:"Start over",simTry:"Try the prototype",figma:"View the design in Figma",flC:"Client: from first visit to rating the service",flP:"Service provider: from sign-up to getting paid"},
 es:{skip:"Saltar al contenido",eH:"Formación y <em>certificaciones</em>",eP:"De dónde vienen mi base técnica y mi formación en UX.",nExp:"Experiencia",xH:"Dónde he <em>trabajado</em>",xP:"Líder de proyectos en banca y, antes, operaciones en campo.",nAbout:"Sobre mí",nWork:"Proyectos",nProcess:"Proceso",nContact:"Contacto",
 role:"Líder de Proyectos, Banca y Tecnología, en transición a Diseño UX",
 h1:"He liderado los proyectos. Ahora diseño <em>la experiencia.</em>",
@@ -325,7 +334,7 @@ q:"“Agrega aquí una cita breve de un gerente, colega o stakeholder sobre tu f
 cH:"Diseñemos experiencias que los clientes realmente quieran usar.",
 cP:"Estoy listo para llevar mi conocimiento de los canales bancarios y mi experiencia liderando proyectos a un rol de UX, donde aporte valor desde el primer día. Me encantaría conversar.",
 cMail:"Escríbeme",cNote:"luiseduardobaezlapaix@gmail.com · Distrito Nacional, República Dominicana",foot:"Diseñado y construido con cuidado.",
-read:"Leer el caso",open:"Abrir caso de estudio",close:"Cerrar",ch:"Reto",ap:"Enfoque",so:"Solución",im:"Impacto",sample:"Cifras de ejemplo. Reemplázalas con tus resultados reales.",proto:"Abrir el prototipo interactivo",us:"Usuarios",fl:"Flujo de usuario",de:"Decisiones de diseño",cx:"Contexto",rsH:"Investigación",insH:"Lo que aprendimos",vaH:"Evaluación heurística y recorrido cognitivo",simH:"Pruébalo",simP:"Toca la pantalla para recorrer el flujo como lo haría un usuario. Los formularios, filtros y estados funcionan. Salta a cualquier parte del recorrido:",simNow:"Pantalla",simBack:"Atrás",simFull:"Pantalla completa",simExit:"Salir de pantalla completa",simReset:"Volver al inicio",simTry:"Probar el prototipo",simFull:"Abrir el lienzo completo",figma:"Ver el diseño en Figma",flC:"Cliente: desde la primera visita hasta calificar el servicio",flP:"Proveedor: desde el registro hasta cobrar"}};
+read:"Leer el caso",open:"Abrir caso de estudio",close:"Cerrar",ch:"Reto",ap:"Enfoque",so:"Solución",im:"Impacto",sample:"Cifras de ejemplo. Reemplázalas con tus resultados reales.",proto:"Abrir el prototipo interactivo",us:"Usuarios",fl:"Flujo de usuario",de:"Decisiones de diseño",cx:"Contexto",rsH:"Investigación",insH:"Lo que aprendimos",vaH:"Evaluación heurística y recorrido cognitivo",simH:"Pruébalo",simP:"Toca la pantalla para recorrer el flujo como lo haría un usuario. Los formularios, filtros y estados funcionan. Salta a cualquier parte del recorrido:",simNow:"Pantalla",simBack:"Atrás",simFull:"Modo enfoque",simExit:"Salir del modo enfoque",simReset:"Volver al inicio",simTry:"Probar el prototipo",figma:"Ver el diseño en Figma",flC:"Cliente: desde la primera visita hasta calificar el servicio",flP:"Proveedor: desde el registro hasta cobrar"}};
 const chips={en:["Figma","Wireframing","Prototyping","User flows","User-centered design","Usability testing","User research","Jira","Microsoft Teams","Agile","English"],
 es:["Figma","Wireframing","Prototipado","User flows","Diseño centrado en el usuario","Pruebas de usabilidad","Investigación de usuarios","Jira","Microsoft Teams","Metodologías ágiles","Inglés"]};
 const xp={en:[["Sep 2024 – present","Project Leader, Systems Development","Banco Popular Dominicano",["Lead technology projects aligned with business objectives and technical standards","Estimate costs, timelines and resources in project planning","Coordinate system and application integrations, protecting quality, stability and operational continuity","Manage technical and business stakeholders, bringing clarity to requirements and decisions","Help define digital solutions focused on user experience and business value"]],
@@ -409,10 +418,20 @@ const render=()=>{const t=T[L];document.documentElement.lang=L;
  document.querySelectorAll('[data-t]').forEach(el=>el.innerHTML=t[el.dataset.t]);
  document.querySelectorAll('.lang button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.l===L));
  document.getElementById('chips').innerHTML=chips[L].map(x=>`<span>${x}</span>`).join('');
- casesEl.innerHTML=cases.map((c,i)=>{const d=c[L];return `<article class="case up in" tabindex="0" role="button" data-i="${i}" aria-label="${t.open}: ${d.t}"><div class="vis">${vis(c.c,c.v)}</div><div><h3>${d.t}</h3><p style="color:var(--mute);margin:.5em 0 0">${d.sub}</p><div class="tags">${d.tags.map(x=>`<span>${x}</span>`).join('')}</div><div class="res"><b>${c.m}</b><span>${d.ml}</span></div><span class="more">${t.read}</span></div></article>`}).join('');
+ casesEl.innerHTML=cases.map((c,i)=>{const d=c[L];return `<article class="case up in" tabindex="0" role="button" data-i="${i}" aria-label="${t.open}: ${d.t}"><div class="vis vis-logo" style="--b:${c.c[0]}"><img src="skilled/logo.png" alt="" width="512" height="512" loading="lazy" decoding="async"></div><div><h3>${d.t}</h3><p style="color:var(--mute);margin:.5em 0 0">${d.sub}</p><div class="tags">${d.tags.map(x=>`<span>${x}</span>`).join('')}</div><div class="res"><b>${c.m}</b><span>${d.ml}</span></div><span class="more">${t.read}</span></div></article>`}).join('');
  document.getElementById('xp').innerHTML=xp[L].map(x=>`<article><time>${x[0]}</time><div><h3>${x[1]}</h3><p class="org">${x[2]}</p><ul>${x[3].map(y=>`<li>${y}</li>`).join('')}</ul></div></article>`).join('');
  document.getElementById('ed').innerHTML=ed[L].map(x=>`<article><time>${x[0]}</time><div><h3>${x[1]}</h3><p class="org">${x[2]}</p><ul>${x[3].map(y=>`<li>${y}</li>`).join('')}</ul></div></article>`).join('');
- document.getElementById('steps').innerHTML=steps[L].map((s,i)=>`<div class="step"><svg viewBox="0 0 52 52" aria-hidden="true">${icons[i]}</svg><h3>${s[0]}</h3><p>${s[1]}</p></div>`).join('');
+ document.getElementById('steps').innerHTML=steps[L].map((s,i)=>`<div class="step" role="group" aria-label="${i+1} / ${steps[L].length}"><span class="num" aria-hidden="true">0${i+1} / 0${steps[L].length}</span><svg viewBox="0 0 52 52" aria-hidden="true">${icons[i]}</svg><h3>${s[0]}</h3><p>${s[1]}</p></div>`).join('');
+ {const tr=document.getElementById('steps'),dots=document.getElementById('stDots'),cl=L==='es'?{p:'Paso anterior',n:'Paso siguiente',g:'Ir al paso',r:'Cómo trabajo, carrusel'}:{p:'Previous step',n:'Next step',g:'Go to step',r:'How I work, carousel'};
+ tr.setAttribute('aria-label',cl.r);document.getElementById('stPrev').setAttribute('aria-label',cl.p);document.getElementById('stNext').setAttribute('aria-label',cl.n);
+ dots.innerHTML=steps[L].map((x,i)=>`<button type="button" data-k="${i}" aria-label="${cl.g} ${i+1}"></button>`).join('');
+ if(!window.carWired){window.carWired=1;const step=()=>{const c=tr.children[0];return c?c.getBoundingClientRect().width+parseFloat(getComputedStyle(tr).columnGap||16):300};
+  const beh=()=>matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth';
+  const upd=()=>{const w=step(),i=Math.round(tr.scrollLeft/w),max=tr.scrollWidth-tr.clientWidth-2;document.getElementById('stPrev').disabled=tr.scrollLeft<=2;document.getElementById('stNext').disabled=tr.scrollLeft>=max;const last=tr.scrollLeft>=max?tr.children.length-1:i;document.querySelectorAll('#stDots button').forEach((b,k)=>b.setAttribute('aria-current',k===last))};
+  let raf=0;tr.addEventListener('scroll',()=>{cancelAnimationFrame(raf);raf=requestAnimationFrame(upd)},{passive:true});addEventListener('resize',upd);
+  document.getElementById('stPrev').onclick=()=>tr.scrollBy({left:-step(),behavior:beh()});document.getElementById('stNext').onclick=()=>tr.scrollBy({left:step(),behavior:beh()});
+  dots.addEventListener('click',e=>{const b=e.target.closest('button');if(b)tr.scrollTo({left:step()*+b.dataset.k,behavior:beh()})});window.carUpd=upd}
+ requestAnimationFrame(()=>window.carUpd&&carUpd())}
  if(cur>=0)fill(cur)};
 const fill=i=>{const c=cases[i],d=c[L],t=T[L];
  sheet.innerHTML=`<button class="x" aria-label="${t.close}">×</button><div class="tags">${d.tags.map(x=>`<span>${x}</span>`).join('')}</div><h2 id="mt">${d.t}</h2><p style="color:var(--mute);font-size:19px;margin-top:12px">${d.sub}</p>${c.sim?`<div class="btns" style="margin-top:6px"><a class="btn solid" href="#sim" data-go="sim">${t.simTry}</a>${c.figma?`<a class="btn" href="${c.figma}" target="_blank" rel="noopener">${t.figma}</a>`:''}</div>`:c.proto?`<a class="btn solid proto" href="${c.proto}" target="_blank" rel="noopener">${t.proto}</a>`:''}<div class="vis">${vis(c.c,c.v)}</div>
@@ -424,10 +443,11 @@ const fill=i=>{const c=cases[i],d=c[L],t=T[L];
 const wireSim=sim=>{const stack=[];const box=sheet.querySelector('.simbox'),ph=sheet.querySelector('.phone'),fr=sheet.querySelector('.scr iframe'),now=sheet.querySelector('#simnow');
  const sec=sheet.querySelector('#sim');
  const fit=()=>{let s;if(sec.classList.contains('full')){const m=innerWidth<=820,side=sec.querySelector('.simside');const aw=m?innerWidth-16:innerWidth-Math.min(320,innerWidth*.3)-140;const ah=m?innerHeight-16-side.offsetHeight-8:innerHeight-56;s=Math.max(.3,Math.min(1.25,aw/426,ah/898));box.style.width=426*s+'px'}else{box.style.width='';s=Math.min(1,box.clientWidth/426)}ph.style.transform=`scale(${s})`;box.style.height=898*s+'px'};
- window.simEnter=()=>{sec.classList.add('full');sheet.classList.add('simon');fit();sec.querySelector('#simexit').focus();const d=document.documentElement;if(d.requestFullscreen&&matchMedia('(pointer:fine)').matches)d.requestFullscreen().catch(()=>{})};
- window.simExit=()=>{if(!sec.classList.contains('full'))return;sec.classList.remove('full');sheet.classList.remove('simon');fit();if(document.fullscreenElement)document.exitFullscreen().catch(()=>{});sec.scrollIntoView({block:'start'})};
+ const outside=()=>{const o=[...document.body.children].filter(el=>el!==modal&&el.tagName!=='SCRIPT');let n=sec;while(n&&n!==sheet){[...n.parentElement.children].forEach(c=>{if(c!==n)o.push(c)});n=n.parentElement}return o};
+ window.simEnter=()=>{sec.classList.add('full');outside().forEach(c=>{c.inert=true;c.classList.add('blurout')});sheet.classList.add('simon');fit();sec.querySelector('#simexit').focus()};
+ window.simExit=()=>{if(!sec.classList.contains('full'))return;sec.classList.remove('full');outside().forEach(c=>{if(sheet.contains(c))c.inert=false;c.classList.remove('blurout')});sheet.classList.remove('simon');fit();sec.querySelector('#simfull').focus({preventScroll:true})};
  sec.querySelector('#simfull').onclick=simEnter;sec.querySelector('#simexit').onclick=simExit;
- if(!window.simWired){window.simWired=1;addEventListener('resize',()=>window.simFit&&simFit());document.addEventListener('fullscreenchange',()=>{if(!document.fullscreenElement&&window.simExit)simExit()})}
+ if(!window.simWired){window.simWired=1;addEventListener('resize',()=>window.simFit&&simFit())}
  window.simFit=fit;
  if(window.simRO)simRO.disconnect();window.simRO=new ResizeObserver(fit);simRO.observe(box);fit();
  const mark=()=>{let n='';try{n=(fr.contentWindow.location.pathname.split('/').pop()||'').replace('.dc.html','')}catch(e){}
