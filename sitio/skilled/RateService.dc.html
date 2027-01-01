@@ -1,8 +1,8 @@
 <!doctype html>
-<html lang="en">
+<html lang="es">
 <head>
 <meta charset="utf-8">
-<title>Rate service</title>
+<title>Calificar servicio</title>
 <script src="./support.js"></script>
 </head>
 <body>
@@ -148,29 +148,29 @@ a.btn.y,a.btn.y:hover{color:#0E1A26}
 </helmet>
 <div class="s" style="width: 430px; height: 932px; position: relative; overflow: hidden; background: #8DC6FE; font-family: 'Poppins', system-ui, sans-serif">
 
-<sc-if value="{{ notSent }}" hint-placeholder-val="{{ true }}"><div class="row" style="padding: 44px 24px 0; height: 92px"><a href="Tracking.dc.html" aria-label="Go back" style="width: 44px; height: 44px; display: flex; align-items: center; justify-content: flex-start; color: #0E1A26"><svg class="ic" style="width: 26px; height: 26px" viewBox="0 0 24 24" stroke-width="2.2" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg></a><h1 style="font: 600 20px Poppins, sans-serif; margin: 0">Rate your service</h1><span style="width: 44px"></span></div>
+<sc-if value="{{ notSent }}" hint-placeholder-val="{{ true }}"><div class="row" style="padding: 44px 24px 0; height: 92px"><a href="Tracking.dc.html" aria-label="Volver" style="width: 44px; height: 44px; display: flex; align-items: center; justify-content: flex-start; color: #0E1A26"><svg class="ic" style="width: 26px; height: 26px" viewBox="0 0 24 24" stroke-width="2.2" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg></a><h1 style="font: 600 20px Poppins, sans-serif; margin: 0">Califica el servicio</h1><span style="width: 44px"></span></div>
 <div style="display: flex; flex-direction: column; align-items: center; margin-top: 8px">
-<div class="avatar" data-picture-slot style="width: 96px; height: 96px; border: 4px solid #fff">Photo</div>
+<div class="avatar" data-picture-slot style="width: 96px; height: 96px; border: 4px solid #fff">Foto</div>
 <p style="font: 600 20px Poppins, sans-serif; margin-top: 10px">John Doe</p>
-<p class="tiny" style="color: #334A5F">Plumbing · Mon, Dec 15 · 1 h 46 min</p>
-<p style="font: 600 17px Poppins, sans-serif; margin-top: 18px">How was your service?</p>
-<div style="display: flex; gap: 10px; margin-top: 10px" role="radiogroup" aria-label="Rating"><sc-for list="{{ stars }}" as="st" hint-placeholder-count="5"><button type="button" role="radio" aria-checked="{{ st.on }}" aria-label="{{ st.label }}" onClick="{{ st.pick }}" style="border: 0; background: none; padding: 0; cursor: pointer"><sc-if value="{{ st.on }}" hint-placeholder-val="{{ false }}"><svg style="width: 40px; height: 40px" viewBox="0 0 24 24" fill="#FEC30C" aria-hidden="true"><path d="M12 2l3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1z"/></svg></sc-if><sc-if value="{{ st.off }}" hint-placeholder-val="{{ true }}"><svg style="width: 40px; height: 40px" viewBox="0 0 24 24" fill="#fff" stroke="#334A5F" stroke-width="1" aria-hidden="true"><path d="M12 2l3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1z"/></svg></sc-if></button></sc-for></div>
+<p class="tiny" style="color: #334A5F">Plomería · lun 15 dic · 1 h 46 min</p>
+<p style="font: 600 17px Poppins, sans-serif; margin-top: 18px">¿Cómo estuvo el servicio?</p>
+<div style="display: flex; gap: 10px; margin-top: 10px" role="radiogroup" aria-label="Valoración"><sc-for list="{{ stars }}" as="st" hint-placeholder-count="5"><button type="button" role="radio" aria-checked="{{ st.on }}" aria-label="{{ st.label }}" onClick="{{ st.pick }}" style="border: 0; background: none; padding: 0; cursor: pointer"><sc-if value="{{ st.on }}" hint-placeholder-val="{{ false }}"><svg style="width: 40px; height: 40px" viewBox="0 0 24 24" fill="#FEC30C" aria-hidden="true"><path d="M12 2l3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1z"/></svg></sc-if><sc-if value="{{ st.off }}" hint-placeholder-val="{{ true }}"><svg style="width: 40px; height: 40px" viewBox="0 0 24 24" fill="#fff" stroke="#334A5F" stroke-width="1" aria-hidden="true"><path d="M12 2l3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1z"/></svg></sc-if></button></sc-for></div>
 <p style="font: 600 13px Poppins, sans-serif; margin-top: 6px; color: #0E1A26; height: 20px">{{ ratingLabel }}</p>
 </div>
 <div style="padding: 12px 24px 0; display: flex; flex-direction: column; gap: 14px">
 <div><p style="font: 600 14px Poppins, sans-serif; margin-bottom: 8px">{{ tagQ }}</p><div style="display: flex; flex-wrap: wrap; gap: 8px"><sc-for list="{{ tags }}" as="t" hint-placeholder-count="6"><button type="button" class="{{ t.cls }}" aria-pressed="{{ t.on }}" onClick="{{ t.pick }}">{{ t.label }}</button></sc-for></div></div>
-<div><label class="flabel" for="cm">Leave a comment</label><textarea id="cm" placeholder="Tell others about your experience" value="{{ comment }}" onChange="{{ onComment }}" style="width: 100%; height: 76px; border: 0; border-radius: 10px; background: #fff; padding: 12px 14px; font: 400 14px Poppins, sans-serif; resize: none; outline: none"></textarea></div>
-<div><p style="font: 600 14px Poppins, sans-serif; margin-bottom: 8px">Add a tip for John</p><div style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px"><sc-for list="{{ tips }}" as="t" hint-placeholder-count="4"><button type="button" class="{{ t.cls }}" style="justify-content: center; height: 44px; border-radius: 10px" aria-pressed="{{ t.on }}" onClick="{{ t.pick }}">{{ t.label }}</button></sc-for></div></div>
+<div><label class="flabel" for="cm">Deja un comentario</label><textarea id="cm" placeholder="Cuéntales a otros tu experiencia" value="{{ comment }}" onChange="{{ onComment }}" style="width: 100%; height: 76px; border: 0; border-radius: 10px; background: #fff; padding: 12px 14px; font: 400 14px Poppins, sans-serif; resize: none; outline: none"></textarea></div>
+<div><p style="font: 600 14px Poppins, sans-serif; margin-bottom: 8px">Agrega una propina para John</p><div style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px"><sc-for list="{{ tips }}" as="t" hint-placeholder-count="4"><button type="button" class="{{ t.cls }}" style="justify-content: center; height: 44px; border-radius: 10px" aria-pressed="{{ t.on }}" onClick="{{ t.pick }}">{{ t.label }}</button></sc-for></div></div>
 <button type="button" class="btn {{ subDim }}" onClick="{{ submit }}">{{ submitLabel }} <svg class="ic" style="width: 16px; height: 16px" viewBox="0 0 24 24" stroke-width="2.2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m10.5 8.5 3.5 3.5-3.5 3.5"/></svg></button>
 </div></sc-if>
 <sc-if value="{{ sent }}" hint-placeholder-val="{{ false }}"><svg aria-hidden="true" style="position: absolute; left: 0; top: 0; width: 260px; height: 300px" viewBox="0 0 260 300"><path d="M0 0H255C232 70 214 140 176 196C140 250 80 290 0 288Z" fill="#62AEF9"/></svg><svg aria-hidden="true" style="position: absolute; right: 0; bottom: 0; width: 240px; height: 320px" viewBox="0 0 240 320"><path d="M240 0V320H8C4 250 16 170 58 104C100 40 170 4 240 0Z" fill="#62AEF9"/></svg><div style="position: relative; display: flex; flex-direction: column; align-items: center; padding: 160px 32px 0; text-align: center">
 <div style="display: flex; gap: 6px"><svg style="width: 40px; height: 40px" viewBox="0 0 24 24" fill="#FEC30C" aria-hidden="true"><path d="M12 2l3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1z"/></svg><svg style="width: 40px; height: 40px" viewBox="0 0 24 24" fill="#FEC30C" aria-hidden="true"><path d="M12 2l3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1z"/></svg><svg style="width: 40px; height: 40px" viewBox="0 0 24 24" fill="#FEC30C" aria-hidden="true"><path d="M12 2l3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1z"/></svg><svg style="width: 40px; height: 40px" viewBox="0 0 24 24" fill="#FEC30C" aria-hidden="true"><path d="M12 2l3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1z"/></svg><svg style="width: 40px; height: 40px" viewBox="0 0 24 24" fill="#FEC30C" aria-hidden="true"><path d="M12 2l3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1z"/></svg></div>
-<h1 style="font: 600 28px Poppins, sans-serif; margin: 26px 0 0">Thanks for your feedback!</h1>
-<p class="sub">You rated John {{ rating }} stars{{ tipLine }}</p>
+<h1 style="font: 600 28px Poppins, sans-serif; margin: 26px 0 0">¡Gracias por tu opinión!</h1>
+<p class="sub">Le diste a John {{ rating }} de 5 estrellas{{ tipLine }}</p>
 </div>
 <div style="position: absolute; left: 32px; right: 32px; top: 520px; display: flex; flex-direction: column; gap: 14px">
-<a class="btn" href="Bookings.dc.html">View my bookings <svg class="ic" style="width: 16px; height: 16px" viewBox="0 0 24 24" stroke-width="2.2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m10.5 8.5 3.5 3.5-3.5 3.5"/></svg></a>
-<a class="btn o" href="BookService.dc.html">Book John again</a></div></sc-if>
+<a class="btn" href="Bookings.dc.html">Ver mis reservas <svg class="ic" style="width: 16px; height: 16px" viewBox="0 0 24 24" stroke-width="2.2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m10.5 8.5 3.5 3.5-3.5 3.5"/></svg></a>
+<a class="btn o" href="BookService.dc.html">Reservar con John otra vez</a></div></sc-if>
 
 </div>
 </x-dc>
@@ -181,25 +181,25 @@ const money0 = (n) => 'RD$' + Number(n).toLocaleString('en-US', { maximumFractio
 const pad2 = (n) => String(n).padStart(2, '0');
 
 
-const LBL = ['', 'Terrible', 'Bad', 'Okay', 'Great', 'Excellent'];
-const GOOD = ['On time', 'Professional', 'Clean work', 'Friendly', 'Fair price', 'Fixed it fast'];
-const BAD = ['Late', 'Messy', 'Rude', 'Overpriced', 'Didn’t fix it', 'Poor communication'];
-const TIPS = [['None', 0], ['RD$100', 100], ['RD$200', 200], ['RD$500', 500]];
+const LBL = ['', 'Pésimo', 'Malo', 'Aceptable', 'Muy bueno', 'Excelente'];
+const GOOD = ['Puntual', 'Profesional', 'Trabajo limpio', 'Amable', 'Precio justo', 'Rápido'];
+const BAD = ['Llegó tarde', 'Desordenado', 'Descortés', 'Muy caro', 'No lo resolvió', 'Mala comunicación'];
+const TIPS = [['Ninguna', 0], ['RD$100', 100], ['RD$200', 200], ['RD$500', 500]];
 class Component extends DCLogic {
   renderVals() {
     const s = Object.assign({ rating: 0, tags: [], tip: 200, comment: '' }, this.state || {});
     const pool = s.rating && s.rating <= 3 ? BAD : GOOD;
     return {
       sent: !!s.sent, notSent: !s.sent,
-      stars: [1, 2, 3, 4, 5].map((n) => ({ on: n <= s.rating, off: n > s.rating, label: n + ' star' + (n > 1 ? 's' : ''), pick: () => this.setState({ rating: n, tags: [] }) })),
-      ratingLabel: s.rating ? LBL[s.rating] : 'Tap a star to rate',
-      tagQ: s.rating && s.rating <= 3 ? 'What could be better?' : 'What went well?',
+      stars: [1, 2, 3, 4, 5].map((n) => ({ on: n <= s.rating, off: n > s.rating, label: n + ' estrella' + (n > 1 ? 's' : ''), pick: () => this.setState({ rating: n, tags: [] }) })),
+      ratingLabel: s.rating ? LBL[s.rating] : 'Toca una estrella para calificar',
+      tagQ: s.rating && s.rating <= 3 ? '¿Qué podría mejorar?' : '¿Qué salió bien?',
       tags: pool.map((label) => { const on = s.tags.indexOf(label) >= 0; return { label, on, cls: 'chip' + (on ? ' on' : ''), pick: () => this.setState({ tags: on ? s.tags.filter((x) => x !== label) : s.tags.concat([label]) }) }; }),
       comment: s.comment, onComment: (e) => this.setState({ comment: e.target.value }),
       tips: TIPS.map(([label, v]) => ({ label, on: s.tip === v, cls: 'chip' + (s.tip === v ? ' y' : ''), pick: () => this.setState({ tip: v }) })),
-      subDim: s.rating ? '' : 'dim', submitLabel: s.rating ? (s.tip ? 'Submit & tip RD$' + s.tip : 'Submit review') : 'Rate to submit',
+      subDim: s.rating ? '' : 'dim', submitLabel: s.rating ? (s.tip ? 'Enviar y dar propina RD$' + s.tip : 'Enviar reseña') : 'Califica para enviar',
       submit: () => s.rating && this.setState({ sent: true }),
-      rating: String(s.rating), tipLine: s.tip ? ' and sent a RD$' + s.tip + ' tip.' : '.',
+      rating: String(s.rating), tipLine: s.tip ? ' y una propina de RD$' + s.tip + '.' : '.',
     };
   }
 }
@@ -227,24 +227,24 @@ var ic={mute:'<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke
 spk:'<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H2v6h4l5 4V5Z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M19 5a10 10 0 0 1 0 14"/></svg>',
 end:'<svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.7 13.3a16 16 0 0 0 3 2.3l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.5 2.8.6a2 2 0 0 1 1.7 2V19a2 2 0 0 1-2.2 2A19.8 19.8 0 0 1 3 4.2 2 2 0 0 1 5 2h2.5a2 2 0 0 1 2 1.7c.1 1 .3 1.9.6 2.8a2 2 0 0 1-.4 2.1L8.4 9.9" transform="rotate(135 12 12)"/></svg>'};
 function close(o){if(o.t)clearInterval(o.t);o.remove()}
-function call(name){var o=document.createElement('div');o.className='skx-ov skx-call';o.setAttribute('role','dialog');o.setAttribute('aria-label','Call '+name);
+function call(name){var o=document.createElement('div');o.className='skx-ov skx-call';o.setAttribute('role','dialog');o.setAttribute('aria-label','Llamada con '+name);
 var ini=name.split(' ').map(function(w){return w[0]}).join('').slice(0,2);
-o.innerHTML='<div class="skx-av">'+ini+'</div><div class="skx-nm"></div><div class="skx-st">Calling…</div>'+
-'<div class="skx-row"><div><button class="skx-b" data-k="m" aria-label="Mute">'+ic.mute+'</button><div class="skx-lb">Mute</div></div><div><button class="skx-b" data-k="s" aria-label="Speaker">'+ic.spk+'</button><div class="skx-lb">Speaker</div></div></div>'+
-'<button class="skx-end" aria-label="End call">'+ic.end+'</button>';
+o.innerHTML='<div class="skx-av">'+ini+'</div><div class="skx-nm"></div><div class="skx-st">Llamando…</div>'+
+'<div class="skx-row"><div><button class="skx-b" data-k="m" aria-label="Silenciar">'+ic.mute+'</button><div class="skx-lb">Silenciar</div></div><div><button class="skx-b" data-k="s" aria-label="Altavoz">'+ic.spk+'</button><div class="skx-lb">Altavoz</div></div></div>'+
+'<button class="skx-end" aria-label="Terminar llamada">'+ic.end+'</button>';
 o.querySelector('.skx-nm').textContent=name;document.body.appendChild(o);
 var st=o.querySelector('.skx-st'),sec=0;setTimeout(function(){if(!o.isConnected)return;st.textContent='00:00';o.t=setInterval(function(){sec++;st.textContent=String(Math.floor(sec/60)).padStart(2,'0')+':'+String(sec%60).padStart(2,'0')},1000)},1600);
 o.querySelectorAll('.skx-b').forEach(function(b){b.onclick=function(){b.classList.toggle('on')}});
-o.querySelector('.skx-end').onclick=function(){st.textContent='Call ended';clearInterval(o.t);setTimeout(function(){close(o)},700)};}
-function maps(q){var o=document.createElement('div');o.className='skx-ov skx-map';o.setAttribute('role','dialog');o.setAttribute('aria-label','Directions');
-o.innerHTML='<div class="skx-sheet"><p style="font:600 18px Poppins,sans-serif;margin:0 0 4px">Directions</p><p style="font:400 13px Poppins,sans-serif;color:#4A5A6A;margin:0 0 14px" class="skx-q"></p>'+
+o.querySelector('.skx-end').onclick=function(){st.textContent='Llamada terminada';clearInterval(o.t);setTimeout(function(){close(o)},700)};}
+function maps(q){var o=document.createElement('div');o.className='skx-ov skx-map';o.setAttribute('role','dialog');o.setAttribute('aria-label','Cómo llegar');
+o.innerHTML='<div class="skx-sheet"><p style="font:600 18px Poppins,sans-serif;margin:0 0 4px">Cómo llegar</p><p style="font:400 13px Poppins,sans-serif;color:#4A5A6A;margin:0 0 14px" class="skx-q"></p>'+
 '<div class="skx-mp"><svg width="100%" height="100%" viewBox="0 0 380 230" preserveAspectRatio="xMidYMid slice"><rect width="380" height="230" fill="#E8EEF3"/><g stroke="#fff" stroke-width="14"><path d="M-10 60H400M-10 170H400M90 -10V240M260 -10V240"/></g><path d="M40 200 C 90 190, 90 120, 150 110 S 250 70, 300 40" fill="none" stroke="#016FD0" stroke-width="6" stroke-linecap="round" stroke-dasharray="1 0"/><circle cx="40" cy="200" r="9" fill="#016FD0" stroke="#fff" stroke-width="3"/><path d="M300 18c-9 0-15 7-15 15 0 11 15 24 15 24s15-13 15-24c0-8-6-15-15-15Z" fill="#E5484D"/><circle cx="300" cy="33" r="5" fill="#fff"/></svg></div>'+
-'<p style="font:600 15px Poppins,sans-serif;margin:14px 0 0">8 min · 2.3 km</p><p style="font:400 13px Poppins,sans-serif;color:#4A5A6A;margin:2px 0 0">Fastest route via Av. Gustavo Mejía Ricart</p>'+
-'<button class="skx-btn">Back to the job</button></div>';
+'<p style="font:600 15px Poppins,sans-serif;margin:14px 0 0">8 min · 2.3 km</p><p style="font:400 13px Poppins,sans-serif;color:#4A5A6A;margin:2px 0 0">Ruta más rápida por la Av. Gustavo Mejía Ricart</p>'+
+'<button class="skx-btn">Volver al trabajo</button></div>';
 o.querySelector('.skx-q').textContent=q;document.body.appendChild(o);
 o.querySelector('.skx-btn').onclick=function(){close(o)};o.addEventListener('click',function(e){if(e.target===o)close(o)});}
 document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href]');if(!a)return;var h=a.getAttribute('href');
-if(h.indexOf('tel:')===0){e.preventDefault();var n=(a.getAttribute('aria-label')||'Call').replace(/^Call\s*/,'')||'Skilled';call(n);}
+if(h.indexOf('tel:')===0){e.preventDefault();var n=(a.getAttribute('aria-label')||'Llamar a').replace(/^Llamar a\s*/,'')||'Skilled';call(n);}
 else if(/^https?:\/\/maps\./.test(h)){e.preventDefault();var q=decodeURIComponent((h.split('q=')[1]||'').replace(/\+/g,' '));maps(q);}
 },true);
 })();

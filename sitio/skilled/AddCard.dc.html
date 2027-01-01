@@ -1,8 +1,8 @@
 <!doctype html>
-<html lang="en">
+<html lang="es">
 <head>
 <meta charset="utf-8">
-<title>Add new card</title>
+<title>Agregar tarjeta</title>
 <script src="./support.js"></script>
 </head>
 <body>
@@ -148,20 +148,20 @@ a.btn.y,a.btn.y:hover{color:#0E1A26}
 </helmet>
 <div class="s" style="width: 430px; height: 932px; position: relative; overflow: hidden; background: #8DC6FE; font-family: 'Poppins', system-ui, sans-serif">
 
-<div style="padding: 52px 24px 0"><a class="back" href="Checkout.dc.html"><svg class="ic" style="width: 16px; height: 16px" viewBox="0 0 24 24" stroke-width="2.4" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg>Go back</a><h1 style="font: 700 28px Poppins, sans-serif; margin: 6px 0 0">Add new card</h1></div>
+<div style="padding: 52px 24px 0"><a class="back" href="Checkout.dc.html"><svg class="ic" style="width: 16px; height: 16px" viewBox="0 0 24 24" stroke-width="2.4" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg>Volver</a><h1 style="font: 700 28px Poppins, sans-serif; margin: 6px 0 0">Agregar tarjeta</h1></div>
 <div style="padding: 14px 24px 0; display: flex; flex-direction: column; gap: 12px">
 <div style="position: relative; height: 188px; border-radius: 20px; background: #334A5F; padding: 20px 24px; color: #fff; overflow: hidden; box-shadow: 0 10px 24px rgba(20,35,50,.3)">
 <img src="logo.png" alt="" style="position: absolute; right: -40px; bottom: -50px; width: 190px; height: 190px; opacity: .18">
 <div class="row"><span style="width: 42px; height: 32px; border-radius: 6px; background: #FEC30C"></span><span style="font: 700 16px Poppins, sans-serif; letter-spacing: 1px; font-style: italic">{{ brand }}</span></div>
 <p style="font: 500 20px Poppins, sans-serif; letter-spacing: 2px; margin-top: 24px">{{ preview }}</p>
-<div class="row" style="margin-top: 16px"><div style="min-width: 0"><p style="font: 400 10px Poppins, sans-serif; opacity: .8">CARD HOLDER</p><p style="font: 500 14px Poppins, sans-serif; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 220px">{{ holder }}</p></div><div style="text-align: right"><p style="font: 400 10px Poppins, sans-serif; opacity: .8">EXPIRES</p><p style="font: 500 14px Poppins, sans-serif">{{ expP }}</p></div></div></div>
-<div><label class="flabel" for="name">Name on card</label><input id="name" class="plain {{ cls.name }}" placeholder="As shown on the card" value="{{ v.name }}" onChange="{{ on.name }}" onBlur="{{ blur.name }}" autocomplete="cc-name"><sc-if value="{{ err.name }}" hint-placeholder-val="{{ false }}"><p class="errt"><svg class="ic" style="width: 15px; height: 15px" viewBox="0 0 24 24" stroke-width="2.2" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 8v4M12 16h.01"/></svg>{{ msg.name }}</p></sc-if></div>
-<div><label class="flabel" for="num">Card number</label><input id="num" class="plain {{ cls.num }}" placeholder="0000 0000 0000 0000" value="{{ v.num }}" onChange="{{ on.num }}" onBlur="{{ blur.num }}" inputmode="numeric" autocomplete="cc-number"><sc-if value="{{ err.num }}" hint-placeholder-val="{{ false }}"><p class="errt"><svg class="ic" style="width: 15px; height: 15px" viewBox="0 0 24 24" stroke-width="2.2" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 8v4M12 16h.01"/></svg>{{ msg.num }}</p></sc-if></div>
-<div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px"><div><label class="flabel" for="exp">Exp. Date</label><input id="exp" class="plain {{ cls.exp }}" placeholder="MM/YY" value="{{ v.exp }}" onChange="{{ on.exp }}" onBlur="{{ blur.exp }}" inputmode="numeric" autocomplete="cc-exp"><sc-if value="{{ err.exp }}" hint-placeholder-val="{{ false }}"><p class="errt"><svg class="ic" style="width: 15px; height: 15px" viewBox="0 0 24 24" stroke-width="2.2" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 8v4M12 16h.01"/></svg>{{ msg.exp }}</p></sc-if></div><div><label class="flabel" for="cvv">CVV</label><input id="cvv" class="plain {{ cls.cvv }}" placeholder="•••" value="{{ v.cvv }}" onChange="{{ on.cvv }}" onBlur="{{ blur.cvv }}" type="password" inputmode="numeric" autocomplete="cc-csc" maxlength="4"><sc-if value="{{ err.cvv }}" hint-placeholder-val="{{ false }}"><p class="errt"><svg class="ic" style="width: 15px; height: 15px" viewBox="0 0 24 24" stroke-width="2.2" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 8v4M12 16h.01"/></svg>{{ msg.cvv }}</p></sc-if></div></div>
-<div><label class="flabel" for="alias">Alias (optional)</label><input id="alias" class="plain {{ cls.alias }}" placeholder="e.g. Personal card" value="{{ v.alias }}" onChange="{{ on.alias }}" onBlur="{{ blur.alias }}"><sc-if value="{{ err.alias }}" hint-placeholder-val="{{ false }}"><p class="errt"><svg class="ic" style="width: 15px; height: 15px" viewBox="0 0 24 24" stroke-width="2.2" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 8v4M12 16h.01"/></svg>{{ msg.alias }}</p></sc-if></div>
-<div class="row" style="padding: 2px 0"><span style="font: 500 14px Poppins, sans-serif">Set as default payment</span><label class="sw"><span class="sr">Set as default payment</span><input type="checkbox" checked="{{ def }}" onChange="{{ toggleDef }}"><span></span></label></div>
-<sc-if value="{{ valid }}" hint-placeholder-val="{{ false }}"><a class="btn" href="Checkout.dc.html">Add card <svg class="ic" style="width: 16px; height: 16px" viewBox="0 0 24 24" stroke-width="2.2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m10.5 8.5 3.5 3.5-3.5 3.5"/></svg></a></sc-if><sc-if value="{{ not_valid }}" hint-placeholder-val="{{ true }}"><button type="button" class="btn dim" onClick="{{ submit }}">Add card <svg class="ic" style="width: 16px; height: 16px" viewBox="0 0 24 24" stroke-width="2.2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m10.5 8.5 3.5 3.5-3.5 3.5"/></svg></button></sc-if>
-<p class="tiny" style="display: flex; align-items: center; gap: 8px; color: #334A5F"><svg class="ic" style="width: 18px; height: 18px; color: #334A5F" viewBox="0 0 24 24" stroke-width="1.8" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg>Card details are encrypted and never stored on your phone.</p>
+<div class="row" style="margin-top: 16px"><div style="min-width: 0"><p style="font: 400 10px Poppins, sans-serif; opacity: .8">TITULAR</p><p style="font: 500 14px Poppins, sans-serif; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 220px">{{ holder }}</p></div><div style="text-align: right"><p style="font: 400 10px Poppins, sans-serif; opacity: .8">VENCE</p><p style="font: 500 14px Poppins, sans-serif">{{ expP }}</p></div></div></div>
+<div><label class="flabel" for="name">Nombre en la tarjeta</label><input id="name" class="plain {{ cls.name }}" placeholder="Como aparece en la tarjeta" value="{{ v.name }}" onChange="{{ on.name }}" onBlur="{{ blur.name }}" autocomplete="cc-name"><sc-if value="{{ err.name }}" hint-placeholder-val="{{ false }}"><p class="errt"><svg class="ic" style="width: 15px; height: 15px" viewBox="0 0 24 24" stroke-width="2.2" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 8v4M12 16h.01"/></svg>{{ msg.name }}</p></sc-if></div>
+<div><label class="flabel" for="num">Número de tarjeta</label><input id="num" class="plain {{ cls.num }}" placeholder="0000 0000 0000 0000" value="{{ v.num }}" onChange="{{ on.num }}" onBlur="{{ blur.num }}" inputmode="numeric" autocomplete="cc-number"><sc-if value="{{ err.num }}" hint-placeholder-val="{{ false }}"><p class="errt"><svg class="ic" style="width: 15px; height: 15px" viewBox="0 0 24 24" stroke-width="2.2" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 8v4M12 16h.01"/></svg>{{ msg.num }}</p></sc-if></div>
+<div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px"><div><label class="flabel" for="exp">Vencimiento</label><input id="exp" class="plain {{ cls.exp }}" placeholder="MM/AA" value="{{ v.exp }}" onChange="{{ on.exp }}" onBlur="{{ blur.exp }}" inputmode="numeric" autocomplete="cc-exp"><sc-if value="{{ err.exp }}" hint-placeholder-val="{{ false }}"><p class="errt"><svg class="ic" style="width: 15px; height: 15px" viewBox="0 0 24 24" stroke-width="2.2" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 8v4M12 16h.01"/></svg>{{ msg.exp }}</p></sc-if></div><div><label class="flabel" for="cvv">CVV</label><input id="cvv" class="plain {{ cls.cvv }}" placeholder="•••" value="{{ v.cvv }}" onChange="{{ on.cvv }}" onBlur="{{ blur.cvv }}" type="password" inputmode="numeric" autocomplete="cc-csc" maxlength="4"><sc-if value="{{ err.cvv }}" hint-placeholder-val="{{ false }}"><p class="errt"><svg class="ic" style="width: 15px; height: 15px" viewBox="0 0 24 24" stroke-width="2.2" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 8v4M12 16h.01"/></svg>{{ msg.cvv }}</p></sc-if></div></div>
+<div><label class="flabel" for="alias">Alias (opcional)</label><input id="alias" class="plain {{ cls.alias }}" placeholder="Ej.: Tarjeta personal" value="{{ v.alias }}" onChange="{{ on.alias }}" onBlur="{{ blur.alias }}"><sc-if value="{{ err.alias }}" hint-placeholder-val="{{ false }}"><p class="errt"><svg class="ic" style="width: 15px; height: 15px" viewBox="0 0 24 24" stroke-width="2.2" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 8v4M12 16h.01"/></svg>{{ msg.alias }}</p></sc-if></div>
+<div class="row" style="padding: 2px 0"><span style="font: 500 14px Poppins, sans-serif">Usar como pago principal</span><label class="sw"><span class="sr">Usar como pago principal</span><input type="checkbox" checked="{{ def }}" onChange="{{ toggleDef }}"><span></span></label></div>
+<sc-if value="{{ valid }}" hint-placeholder-val="{{ false }}"><a class="btn" href="Checkout.dc.html">Agregar tarjeta <svg class="ic" style="width: 16px; height: 16px" viewBox="0 0 24 24" stroke-width="2.2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m10.5 8.5 3.5 3.5-3.5 3.5"/></svg></a></sc-if><sc-if value="{{ not_valid }}" hint-placeholder-val="{{ true }}"><button type="button" class="btn dim" onClick="{{ submit }}">Agregar tarjeta <svg class="ic" style="width: 16px; height: 16px" viewBox="0 0 24 24" stroke-width="2.2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m10.5 8.5 3.5 3.5-3.5 3.5"/></svg></button></sc-if>
+<p class="tiny" style="display: flex; align-items: center; gap: 8px; color: #334A5F"><svg class="ic" style="width: 18px; height: 18px; color: #334A5F" viewBox="0 0 24 24" stroke-width="1.8" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg>Los datos de tu tarjeta se cifran y nunca se guardan en tu teléfono.</p>
 </div>
 
 </div>
@@ -181,10 +181,10 @@ class Component extends DCLogic {
     let expOk = false;
     if (m) { const mo = +m[1], yr = +m[2]; expOk = mo >= 1 && mo <= 12 && (yr > 26 || (yr === 26 && mo >= 12)); }
     const msgs = {
-      name: s.name.trim().length >= 2 ? '' : 'Enter the name on the card',
-      num: (digits.length === 16 || (digits[0] === '3' && digits.length === 15)) ? '' : 'Enter the full card number',
-      exp: expOk ? '' : (m ? 'This card has expired' : 'Use MM/YY'),
-      cvv: /^\d{3,4}$/.test(s.cvv) ? '' : '3 or 4 digits on the back',
+      name: s.name.trim().length >= 2 ? '' : 'Escribe el nombre de la tarjeta',
+      num: (digits.length === 16 || (digits[0] === '3' && digits.length === 15)) ? '' : 'Escribe el número completo de la tarjeta',
+      exp: expOk ? '' : (m ? 'Esta tarjeta está vencida' : 'Usa MM/AA'),
+      cvv: /^\d{3,4}$/.test(s.cvv) ? '' : '3 o 4 dígitos del reverso',
       alias: '',
     };
     const err = {}, cls = {}, on = {}, blur = {};
@@ -200,11 +200,11 @@ class Component extends DCLogic {
     on.cvv = (e) => this.setState({ cvv: e.target.value.replace(/\D/g, '').slice(0, 4) });
     on.num = (e) => this.setState({ num: e.target.value.replace(/\D/g, '').slice(0, 16).replace(/(\d{4})(?=\d)/g, '$1 ') });
     on.exp = (e) => { let d = e.target.value.replace(/\D/g, '').slice(0, 4); if (d.length > 2) d = d.slice(0, 2) + '/' + d.slice(2); this.setState({ exp: d }); };
-    const brand = digits[0] === '4' ? 'VISA' : digits[0] === '5' ? 'MASTERCARD' : digits[0] === '3' ? 'AMEX' : 'CARD';
+    const brand = digits[0] === '4' ? 'VISA' : digits[0] === '5' ? 'MASTERCARD' : digits[0] === '3' ? 'AMEX' : 'TARJETA';
     const padded = (digits + '•'.repeat(16)).slice(0, 16).replace(/(.{4})(?=.)/g, '$1 ');
     return {
       v: { name: s.name, num: s.num, exp: s.exp, cvv: s.cvv, alias: s.alias }, on, blur, err, cls, msg: msgs,
-      brand, preview: padded, holder: (s.name || 'YOUR NAME').toUpperCase(), expP: s.exp || 'MM/YY',
+      brand, preview: padded, holder: (s.name || 'TU NOMBRE').toUpperCase(), expP: s.exp || 'MM/AA',
       def: s.def, toggleDef: () => this.setState({ def: !s.def }),
       valid: ok, not_valid: !ok, submit: () => this.setState({ tried: true }),
     };
@@ -234,24 +234,24 @@ var ic={mute:'<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke
 spk:'<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H2v6h4l5 4V5Z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M19 5a10 10 0 0 1 0 14"/></svg>',
 end:'<svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.7 13.3a16 16 0 0 0 3 2.3l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.5 2.8.6a2 2 0 0 1 1.7 2V19a2 2 0 0 1-2.2 2A19.8 19.8 0 0 1 3 4.2 2 2 0 0 1 5 2h2.5a2 2 0 0 1 2 1.7c.1 1 .3 1.9.6 2.8a2 2 0 0 1-.4 2.1L8.4 9.9" transform="rotate(135 12 12)"/></svg>'};
 function close(o){if(o.t)clearInterval(o.t);o.remove()}
-function call(name){var o=document.createElement('div');o.className='skx-ov skx-call';o.setAttribute('role','dialog');o.setAttribute('aria-label','Call '+name);
+function call(name){var o=document.createElement('div');o.className='skx-ov skx-call';o.setAttribute('role','dialog');o.setAttribute('aria-label','Llamada con '+name);
 var ini=name.split(' ').map(function(w){return w[0]}).join('').slice(0,2);
-o.innerHTML='<div class="skx-av">'+ini+'</div><div class="skx-nm"></div><div class="skx-st">Calling…</div>'+
-'<div class="skx-row"><div><button class="skx-b" data-k="m" aria-label="Mute">'+ic.mute+'</button><div class="skx-lb">Mute</div></div><div><button class="skx-b" data-k="s" aria-label="Speaker">'+ic.spk+'</button><div class="skx-lb">Speaker</div></div></div>'+
-'<button class="skx-end" aria-label="End call">'+ic.end+'</button>';
+o.innerHTML='<div class="skx-av">'+ini+'</div><div class="skx-nm"></div><div class="skx-st">Llamando…</div>'+
+'<div class="skx-row"><div><button class="skx-b" data-k="m" aria-label="Silenciar">'+ic.mute+'</button><div class="skx-lb">Silenciar</div></div><div><button class="skx-b" data-k="s" aria-label="Altavoz">'+ic.spk+'</button><div class="skx-lb">Altavoz</div></div></div>'+
+'<button class="skx-end" aria-label="Terminar llamada">'+ic.end+'</button>';
 o.querySelector('.skx-nm').textContent=name;document.body.appendChild(o);
 var st=o.querySelector('.skx-st'),sec=0;setTimeout(function(){if(!o.isConnected)return;st.textContent='00:00';o.t=setInterval(function(){sec++;st.textContent=String(Math.floor(sec/60)).padStart(2,'0')+':'+String(sec%60).padStart(2,'0')},1000)},1600);
 o.querySelectorAll('.skx-b').forEach(function(b){b.onclick=function(){b.classList.toggle('on')}});
-o.querySelector('.skx-end').onclick=function(){st.textContent='Call ended';clearInterval(o.t);setTimeout(function(){close(o)},700)};}
-function maps(q){var o=document.createElement('div');o.className='skx-ov skx-map';o.setAttribute('role','dialog');o.setAttribute('aria-label','Directions');
-o.innerHTML='<div class="skx-sheet"><p style="font:600 18px Poppins,sans-serif;margin:0 0 4px">Directions</p><p style="font:400 13px Poppins,sans-serif;color:#4A5A6A;margin:0 0 14px" class="skx-q"></p>'+
+o.querySelector('.skx-end').onclick=function(){st.textContent='Llamada terminada';clearInterval(o.t);setTimeout(function(){close(o)},700)};}
+function maps(q){var o=document.createElement('div');o.className='skx-ov skx-map';o.setAttribute('role','dialog');o.setAttribute('aria-label','Cómo llegar');
+o.innerHTML='<div class="skx-sheet"><p style="font:600 18px Poppins,sans-serif;margin:0 0 4px">Cómo llegar</p><p style="font:400 13px Poppins,sans-serif;color:#4A5A6A;margin:0 0 14px" class="skx-q"></p>'+
 '<div class="skx-mp"><svg width="100%" height="100%" viewBox="0 0 380 230" preserveAspectRatio="xMidYMid slice"><rect width="380" height="230" fill="#E8EEF3"/><g stroke="#fff" stroke-width="14"><path d="M-10 60H400M-10 170H400M90 -10V240M260 -10V240"/></g><path d="M40 200 C 90 190, 90 120, 150 110 S 250 70, 300 40" fill="none" stroke="#016FD0" stroke-width="6" stroke-linecap="round" stroke-dasharray="1 0"/><circle cx="40" cy="200" r="9" fill="#016FD0" stroke="#fff" stroke-width="3"/><path d="M300 18c-9 0-15 7-15 15 0 11 15 24 15 24s15-13 15-24c0-8-6-15-15-15Z" fill="#E5484D"/><circle cx="300" cy="33" r="5" fill="#fff"/></svg></div>'+
-'<p style="font:600 15px Poppins,sans-serif;margin:14px 0 0">8 min · 2.3 km</p><p style="font:400 13px Poppins,sans-serif;color:#4A5A6A;margin:2px 0 0">Fastest route via Av. Gustavo Mejía Ricart</p>'+
-'<button class="skx-btn">Back to the job</button></div>';
+'<p style="font:600 15px Poppins,sans-serif;margin:14px 0 0">8 min · 2.3 km</p><p style="font:400 13px Poppins,sans-serif;color:#4A5A6A;margin:2px 0 0">Ruta más rápida por la Av. Gustavo Mejía Ricart</p>'+
+'<button class="skx-btn">Volver al trabajo</button></div>';
 o.querySelector('.skx-q').textContent=q;document.body.appendChild(o);
 o.querySelector('.skx-btn').onclick=function(){close(o)};o.addEventListener('click',function(e){if(e.target===o)close(o)});}
 document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href]');if(!a)return;var h=a.getAttribute('href');
-if(h.indexOf('tel:')===0){e.preventDefault();var n=(a.getAttribute('aria-label')||'Call').replace(/^Call\s*/,'')||'Skilled';call(n);}
+if(h.indexOf('tel:')===0){e.preventDefault();var n=(a.getAttribute('aria-label')||'Llamar a').replace(/^Llamar a\s*/,'')||'Skilled';call(n);}
 else if(/^https?:\/\/maps\./.test(h)){e.preventDefault();var q=decodeURIComponent((h.split('q=')[1]||'').replace(/\+/g,' '));maps(q);}
 },true);
 })();
